@@ -4,22 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Richy — Self Development & Positivity</title>
-
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
-
   <meta name="description" content="Richy by Ricardo — Self development, self-love, and positivity. Real talk to help you grow and become the best version of yourself." />
   <meta name="keywords" content="self development, self improvement, positivity, mental health, self love, Ricardo, Richy, personal growth" />
   <meta name="author" content="Ricardo — Richy" />
-
   <meta property="og:title" content="Richy — Self Development & Positivity" />
   <meta property="og:description" content="Real talk to help you grow, love yourself, and make the world a better place. Join the community." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://richiericardoo.netlify.app" />
-
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Richy — Self Development & Positivity" />
   <meta name="twitter:description" content="Real talk to help you grow and become the best version of yourself." />
-
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,22 +29,31 @@
     body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.7; opacity: 0; transition: opacity 0.5s ease; }
     body.loaded { opacity: 1; }
 
+    /* NAV */
     nav { position: sticky; top: 0; z-index: 100; background: rgba(250,255,247,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 1rem; }
     .nav-logo { font-size: 1.25rem; font-weight: 800; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; }
     .logo-icon { width: 36px; height: 36px; background: var(--sage); border-radius: 50% 0 50% 0; display: flex; align-items: center; justify-content: center; font-size: 18px; }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--ink-muted); font-weight: 600; font-size: 0.9rem; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--sage); }
-    .nav-links a.nav-active { color: var(--sage); }
     .nav-right { display: flex; align-items: center; gap: 1rem; }
     .dark-toggle { background: none; border: 1.5px solid var(--border); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.2s; color: var(--ink); }
     .dark-toggle:hover { border-color: var(--sun); background: var(--sun-light); }
     .nav-socials { display: flex; gap: 0.6rem; }
-    .nav-social-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--sage-light); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--sage-dark); font-size: 0.75rem; font-weight: 800; transition: background 0.2s, color 0.2s; border: 1px solid var(--border); }
+    .nav-social-btn { width: 32px; height: 32px; border-radius: 50%; background: var(--sage-light); display: flex; align-items: center; justify-content: center; text-decoration: none; color: var(--sage-dark); transition: background 0.2s, color 0.2s; border: 1px solid var(--border); }
+    .nav-social-btn svg { width: 16px; height: 16px; fill: currentColor; }
     .nav-social-btn:hover { background: var(--sage); color: white; border-color: var(--sage); }
     .nav-cta { background: var(--sun); color: white; border: none; padding: 10px 20px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-decoration: none; transition: background 0.2s; white-space: nowrap; }
     .nav-cta:hover { background: var(--sun-dark); }
 
+    /* TAB BAR */
+    .tab-bar { position: sticky; top: 64px; z-index: 99; background: var(--cream); border-bottom: 1px solid var(--border); display: flex; gap: 0.4rem; padding: 0.7rem 2rem; overflow-x: auto; scrollbar-width: none; }
+    .tab-bar::-webkit-scrollbar { display: none; }
+    .tab-btn-nav { flex-shrink: 0; background: transparent; border: none; padding: 8px 16px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.88rem; color: var(--ink-muted); cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+    .tab-btn-nav:hover { background: var(--sage-light); color: var(--sage-dark); }
+    .tab-btn-nav.tab-active { background: var(--sage); color: white; }
+    .tab-page { display: none; }
+    .tab-page.tab-page-active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* HERO */
     .hero-wrapper { background: linear-gradient(135deg, #fafff7 60%, #d8f3dc 100%); position: relative; overflow: hidden; }
     .hero { display: flex; align-items: center; justify-content: space-between; gap: 3rem; max-width: 1100px; margin: 0 auto; padding: 5rem 2rem 4rem; position: relative; z-index: 1; }
     .hero-text { flex: 1; }
@@ -68,7 +72,7 @@
     .hero-visual { flex: 0 0 400px; }
     .featured-video-card { background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: 0 8px 32px rgba(27,67,50,0.08); }
     .video-thumb { width: 100%; aspect-ratio: 16/9; background: #1B4332; display: flex; align-items: center; justify-content: center; position: relative; cursor: pointer; overflow: hidden; }
-    .thumb-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); display: flex; align-items: center; justify-content: center; transition: background 0.2s; z-index: 1; }
+    .thumb-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); z-index: 1; transition: background 0.2s; }
     .video-thumb:hover .thumb-overlay { background: rgba(0,0,0,0.15); }
     .play-btn { width: 56px; height: 56px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(0,0,0,0.3); transition: transform 0.2s; z-index: 3; }
     .video-thumb:hover .play-btn { transform: scale(1.1); }
@@ -81,6 +85,7 @@
     .pulse-dot { width: 8px; height: 8px; background: var(--sage); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; flex-shrink: 0; }
     @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
 
+    /* START HERE */
     .start-here { background: var(--sage-dark); color: white; padding: 3rem 2rem; }
     .start-here-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 3rem; align-items: center; }
     .start-here-text { flex: 1; }
@@ -90,22 +95,25 @@
     .start-card { flex: 0 0 340px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); overflow: hidden; text-decoration: none; transition: transform 0.2s; display: block; }
     .start-card:hover { transform: translateY(-4px); }
     .start-thumb { aspect-ratio: 16/9; background: #1B4332; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-    .start-play { width: 44px; height: 44px; background: var(--sun); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(255,154,60,0.4); z-index: 2; }
+    .start-play { width: 44px; height: 44px; background: var(--sun); border-radius: 50%; display: flex; align-items: center; justify-content: center; z-index: 2; }
     .start-play svg { width: 16px; height: 16px; fill: white; margin-left: 2px; }
     .start-body { padding: 1rem 1.1rem; }
     .start-body p { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sun); margin-bottom: 4px; }
     .start-body h3 { font-size: 0.95rem; font-weight: 700; color: white; line-height: 1.4; }
 
+    /* QUOTE */
     .quote-banner { background: var(--sun); padding: 2.5rem 2rem; text-align: center; }
     .quote-banner blockquote { font-family: 'Lora', serif; font-size: clamp(1.3rem, 3vw, 1.9rem); font-style: italic; font-weight: 600; color: white; max-width: 700px; margin: 0 auto; line-height: 1.4; }
     .quote-banner cite { display: block; margin-top: 0.75rem; font-family: 'Nunito', sans-serif; font-style: normal; font-size: 0.85rem; font-weight: 700; color: rgba(255,255,255,0.75); letter-spacing: 0.05em; text-transform: uppercase; }
 
+    /* SHARED SECTION */
     section { padding: 4rem 2rem; }
     .section-inner { max-width: 1100px; margin: 0 auto; }
     .section-tag { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--sage); margin-bottom: 0.5rem; }
     .section-title { font-family: 'Lora', serif; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 600; color: var(--ink); margin-bottom: 0.75rem; }
     .section-sub { font-size: 1rem; color: var(--ink-muted); max-width: 520px; margin-bottom: 2.5rem; }
 
+    /* TOPICS */
     .topics-section { background: var(--sage-light); }
     .topics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; }
     .topic-card { background: white; border-radius: var(--radius); border: 1px solid var(--border); padding: 1.5rem; transition: transform 0.2s; cursor: default; }
@@ -114,6 +122,7 @@
     .topic-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
     .topic-card p { font-size: 0.85rem; color: var(--ink-muted); }
 
+    /* VIDEOS */
     .videos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
     .video-card { background: var(--card-bg); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; text-decoration: none; display: block; position: relative; }
     .video-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(27,67,50,0.12); }
@@ -121,7 +130,7 @@
     .vc-play { width: 40px; height: 40px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,0.25); z-index: 2; transition: transform 0.2s; }
     .video-card:hover .vc-play { transform: scale(1.12); }
     .vc-play svg { width: 14px; height: 14px; fill: var(--sun-dark); margin-left: 2px; }
-    .watch-now { position: absolute; inset: 0; background: rgba(27,67,50,0.85); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; font-weight: 800; color: white; font-size: 1rem; letter-spacing: 0.02em; z-index: 3; }
+    .watch-now { position: absolute; inset: 0; background: rgba(27,67,50,0.85); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.2s; font-weight: 800; color: white; font-size: 1rem; z-index: 3; }
     .video-card:hover .watch-now { opacity: 1; }
     .vc-body { padding: 1rem 1.25rem 1.25rem; }
     .vc-category { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sage); margin-bottom: 6px; }
@@ -129,6 +138,47 @@
     .vc-meta { font-size: 0.82rem; color: var(--ink-soft); display: flex; gap: 12px; }
     .yt-btn { margin-top: 2.5rem; text-align: center; }
 
+    /* REBUILD */
+    .rebuild-section { background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%); padding: 5rem 2rem; color: white; }
+    .rebuild-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 4rem; align-items: center; }
+    .rebuild-left { flex: 0 0 380px; }
+    .rebuild-cover { border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); border: 3px solid rgba(255,154,60,0.4); width: 100%; }
+    .rebuild-cover img { width: 100%; display: block; }
+    .rebuild-price-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--sun); color: white; text-decoration: none; font-size: 1.1rem; font-weight: 800; padding: 10px 20px; border-radius: 50px; margin-top: 1.25rem; transition: background 0.2s; }
+    .rebuild-price-badge:hover { background: var(--sun-dark); }
+    .rebuild-right { flex: 1; }
+    .rebuild-tag { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--sun); margin-bottom: 0.5rem; }
+    .rebuild-right h2 { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; color: white; margin-bottom: 1rem; line-height: 1.2; }
+    .rebuild-right h2 em { font-style: italic; color: var(--sun); }
+    .rebuild-desc { font-size: 1rem; color: rgba(255,255,255,0.75); margin-bottom: 2rem; line-height: 1.7; max-width: 480px; }
+    .rebuild-quote { background: rgba(255,255,255,0.07); border-left: 3px solid var(--sun); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin-bottom: 2rem; font-style: italic; color: rgba(255,255,255,0.9); font-size: 0.95rem; line-height: 1.6; }
+    .rebuild-preview { margin-bottom: 2rem; }
+    .rebuild-preview h3 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sun); margin-bottom: 1rem; }
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+    .preview-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem; transition: background 0.2s; }
+    .preview-card:hover { background: rgba(255,255,255,0.1); }
+    .preview-section { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sun); margin-bottom: 6px; }
+    .preview-q { font-size: 0.82rem; color: rgba(255,255,255,0.8); line-height: 1.5; font-style: italic; }
+    .rebuild-includes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 2rem; list-style: none; }
+    .rebuild-includes li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: rgba(255,255,255,0.85); }
+    .rebuild-includes .dot { width: 20px; height: 20px; background: var(--sun); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.65rem; font-weight: 700; color: white; }
+    .rebuild-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--sun); color: white; text-decoration: none; padding: 16px 32px; border-radius: 50px; font-weight: 800; font-size: 1.05rem; transition: background 0.2s, transform 0.15s; box-shadow: 0 8px 24px rgba(255,154,60,0.4); }
+    .rebuild-cta:hover { background: var(--sun-dark); transform: scale(1.03); }
+    .rebuild-note { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 0.75rem; }
+
+    /* GEAR */
+    .gear-section { background: var(--sage-light); }
+    .gear-disclosure { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.25rem; font-size: 0.82rem; color: var(--ink-muted); margin-bottom: 2rem; max-width: 620px; }
+    .gear-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .gear-card { background: white; border-radius: var(--radius); border: 1px solid var(--border); padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
+    .gear-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(27,67,50,0.1); }
+    .gear-icon { width: 52px; height: 52px; background: var(--sage-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 1rem; }
+    .gear-card h3 { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
+    .gear-card p { font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 1.1rem; }
+    .gear-link { display: inline-flex; align-items: center; gap: 6px; background: var(--sun); color: white; text-decoration: none; padding: 10px 18px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; transition: background 0.2s; }
+    .gear-link:hover { background: var(--sun-dark); }
+
+    /* ABOUT */
     .about-section { background: #EDF7EE; }
     .about-inner { display: flex; gap: 4rem; align-items: center; }
     .about-avatar { flex: 0 0 260px; text-align: center; }
@@ -140,9 +190,10 @@
     .about-text p { color: var(--ink-muted); margin-bottom: 1rem; font-size: 1rem; }
     .values-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin: 1.5rem 0; }
     .values-list li { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); }
-    .check { width: 22px; height: 22px; background: var(--sage); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(45,106,79,0.2); }
+    .check { width: 22px; height: 22px; background: var(--sage); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .check svg { width: 12px; height: 12px; stroke: white; fill: none; stroke-width: 2.5; }
 
+    /* COMMUNITY */
     .community-section { background: var(--cream); padding: 4rem 2rem; }
     .community-tabs { display: flex; gap: 0.75rem; margin-bottom: 2rem; flex-wrap: wrap; }
     .tab-btn { padding: 10px 20px; border-radius: 50px; border: 2px solid var(--border); background: white; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.88rem; cursor: pointer; transition: all 0.2s; color: var(--ink-muted); }
@@ -157,11 +208,12 @@
     .community-form textarea { min-height: 130px; }
     .community-form select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23A9997F' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
     .char-count { font-size: 0.78rem; color: var(--ink-soft); text-align: right; margin-top: -1rem; margin-bottom: 1.25rem; }
-    .submit-btn { background: var(--sun); color: white; border: none; padding: 13px 28px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s, transform 0.15s; display: inline-flex; align-items: center; gap: 8px; }
-    .submit-btn:hover { background: var(--sun-dark); transform: scale(1.03); }
+    .submit-btn { background: var(--sun); color: white; border: none; padding: 13px 28px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
+    .submit-btn:hover { background: var(--sun-dark); }
     .success-msg { display: none; background: var(--sage-light); border: 1.5px solid var(--sage); border-radius: 12px; padding: 1rem 1.25rem; margin-top: 1rem; color: var(--sage-dark); font-weight: 700; font-size: 0.95rem; }
     .form-note { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.75rem; }
 
+    /* NEWSLETTER */
     .newsletter-section { background: var(--sage-dark); color: white; text-align: center; padding: 4rem 2rem; }
     .newsletter-section .section-tag { color: var(--sun); }
     .newsletter-section .section-title { color: white; }
@@ -169,80 +221,52 @@
     .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; flex-wrap: wrap; justify-content: center; }
     .newsletter-form input[type="email"] { flex: 1; min-width: 220px; padding: 14px 20px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.2); font-family: 'Nunito', sans-serif; font-size: 0.95rem; outline: none; background: rgba(255,255,255,0.1); color: white; }
     .newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
-    .newsletter-form button { background: var(--sun); color: white; border: none; padding: 14px 28px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: background 0.2s; }
+    .newsletter-form button { background: var(--sun); color: white; border: none; padding: 14px 28px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
     .newsletter-form button:hover { background: var(--sun-dark); }
     .nl-note { margin-top: 1rem; font-size: 0.82rem; color: rgba(255,255,255,0.35); }
 
+    /* FOOTER */
     footer { background: var(--sage-dark); border-top: 1px solid rgba(255,255,255,0.06); padding: 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
     .footer-brand { color: white; font-weight: 700; font-size: 1rem; }
     .footer-copy { color: rgba(255,255,255,0.3); font-size: 0.8rem; margin-top: 2px; }
     .social-links { display: flex; gap: 0.75rem; }
-    .social-links a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; text-decoration: none; color: rgba(255,255,255,0.55); font-weight: 700; font-size: 0.78rem; transition: background 0.2s, color 0.2s; border: 1px solid rgba(255,255,255,0.1); }
+    .social-links a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.07); display: flex; align-items: center; justify-content: center; text-decoration: none; color: rgba(255,255,255,0.55); transition: background 0.2s, color 0.2s; border: 1px solid rgba(255,255,255,0.1); }
+    .social-links a svg { width: 17px; height: 17px; fill: currentColor; }
     .social-links a:hover { background: var(--sun); color: white; border-color: var(--sun); }
 
-    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--sun); color: white; border: none; border-radius: 50%; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 16px rgba(201,111,16,0.35); opacity: 0; transform: translateY(12px); transition: opacity 0.3s, transform 0.3s, background 0.2s; z-index: 999; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    /* BACK TO TOP */
+    .back-to-top { position: fixed; bottom: 2rem; right: 2rem; width: 44px; height: 44px; background: var(--sun); color: white; border: none; border-radius: 50%; font-size: 1.2rem; cursor: pointer; box-shadow: 0 4px 16px rgba(201,111,16,0.35); opacity: 0; transform: translateY(12px); transition: opacity 0.3s, transform 0.3s; z-index: 999; display: flex; align-items: center; justify-content: center; text-decoration: none; }
     .back-to-top.visible { opacity: 1; transform: translateY(0); }
     .back-to-top:hover { background: var(--sun-dark); }
 
+    /* COOKIE */
     .cookie-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--sage-dark); color: rgba(255,255,255,0.8); font-size: 0.82rem; padding: 0.9rem 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; z-index: 9999; flex-wrap: wrap; transform: translateY(100%); transition: transform 0.4s ease; }
     .cookie-bar.visible { transform: translateY(0); }
-    .cookie-bar p { margin: 0; }
     .cookie-bar span { color: var(--sun); font-weight: 700; }
-    .cookie-dismiss { background: var(--sun); color: white; border: none; padding: 7px 16px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer; white-space: nowrap; transition: background 0.2s; }
-    .cookie-dismiss:hover { background: var(--sun-dark); }
+    .cookie-dismiss { background: var(--sun); color: white; border: none; padding: 7px 16px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
 
+    /* DARK MODE */
     body.dark { --cream: #071a0e; --ink: #e0f0e4; --ink-muted: #7aaa88; --ink-soft: #4a7a58; --card-bg: #0f2018; --border: #1a3828; --sun-light: #2a1f10; --sage-light: #0a1f12; }
     body.dark nav { background: rgba(7,26,14,0.95); }
-    body.dark .topic-card, body.dark .community-form { background: #0f2018; }
-    body.dark .tab-btn { background: #0f2018; color: var(--ink-muted); }
+    body.dark .topic-card, body.dark .community-form, body.dark .gear-card { background: #0f2018; }
+    body.dark .tab-btn, body.dark .tab-btn-nav:not(.tab-active) { background: #0f2018; color: var(--ink-muted); }
+    body.dark .tab-bar { background: var(--cream); }
     body.dark .community-form input, body.dark .community-form textarea, body.dark .community-form select { background: #071a0e; color: var(--ink); border-color: #1a3828; }
     body.dark .hero-wrapper { background: linear-gradient(135deg, #071a0e 60%, #0a1f12 100%); }
     body.dark .quote-banner { background: #C96F10; }
     body.dark footer { background: #04100a; }
+    body.dark .gear-disclosure { background: #0f2018; }
 
+    /* CONFETTI */
     .confetti-piece { position: fixed; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 99999; animation: confetti-fall linear forwards; }
     @keyframes confetti-fall { 0% { transform: translateY(-20px) rotate(0deg); opacity: 1; } 100% { transform: translateY(100vh) rotate(720deg); opacity: 0; } }
 
+    /* SKELETON */
     .skeleton-card { pointer-events: none; }
     .skeleton-thumb { aspect-ratio: 16/9; background: linear-gradient(90deg, #d8f3dc 25%, #b7e4c7 50%, #d8f3dc 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
     .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, #d8f3dc 25%, #b7e4c7 50%, #d8f3dc 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; margin-bottom: 10px; }
     .skeleton-line.short { width: 40%; height: 11px; }
-    .skeleton-line.xshort { width: 60%; height: 11px; }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-    /* REBUILD SECTION */
-    .rebuild-section { background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 100%); padding: 5rem 2rem; color: white; }
-    .rebuild-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 4rem; align-items: center; }
-    .rebuild-left { flex: 0 0 380px; }
-    .rebuild-cover { border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.4); border: 3px solid rgba(255,154,60,0.4); width: 100%; }
-    .rebuild-cover img { width: 100%; display: block; }
-    .rebuild-price-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--sun); color: white; font-size: 1.1rem; font-weight: 800; padding: 10px 20px; border-radius: 50px; margin-top: 1.25rem; }
-    .rebuild-price-badge s { opacity: 0.6; font-size: 0.85rem; font-weight: 600; }
-    .rebuild-right { flex: 1; }
-    .rebuild-tag { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--sun); margin-bottom: 0.5rem; }
-    .rebuild-right h2 { font-family: 'Lora', serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; color: white; margin-bottom: 1rem; line-height: 1.2; }
-    .rebuild-right h2 em { font-style: italic; color: var(--sun); }
-    .rebuild-desc { font-size: 1rem; color: rgba(255,255,255,0.75); margin-bottom: 2rem; line-height: 1.7; max-width: 480px; }
-    .rebuild-quote { background: rgba(255,255,255,0.07); border-left: 3px solid var(--sun); border-radius: 0 12px 12px 0; padding: 1rem 1.25rem; margin-bottom: 2rem; font-style: italic; color: rgba(255,255,255,0.9); font-size: 0.95rem; line-height: 1.6; }
-    .rebuild-preview { margin-bottom: 2rem; }
-    .rebuild-preview h3 { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--sun); margin-bottom: 1rem; }
-    .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-    .preview-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem; transition: background 0.2s; }
-    .preview-card:hover { background: rgba(255,255,255,0.1); }
-    .preview-section { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--sun); margin-bottom: 6px; }
-    .preview-q { font-size: 0.82rem; color: rgba(255,255,255,0.8); line-height: 1.5; font-style: italic; }
-    .rebuild-includes { display: flex; flex-direction: column; gap: 8px; margin-bottom: 2rem; }
-    .rebuild-includes li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: rgba(255,255,255,0.85); list-style: none; }
-    .rebuild-includes .dot { width: 20px; height: 20px; background: var(--sun); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.65rem; font-weight: 700; color: white; }
-    .rebuild-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--sun); color: white; text-decoration: none; padding: 16px 32px; border-radius: 50px; font-weight: 800; font-size: 1.05rem; transition: background 0.2s, transform 0.15s; box-shadow: 0 8px 24px rgba(255,154,60,0.4); }
-    .rebuild-cta:hover { background: var(--sun-dark); transform: scale(1.03); }
-    .rebuild-note { font-size: 0.78rem; color: rgba(255,255,255,0.4); margin-top: 0.75rem; }
-
-    @media (max-width: 768px) {
-      .rebuild-inner { flex-direction: column; gap: 2.5rem; }
-      .rebuild-left { flex: unset; width: 100%; max-width: 340px; margin: 0 auto; }
-      .preview-grid { grid-template-columns: 1fr; }
-    }
 
     @media (max-width: 768px) {
       .hero { flex-direction: column; padding: 3rem 1.5rem 2.5rem; }
@@ -250,399 +274,336 @@
       .about-inner { flex-direction: column; gap: 2rem; }
       .about-avatar { flex: unset; }
       nav { padding: 0 1rem; }
-      .nav-links { display: none; }
+      .tab-bar { padding: 0.6rem 1rem; }
       .start-here-inner { flex-direction: column; }
       .start-card { flex: unset; width: 100%; }
+      .rebuild-inner { flex-direction: column; gap: 2.5rem; }
+      .rebuild-left { flex: unset; width: 100%; max-width: 340px; margin: 0 auto; }
+      .preview-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
   <nav>
-    <a href="#" class="nav-logo">
-      <span class="logo-icon">🌿</span>
-      Richy
-    </a>
-    <ul class="nav-links">
-      <li><a href="#start-here">Start Here</a></li>
-      <li><a href="#videos">Videos</a></li>
-      <li><a href="#topics">Topics</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#rebuild">Workbook</a></li>
-      <li><a href="#community">Community</a></li>
-    </ul>
+    <a href="#" class="nav-logo"><span class="logo-icon">🌿</span> Richy</a>
     <div class="nav-right">
       <button class="dark-toggle" onclick="toggleDark()" id="darkBtn" title="Toggle dark mode">🌙</button>
       <div class="nav-socials">
-        <a href="https://www.instagram.com/richiericardoo" target="_blank" class="nav-social-btn" title="Instagram">IG</a>
-        <a href="https://www.tiktok.com/@richiericardoo" target="_blank" class="nav-social-btn" title="TikTok">TT</a>
-        <a href="https://www.twitch.tv/r1ch1y" target="_blank" class="nav-social-btn" title="Twitch">Tw</a>
+        <a href="https://www.instagram.com/richiericardoo" target="_blank" class="nav-social-btn" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.72 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg>
+        </a>
+        <a href="https://www.tiktok.com/@richiericardoo" target="_blank" class="nav-social-btn" title="TikTok">
+          <svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+        </a>
+        <a href="https://www.twitch.tv/r1ch1y" target="_blank" class="nav-social-btn" title="Twitch">
+          <svg viewBox="0 0 24 24"><path d="M11.64 5.93h1.43v4.28h-1.43m3.93-4.28H17v4.28h-1.43M7 2 3.43 5.57v12.86h4.28V22l3.58-3.57h2.85L20.57 12V2m-1.43 9.29-2.85 2.85h-2.86l-2.5 2.5v-2.5H7.71V3.43h11.43Z"/></svg>
+        </a>
       </div>
       <a href="https://www.youtube.com/@richiey" target="_blank" class="nav-cta">Subscribe ▶</a>
     </div>
   </nav>
 
-  <div class="hero-wrapper">
-  <div class="hero">
-    <div class="hero-text">
-      <span class="hero-badge">🌿 New videos every week</span>
-      <h1>Let's grow into the <em>best version</em> of ourselves</h1>
-      <p class="hero-desc">Self-development, self-improvement, and positivity — real talk to help you grow, love yourself, and make the world a better place. 🌍</p>
-      <div class="hero-actions">
-        <a href="https://www.youtube.com/@richiey" target="_blank" class="btn-primary">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.6 5 12 5 12 5s-4.6 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.1 6.8.2 6.8.2s4.6 0 7-.2c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM10 14.5v-5.5l5.5 2.8L10 14.5z"/></svg>
-          Watch on YouTube
-        </a>
-        <a href="#about" class="btn-secondary">My story →</a>
-      </div>
-      <div class="hero-stats">
-        <div><div class="stat-num" id="video-count">Growing</div><div class="stat-label">Videos & counting 🌱</div></div>
-        <div><div class="stat-num">Weekly</div><div class="stat-label">New content</div></div>
-        <div><div class="stat-num">🌍</div><div class="stat-label">Spreading positivity</div></div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="featured-video-card">
-        <div class="video-thumb" id="hero-thumb" onclick="window.open('https://youtu.be/Fqb57wt4t-U','_blank')" style="cursor:pointer;">
-          <img id="hero-thumb-img" src="https://img.youtube.com/vi/Fqb57wt4t-U/mqdefault.jpg" alt="Latest video" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
-          <span class="thumb-label">🔴 Latest</span>
-          <div class="thumb-overlay"></div>
-          <div class="play-btn">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          </div>
-        </div>
-        <div class="video-meta">
-          <h3 id="hero-title">Your Life Is What You Think It Is</h3>
-          <p id="hero-meta">Latest · 1 day ago</p>
-        </div>
-        <div class="active-bar">
-          <span class="pulse-dot"></span>
-          New video every week — never miss one
-        </div>
-      </div>
-    </div>
-  </div>
+  <div class="tab-bar">
+    <button class="tab-btn-nav tab-active" onclick="showTab('home')" data-tab="home">🏠 Home</button>
+    <button class="tab-btn-nav" onclick="showTab('videos')" data-tab="videos">🎬 Videos</button>
+    <button class="tab-btn-nav" onclick="showTab('rebuild')" data-tab="rebuild">📖 Workbook</button>
+    <button class="tab-btn-nav" onclick="showTab('gear')" data-tab="gear">🎙️ Gear & Books</button>
+    <button class="tab-btn-nav" onclick="showTab('community')" data-tab="community">💬 Community</button>
   </div>
 
-  <div class="start-here" id="start-here">
-    <div class="start-here-inner">
-      <div class="start-here-text">
-        <p class="start-tag">👋 New here?</p>
-        <h2>Not sure where to start?<br>Watch this first.</h2>
-        <p>If you're new to the channel, this is the best place to begin. It'll give you a feel for what Richy is all about and why this community exists.</p>
-        <a href="https://youtu.be/2IzbH_hvOjk" target="_blank" class="btn-primary">Watch the intro video →</a>
+  <!-- HOME TAB -->
+  <div class="tab-page tab-page-active" id="page-home">
+    <div class="hero-wrapper">
+      <div class="hero">
+        <div class="hero-text">
+          <span class="hero-badge">🌿 New videos every week</span>
+          <h1>Let's grow into the <em>best version</em> of ourselves</h1>
+          <p class="hero-desc">Self-development, self-improvement, and positivity — real talk to help you grow, love yourself, and make the world a better place. 🌍</p>
+          <div class="hero-actions">
+            <a href="https://www.youtube.com/@richiey" target="_blank" class="btn-primary">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.6 5 12 5 12 5s-4.6 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.1 6.8.2 6.8.2s4.6 0 7-.2c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM10 14.5v-5.5l5.5 2.8L10 14.5z"/></svg>
+              Watch on YouTube
+            </a>
+            <a href="#" onclick="showTab('home'); return false;" class="btn-secondary">My story →</a>
+          </div>
+          <div class="hero-stats">
+            <div><div class="stat-num" id="video-count">Growing</div><div class="stat-label">Videos & counting 🌱</div></div>
+            <div><div class="stat-num">Weekly</div><div class="stat-label">New content</div></div>
+            <div><div class="stat-num">🌍</div><div class="stat-label">Spreading positivity</div></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="featured-video-card">
+            <div class="video-thumb" id="hero-thumb" onclick="window.open('https://youtu.be/Fqb57wt4t-U','_blank')" style="cursor:pointer;">
+              <img id="hero-thumb-img" src="https://img.youtube.com/vi/Fqb57wt4t-U/mqdefault.jpg" alt="Latest video" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
+              <span class="thumb-label">🔴 Latest</span>
+              <div class="thumb-overlay"></div>
+              <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+            </div>
+            <div class="video-meta">
+              <h3 id="hero-title">Your Life Is What You Think It Is</h3>
+              <p id="hero-meta">Latest · 1 day ago</p>
+            </div>
+            <div class="active-bar"><span class="pulse-dot"></span> New video every week — never miss one</div>
+          </div>
+        </div>
       </div>
-      <a href="https://youtu.be/2IzbH_hvOjk" target="_blank" class="start-card">
-        <div class="start-thumb">
-          <img src="https://img.youtube.com/vi/2IzbH_hvOjk/mqdefault.jpg" alt="Start Here" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;" onerror="this.style.display='none'" />
-          <div class="start-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-          <span style="position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,0.8);color:white;font-size:0.7rem;font-weight:700;padding:2px 6px;border-radius:3px;z-index:2;">24:02</span>
-        </div>
-        <div class="start-body">
-          <p>Start here 🌱</p>
-          <h3>I'm Done Starting Over — This Time Will Be Different</h3>
-        </div>
-      </a>
     </div>
+
+    <div class="start-here">
+      <div class="start-here-inner">
+        <div class="start-here-text">
+          <p class="start-tag">👋 New here?</p>
+          <h2>Not sure where to start?<br>Watch this first.</h2>
+          <p>If you're new to the channel, this is the best place to begin. It'll give you a feel for what Richy is all about and why this community exists.</p>
+          <a href="https://youtu.be/2IzbH_hvOjk" target="_blank" class="btn-primary">Watch the intro video →</a>
+        </div>
+        <a href="https://youtu.be/2IzbH_hvOjk" target="_blank" class="start-card">
+          <div class="start-thumb">
+            <img src="https://img.youtube.com/vi/2IzbH_hvOjk/mqdefault.jpg" alt="Start Here" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.85;" onerror="this.style.display='none'" />
+            <div class="start-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          </div>
+          <div class="start-body"><p>Start here 🌱</p><h3>I'm Done Starting Over — This Time Will Be Different</h3></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="quote-banner">
+      <blockquote>"Anything is possible once you love and respect who you are." 🌿<cite>— Ricardo, Richy</cite></blockquote>
+    </div>
+
+    <section class="topics-section">
+      <div class="section-inner">
+        <p class="section-tag">What we cover</p>
+        <h2 class="section-title">Topics close to my heart</h2>
+        <p class="section-sub">Everything I make is designed to help you grow — as a person, and as part of this world.</p>
+        <div class="topics-grid">
+          <div class="topic-card"><span class="topic-icon">🧠</span><h3>Self-Development</h3><p>Level up who you are, one step at a time.</p></div>
+          <div class="topic-card"><span class="topic-icon">💛</span><h3>Self-Love</h3><p>Learn to value and show up for yourself.</p></div>
+          <div class="topic-card"><span class="topic-icon">✨</span><h3>Positivity</h3><p>Shift your mindset and energy every day.</p></div>
+          <div class="topic-card"><span class="topic-icon">🧘</span><h3>Mental Health</h3><p>Real conversations about how we feel inside.</p></div>
+          <div class="topic-card"><span class="topic-icon">🌍</span><h3>Making an Impact</h3><p>How we can make the world better together.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="section-inner about-inner">
+        <div class="about-avatar">
+          <div class="avatar-circle">
+            <img src="photo-about.jpeg" alt="Ricardo" onerror="this.style.display='none'" />
+          </div>
+          <div class="avatar-name">Ricardo</div>
+          <div class="avatar-title">Creator of Richy</div>
+        </div>
+        <div class="about-text">
+          <h2>Welcome to the community! 🌍🤗</h2>
+          <p>You made it here for a reason — and I'm so glad you did. You're now part of a community of people who are all on the same journey: growing, improving, and becoming the best version of themselves. You belong here.</p>
+          <p>My name is Ricardo. My dream is to make this world a better place — wayyy more positive than how it is now. I want all of us as a society to be there for one another, but especially for ourselves. And I believe we will. 🌍</p>
+          <ul class="values-list">
+            <li><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Growing and learning as a person</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Spreading real positivity in the world</li>
+            <li><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Being there for each other and ourselves</li>
+          </ul>
+          <a href="https://www.youtube.com/@richiey" target="_blank" class="btn-primary" style="display:inline-flex;">Subscribe and join the journey 🌱</a>
+        </div>
+      </div>
+    </section>
   </div>
 
-  <div class="quote-banner">
-    <blockquote>
-      "Anything is possible once you love and respect who you are." 🌿
-      <cite>— Ricardo, Richy</cite>
-    </blockquote>
+  <!-- VIDEOS TAB -->
+  <div class="tab-page" id="page-videos">
+    <section id="videos">
+      <div class="section-inner">
+        <p class="section-tag">Latest videos</p>
+        <h2 class="section-title">Start watching</h2>
+        <p class="section-sub">Real, honest content every week to keep you growing and moving forward.</p>
+        <div class="videos-grid" id="videos-grid">
+          <div class="video-card skeleton-card"><div class="vc-thumb skeleton-thumb"></div><div class="vc-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div></div>
+          <div class="video-card skeleton-card"><div class="vc-thumb skeleton-thumb"></div><div class="vc-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div></div>
+          <div class="video-card skeleton-card"><div class="vc-thumb skeleton-thumb"></div><div class="vc-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div></div>
+        </div>
+        <div class="yt-btn"><a href="https://www.youtube.com/@richiey" target="_blank" class="btn-primary">See all videos on YouTube →</a></div>
+      </div>
+    </section>
   </div>
 
-  <section class="topics-section" id="topics">
-    <div class="section-inner">
-      <p class="section-tag">What we cover</p>
-      <h2 class="section-title">Topics close to my heart</h2>
-      <p class="section-sub">Everything I make is designed to help you grow — as a person, and as part of this world.</p>
-      <div class="topics-grid">
-        <div class="topic-card"><span class="topic-icon">🧠</span><h3>Self-Development</h3><p>Level up who you are, one step at a time.</p></div>
-        <div class="topic-card"><span class="topic-icon">💛</span><h3>Self-Love</h3><p>Learn to value and show up for yourself.</p></div>
-        <div class="topic-card"><span class="topic-icon">✨</span><h3>Positivity</h3><p>Shift your mindset and energy every day.</p></div>
-        <div class="topic-card"><span class="topic-icon">🧘</span><h3>Mental Health</h3><p>Real conversations about how we feel inside.</p></div>
-        <div class="topic-card"><span class="topic-icon">🌍</span><h3>Making an Impact</h3><p>How we can make the world better together.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="videos">
-    <div class="section-inner">
-      <p class="section-tag">Latest videos</p>
-      <h2 class="section-title">Start watching</h2>
-      <p class="section-sub">Real, honest content every week to keep you growing and moving forward.</p>
-      <div class="videos-grid" id="videos-grid">
-
-        <a class="video-card" href="https://youtu.be/Fqb57wt4t-U" target="_blank">
-          <div class="vc-thumb" style="background:#1B4332;">
-            <img src="https://img.youtube.com/vi/Fqb57wt4t-U/mqdefault.jpg" alt="Your Life Is What You Think It Is" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
-            <div class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-            <div class="watch-now">Watch Now →</div>
+  <!-- WORKBOOK TAB -->
+  <div class="tab-page" id="page-rebuild">
+    <section class="rebuild-section">
+      <div class="rebuild-inner">
+        <div class="rebuild-left">
+          <div class="rebuild-cover">
+            <img src="rebuild-cover.png" alt="REBUILD Workbook by Richie Ricardo" />
           </div>
-          <div class="vc-body">
-            <p class="vc-category">Mindset</p>
-            <h3 class="vc-title">Your Life Is What You Think It Is</h3>
-            <div class="vc-meta"><span>Latest</span><span>1 day ago</span></div>
-          </div>
-        </a>
-
-        <a class="video-card" href="https://youtu.be/5Wn0LvrZ1IU" target="_blank">
-          <div class="vc-thumb" style="background:#2D6A4F;">
-            <img src="https://img.youtube.com/vi/5Wn0LvrZ1IU/mqdefault.jpg" alt="Struggle Is What Makes Us Who We Are" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
-            <div class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-            <div class="watch-now">Watch Now →</div>
-          </div>
-          <div class="vc-body">
-            <p class="vc-category">Growth</p>
-            <h3 class="vc-title">Struggle Is What Makes Us Who We Are</h3>
-            <div class="vc-meta"><span>2 days ago</span></div>
-          </div>
-        </a>
-
-        <a class="video-card" href="https://youtu.be/1cPzIJG7oGU" target="_blank">
-          <div class="vc-thumb" style="background:#40916C;">
-            <img src="https://img.youtube.com/vi/1cPzIJG7oGU/mqdefault.jpg" alt="Life Will Never Fully Align" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
-            <div class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-            <div class="watch-now">Watch Now →</div>
-          </div>
-          <div class="vc-body">
-            <p class="vc-category">Mindset</p>
-            <h3 class="vc-title">Life Will Never Fully Align</h3>
-            <div class="vc-meta"><span>21 views</span><span>3 days ago</span></div>
-          </div>
-        </a>
-
-        <a class="video-card" href="https://youtu.be/Awtiw65USYc" target="_blank">
-          <div class="vc-thumb" style="background:#1B4332;">
-            <img src="https://img.youtube.com/vi/Awtiw65USYc/mqdefault.jpg" alt="You're Not Behind in Life" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
-            <div class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-            <div class="watch-now">Watch Now →</div>
-          </div>
-          <div class="vc-body">
-            <p class="vc-category">Self-Worth</p>
-            <h3 class="vc-title">You're Not Behind in Life</h3>
-            <div class="vc-meta"><span>45 views</span><span>10 days ago</span></div>
-          </div>
-        </a>
-
-        <a class="video-card" href="https://youtu.be/UARSqqWWwKg" target="_blank">
-          <div class="vc-thumb" style="background:#081C15;">
-            <img src="https://img.youtube.com/vi/UARSqqWWwKg/mqdefault.jpg" alt="The Problem With Nostalgia" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
-            <div class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-            <div class="watch-now">Watch Now →</div>
-          </div>
-          <div class="vc-body">
-            <p class="vc-category">Mindset</p>
-            <h3 class="vc-title">The Problem With Nostalgia</h3>
-            <div class="vc-meta"><span>55 views</span><span>2 weeks ago</span></div>
-          </div>
-        </a>
-
-        <a class="video-card" href="https://youtu.be/yZGCpNRpFfA" target="_blank">
-          <div class="vc-thumb" style="background:#1a3828;">
-            <img src="https://img.youtube.com/vi/yZGCpNRpFfA/mqdefault.jpg" alt="Nothing Changes Until You Change How You Respond" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
-            <div class="vc-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-            <div class="watch-now">Watch Now →</div>
-          </div>
-          <div class="vc-body">
-            <p class="vc-category">Growth</p>
-            <h3 class="vc-title">Nothing Changes Until You Change How You Respond</h3>
-            <div class="vc-meta"><span>47 views</span><span>3 weeks ago</span></div>
-          </div>
-        </a>
-
-      </div>
-      <div class="yt-btn">
-        <a href="https://www.youtube.com/@richiey" target="_blank" class="btn-primary">See all videos on YouTube →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- REBUILD WORKBOOK -->
-  <section class="rebuild-section" id="rebuild">
-    <div class="rebuild-inner">
-      <div class="rebuild-left">
-        <div class="rebuild-cover">
-          <img src="rebuild-cover.png" alt="REBUILD Workbook by Richie Ricardo" />
-        </div>
-        <div style="text-align:center;">
-          <div class="rebuild-price-badge">
-            Only $9 🌿
+          <div style="text-align:center;">
+            <a href="https://richiericardo.gumroad.com" target="_blank" class="rebuild-price-badge">Only $9 🌿</a>
           </div>
         </div>
-      </div>
-      <div class="rebuild-right">
-        <p class="rebuild-tag">📖 New workbook by Richie Ricardo</p>
-        <h2>REBUILD — <em>Start Over.<br>Grow Through It.<br>Become Who You're Meant to Be.</em></h2>
-        <p class="rebuild-desc">This isn't a self-help book full of quotes you forget by tomorrow. It's a workbook built from real experiences — the same struggles I talk about on my channel — with reflection prompts that actually make you sit with your life instead of scrolling past it.</p>
-        <div class="rebuild-quote">"The mistake people make isn't failing to start over. It's waiting for the right moment to do it."</div>
-
-        <div class="rebuild-preview">
-          <h3>🔍 Sneak peek — what's inside:</h3>
-          <div class="preview-grid">
-            <div class="preview-card" style="border:1px solid rgba(255,154,60,0.4);background:rgba(255,154,60,0.08);">
-              <p class="preview-section" style="color:var(--sun);">✏️ Try this — Section 1</p>
-              <p class="preview-q" style="color:rgba(255,255,255,0.95);font-style:normal;font-weight:600;">"What have you been telling yourself you'll do 'once ___ happens'? Be honest — is that a real condition, or is that just fear wearing a disguise?"</p>
-              <p style="font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:8px;font-style:italic;">This prompt is inside the workbook. There are 27 more like it.</p>
-            </div>
-            <div class="preview-card">
-              <p class="preview-section">Section 2 — You're Not Behind</p>
-              <p class="preview-q">"You're comparing your behind the scenes to their highlight reel. That was never a fair fight."</p>
-            </div>
-            <div class="preview-card">
-              <p class="preview-section">Section 3 — Struggle Makes Us</p>
-              <p class="preview-q">"Every struggle teaches you something. Not some struggles. Not the convenient ones. Every single one."</p>
-            </div>
-            <div class="preview-card">
-              <p class="preview-section">Section 4 — Change How You Respond</p>
-              <p class="preview-q">"You are not the side character in your own life. You are the main character — and how you meet life was always yours to control."</p>
+        <div class="rebuild-right">
+          <p class="rebuild-tag">📖 New workbook by Richie Ricardo</p>
+          <h2>REBUILD — <em>Start Over.<br>Grow Through It.<br>Become Who You're Meant to Be.</em></h2>
+          <p class="rebuild-desc">This isn't a self-help book full of quotes you forget by tomorrow. It's a workbook built from real experiences — the same struggles I talk about on my channel — with reflection prompts that actually make you sit with your life instead of scrolling past it.</p>
+          <div class="rebuild-quote">"The mistake people make isn't failing to start over. It's waiting for the right moment to do it."</div>
+          <div class="rebuild-preview">
+            <h3>🔍 Sneak peek — what's inside:</h3>
+            <div class="preview-grid">
+              <div class="preview-card" style="border:1px solid rgba(255,154,60,0.4);background:rgba(255,154,60,0.08);">
+                <p class="preview-section" style="color:var(--sun);">✏️ Try this — Section 1</p>
+                <p class="preview-q" style="color:rgba(255,255,255,0.95);font-style:normal;font-weight:600;">"What have you been telling yourself you'll do 'once ___ happens'? Be honest — is that a real condition, or is that just fear wearing a disguise?"</p>
+                <p style="font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:8px;font-style:italic;">This prompt is inside the workbook. There are 27 more like it.</p>
+              </div>
+              <div class="preview-card">
+                <p class="preview-section">Section 2 — You're Not Behind</p>
+                <p class="preview-q">"You're comparing your behind the scenes to their highlight reel. That was never a fair fight."</p>
+              </div>
+              <div class="preview-card">
+                <p class="preview-section">Section 3 — Struggle Makes Us</p>
+                <p class="preview-q">"Every struggle teaches you something. Not some struggles. Not the convenient ones. Every single one."</p>
+              </div>
+              <div class="preview-card">
+                <p class="preview-section">Section 4 — Change How You Respond</p>
+                <p class="preview-q">"You are not the side character in your own life. You are the main character — how you meet life was always yours to control."</p>
+              </div>
             </div>
           </div>
-        </div>
-
-        <ul class="rebuild-includes">
-          <li><span class="dot">✓</span> 4 deep sections on real life struggles</li>
-          <li><span class="dot">✓</span> 28+ honest reflection prompts</li>
-          <li><span class="dot">✓</span> Written from real experience — not theory</li>
-          <li><span class="dot">✓</span> Go at your own pace, come back anytime</li>
-          <li><span class="dot">✓</span> Instant digital download</li>
-        </ul>
-
-        <a href="https://richy.gumroad.com" target="_blank" class="rebuild-cta">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          Get REBUILD for $9 →
-        </a>
-        <p class="rebuild-note">Instant download. Available on any device. 💛</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="about-section" id="about">
-    <div class="section-inner about-inner">
-      <div class="about-avatar">
-        <div class="avatar-circle"><img src="photo-about.jpeg" alt="Ricardo" /></div>
-        <div class="avatar-name">Ricardo</div>
-        <div class="avatar-title">Creator of Richy</div>
-      </div>
-      <div class="about-text">
-        <h2>Welcome to the community! 🌍🤗</h2>
-        <p>You made it here for a reason — and I'm so glad you did. You're now part of a community of people who are all on the same journey: growing, improving, and becoming the best version of themselves. You belong here.</p>
-        <p>My name is Ricardo. My dream is to make this world a better place — wayyy more positive than how it is now. I want all of us as a society to be there for one another, but especially for ourselves. And I believe we will. 🌍</p>
-        <ul class="values-list">
-          <li><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Growing and learning as a person</li>
-          <li><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Spreading real positivity in the world</li>
-          <li><span class="check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span> Being there for each other and ourselves</li>
-        </ul>
-        <a href="https://www.youtube.com/@richiey" target="_blank" class="btn-primary" style="display:inline-flex;">Subscribe and join the journey 🌱</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="community-section" id="community">
-    <div class="section-inner">
-      <p class="section-tag">The community space</p>
-      <h2 class="section-title">This is your space too 💬</h2>
-      <p class="section-sub">Suggest a video topic, ask Ricardo a question about life, or just get something off your chest. This community is for all of us.</p>
-
-      <div class="community-tabs">
-        <button class="tab-btn active" onclick="switchTab('suggest')">🎬 Suggest a video</button>
-        <button class="tab-btn" onclick="switchTab('question')">🙋 Ask a question</button>
-        <button class="tab-btn" onclick="switchTab('rant')">💭 Just rant it out</button>
-      </div>
-
-      <div class="tab-panel active" id="tab-suggest">
-        <div class="community-form">
-          <label>What should Ricardo's next video be about?</label>
-          <input type="text" id="suggest-topic" placeholder="e.g. How to stop overthinking at night..." maxlength="120" oninput="updateCount('suggest-topic','suggest-count',120)" />
-          <div class="char-count"><span id="suggest-count">0</span>/120</div>
-
-          <label>Which category fits best?</label>
-          <select id="suggest-cat">
-            <option value="">Pick a category...</option>
-            <option>Mindset</option>
-            <option>Self-Love</option>
-            <option>Habits & Routines</option>
-            <option>Mental Health</option>
-            <option>Relationships</option>
-            <option>Motivation</option>
-            <option>Life Advice</option>
-            <option>Other</option>
-          </select>
-
-          <label>Anything else you want to add? (optional)</label>
-          <textarea id="suggest-detail" placeholder="Tell Ricardo why this topic matters to you..." maxlength="400" oninput="updateCount('suggest-detail','suggest-detail-count',400)"></textarea>
-          <div class="char-count"><span id="suggest-detail-count">0</span>/400</div>
-
-          <button class="submit-btn" onclick="handleSubmit('suggest')">Send suggestion 🎬</button>
-          <div class="success-msg" id="suggest-success">🎉 Thank you! Ricardo will see your suggestion. Keep growing! 🌱</div>
-          <p class="form-note">Suggestions are anonymous. Ricardo reads every single one.</p>
+          <ul class="rebuild-includes">
+            <li><span class="dot">✓</span> 4 deep sections on real life struggles</li>
+            <li><span class="dot">✓</span> 28+ honest reflection prompts</li>
+            <li><span class="dot">✓</span> Written from real experience — not theory</li>
+            <li><span class="dot">✓</span> Go at your own pace, come back anytime</li>
+            <li><span class="dot">✓</span> Instant digital download</li>
+          </ul>
+          <a href="https://richiericardo.gumroad.com" target="_blank" class="rebuild-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Get REBUILD for $9 →
+          </a>
+          <p class="rebuild-note">Instant download. Available on any device. 💛</p>
         </div>
       </div>
+    </section>
+  </div>
 
-      <div class="tab-panel" id="tab-question">
-        <div class="community-form">
-          <label>What's on your mind? Ask Ricardo anything.</label>
-          <textarea id="question-text" placeholder="e.g. How do you stay motivated when everything feels pointless?..." maxlength="500" oninput="updateCount('question-text','question-count',500)"></textarea>
-          <div class="char-count"><span id="question-count">0</span>/500</div>
+  <!-- GEAR & BOOKS TAB -->
+  <div class="tab-page" id="page-gear">
+    <section class="gear-section">
+      <div class="section-inner">
+        <p class="section-tag">My setup & reads</p>
+        <h2 class="section-title">Gear I use & books I recommend</h2>
+        <p class="section-sub">The stuff behind the videos, and the books that shaped how I think.</p>
+        <p class="gear-disclosure">🔗 <strong>Affiliate disclosure:</strong> I'm an Amazon Associate. If you buy through my links I earn a small commission at no extra cost to you — it helps support the channel! 💛</p>
 
-          <label>Your first name (optional)</label>
-          <input type="text" id="question-name" placeholder="e.g. Sofia" maxlength="40" />
+        <h3 style="font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:1rem;">🎙️ My Gear</h3>
+        <div class="gear-grid" style="margin-bottom:3rem;">
+          <div class="gear-card">
+            <div class="gear-icon">🎙️</div>
+            <h3>Samson Q2U Microphone</h3>
+            <p>The mic I record all my videos with. USB and XLR connection, sounds way more professional than the price suggests. Perfect for YouTube creators just starting out.</p>
+            <a href="https://amzn.to/4ww8OAl" target="_blank" class="gear-link">Shop on Amazon →</a>
+          </div>
+          <div class="gear-card">
+            <div class="gear-icon">📱</div>
+            <h3>iPhone (Main Camera)</h3>
+            <p>I film all my content on my iPhone. You don't need a $2,000 camera to start — your phone is more than enough. Just make sure your lighting is good.</p>
+            <a href="https://www.youtube.com/@richiey" target="_blank" class="gear-link">Watch my videos →</a>
+          </div>
+          <div class="gear-card">
+            <div class="gear-icon">✂️</div>
+            <h3>CapCut Pro</h3>
+            <p>Everything I edit is done in CapCut Pro. Easy to use, great features, works perfectly on mobile. This is what I use for YouTube, Instagram Reels, and TikTok.</p>
+            <a href="https://www.capcut.com" target="_blank" class="gear-link">Check it out →</a>
+          </div>
+        </div>
 
-          <label>How urgent does this feel for you?</label>
-          <select id="question-urgency">
-            <option value="">Select...</option>
-            <option>Just curious</option>
-            <option>Been on my mind for a while</option>
-            <option>Really struggling with this</option>
-            <option>Need to hear this answered</option>
-          </select>
-
-          <button class="submit-btn" onclick="handleSubmit('question')">Send question 🙋</button>
-          <div class="success-msg" id="question-success">💛 Got it! Ricardo appreciates you opening up. You're not alone in this. 🌱</div>
-          <p class="form-note">Your question may inspire a future video. All submissions are anonymous by default.</p>
+        <h3 style="font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:1rem;">📚 Books I Recommend</h3>
+        <div class="gear-grid">
+          <div class="gear-card">
+            <div class="gear-icon">📚</div>
+            <h3>The Mountain Is You</h3>
+            <p>Talked about this one in a video — real perspective on self-sabotage and personal growth. One of the most honest books I've read.</p>
+            <a href="https://amzn.to/44UdgNm" target="_blank" class="gear-link">Shop on Amazon →</a>
+          </div>
+          <div class="gear-card">
+            <div class="gear-icon">📚</div>
+            <h3>The Alchemist</h3>
+            <p>A story about chasing your purpose — one that's stuck with me and shows up in how I think about life. A classic for a reason.</p>
+            <a href="https://amzn.to/4f1u0a7" target="_blank" class="gear-link">Shop on Amazon →</a>
+          </div>
         </div>
       </div>
+    </section>
+  </div>
 
-      <div class="tab-panel" id="tab-rant">
-        <div class="community-form">
-          <label>This is a safe space. Get it all out. 💭</label>
-          <textarea id="rant-text" placeholder="Don't hold back. Nobody's judging here. Write whatever's on your heart..." maxlength="1000" oninput="updateCount('rant-text','rant-count',1000)"></textarea>
-          <div class="char-count"><span id="rant-count">0</span>/1000</div>
-
-          <label>How are you feeling right now?</label>
-          <select id="rant-feeling">
-            <option value="">Select your vibe...</option>
-            <option>😤 Frustrated</option>
-            <option>😔 Sad / low</option>
-            <option>😰 Anxious / overwhelmed</option>
-            <option>😶 Numb / lost</option>
-            <option>😤 Angry</option>
-            <option>🙂 Actually okay, just needed to vent</option>
-          </select>
-
-          <button class="submit-btn" onclick="handleSubmit('rant')">Let it out 💭</button>
-          <div class="success-msg" id="rant-success">🤗 Thank you for trusting this space. You're stronger than you know. Keep going. 🌱</div>
-          <p class="form-note">This is completely anonymous. You are seen and you matter. 💛</p>
+  <!-- COMMUNITY TAB -->
+  <div class="tab-page" id="page-community">
+    <section class="community-section">
+      <div class="section-inner">
+        <p class="section-tag">The community space</p>
+        <h2 class="section-title">This is your space too 💬</h2>
+        <p class="section-sub">Suggest a video topic, ask Ricardo a question about life, or just get something off your chest. This community is for all of us.</p>
+        <div class="community-tabs">
+          <button class="tab-btn active" onclick="switchTab('suggest')">🎬 Suggest a video</button>
+          <button class="tab-btn" onclick="switchTab('question')">🙋 Ask a question</button>
+          <button class="tab-btn" onclick="switchTab('rant')">💭 Just rant it out</button>
+        </div>
+        <div class="tab-panel active" id="tab-suggest">
+          <div class="community-form">
+            <label>What should Ricardo's next video be about?</label>
+            <input type="text" id="suggest-topic" placeholder="e.g. How to stop overthinking at night..." maxlength="120" oninput="updateCount('suggest-topic','suggest-count',120)" />
+            <div class="char-count"><span id="suggest-count">0</span>/120</div>
+            <label>Which category fits best?</label>
+            <select id="suggest-cat"><option value="">Pick a category...</option><option>Mindset</option><option>Self-Love</option><option>Habits & Routines</option><option>Mental Health</option><option>Relationships</option><option>Motivation</option><option>Life Advice</option><option>Other</option></select>
+            <label>Anything else you want to add? (optional)</label>
+            <textarea id="suggest-detail" placeholder="Tell Ricardo why this topic matters to you..." maxlength="400" oninput="updateCount('suggest-detail','suggest-detail-count',400)"></textarea>
+            <div class="char-count"><span id="suggest-detail-count">0</span>/400</div>
+            <button class="submit-btn" onclick="handleSubmit('suggest')">Send suggestion 🎬</button>
+            <div class="success-msg" id="suggest-success">🎉 Thank you! Ricardo will see your suggestion. Keep growing! 🌱</div>
+            <p class="form-note">Suggestions are anonymous. Ricardo reads every single one.</p>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-question">
+          <div class="community-form">
+            <label>What's on your mind? Ask Ricardo anything.</label>
+            <textarea id="question-text" placeholder="e.g. How do you stay motivated when everything feels pointless?..." maxlength="500" oninput="updateCount('question-text','question-count',500)"></textarea>
+            <div class="char-count"><span id="question-count">0</span>/500</div>
+            <label>Your first name (optional)</label>
+            <input type="text" id="question-name" placeholder="e.g. Sofia" maxlength="40" />
+            <label>How urgent does this feel for you?</label>
+            <select id="question-urgency"><option value="">Select...</option><option>Just curious</option><option>Been on my mind for a while</option><option>Really struggling with this</option><option>Need to hear this answered</option></select>
+            <button class="submit-btn" onclick="handleSubmit('question')">Send question 🙋</button>
+            <div class="success-msg" id="question-success">💛 Got it! Ricardo appreciates you opening up. You're not alone in this. 🌱</div>
+            <p class="form-note">Your question may inspire a future video. All submissions are anonymous by default.</p>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-rant">
+          <div class="community-form">
+            <label>This is a safe space. Get it all out. 💭</label>
+            <textarea id="rant-text" placeholder="Don't hold back. Nobody's judging here. Write whatever's on your heart..." maxlength="1000" oninput="updateCount('rant-text','rant-count',1000)"></textarea>
+            <div class="char-count"><span id="rant-count">0</span>/1000</div>
+            <label>How are you feeling right now?</label>
+            <select id="rant-feeling"><option value="">Select your vibe...</option><option>😤 Frustrated</option><option>😔 Sad / low</option><option>😰 Anxious / overwhelmed</option><option>😶 Numb / lost</option><option>😤 Angry</option><option>🙂 Actually okay, just needed to vent</option></select>
+            <button class="submit-btn" onclick="handleSubmit('rant')">Let it out 💭</button>
+            <div class="success-msg" id="rant-success">🤗 Thank you for trusting this space. You're stronger than you know. Keep going. 🌱</div>
+            <p class="form-note">This is completely anonymous. You are seen and you matter. 💛</p>
+          </div>
         </div>
       </div>
+    </section>
 
-    </div>
-  </section>
-
-  <section class="newsletter-section">
-    <div class="section-inner">
-      <p class="section-tag">Join the Richy community</p>
-      <h2 class="section-title" style="color:white;">Get positivity straight to your inbox</h2>
-      <p class="section-sub">No spam. Just good energy, growth tips, and updates from Ricardo — weekly.</p>
-      <div class="newsletter-form">
-        <input type="email" placeholder="your@email.com" />
-        <button type="button">I'm in! 🌱</button>
+    <section class="newsletter-section">
+      <div class="section-inner">
+        <p class="section-tag">Join the Richy community</p>
+        <h2 class="section-title" style="color:white;">Get positivity straight to your inbox</h2>
+        <p class="section-sub">No spam. Just good energy, growth tips, and updates from Ricardo — weekly.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com" />
+          <button type="button">I'm in! 🌱</button>
+        </div>
+        <p class="nl-note">Join the community. Unsubscribe any time.</p>
       </div>
-      <p class="nl-note">Join the community. Unsubscribe any time.</p>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <footer>
     <div>
@@ -650,10 +611,10 @@
       <div class="footer-copy">© 2026 Richy. Growing together. 🌍</div>
     </div>
     <div class="social-links">
-      <a href="https://www.youtube.com/@richiey" target="_blank" title="YouTube">YT</a>
-      <a href="https://www.twitch.tv/r1ch1y" target="_blank" title="Twitch">Tw</a>
-      <a href="https://www.instagram.com/richiericardoo" target="_blank" title="Instagram">IG</a>
-      <a href="https://www.tiktok.com/@richiericardoo" target="_blank" title="TikTok">TT</a>
+      <a href="https://www.youtube.com/@richiey" target="_blank" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.5 12 3.5 12 3.5s-7.51 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.87.55 9.38.55 9.38.55s7.51 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81ZM9.6 15.6V8.4l6.27 3.6Z"/></svg></a>
+      <a href="https://www.twitch.tv/r1ch1y" target="_blank" title="Twitch"><svg viewBox="0 0 24 24"><path d="M11.64 5.93h1.43v4.28h-1.43m3.93-4.28H17v4.28h-1.43M7 2 3.43 5.57v12.86h4.28V22l3.58-3.57h2.85L20.57 12V2m-1.43 9.29-2.85 2.85h-2.86l-2.5 2.5v-2.5H7.71V3.43h11.43Z"/></svg></a>
+      <a href="https://www.instagram.com/richiericardoo" target="_blank" title="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.65-.07-4.85s.02-3.58.07-4.85c.15-3.23 1.66-4.77 4.92-4.92 1.27-.06 1.65-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.72 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 12 18.16 6.16 6.16 0 0 0 12 5.84zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.41-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
+      <a href="https://www.tiktok.com/@richiericardoo" target="_blank" title="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></a>
     </div>
   </footer>
 
@@ -685,11 +646,9 @@
       const grid = document.getElementById('videos-grid');
       try {
         const res = await fetch(YT_API_URL);
-        if (!res.ok) throw new Error('API request failed: ' + res.status);
+        if (!res.ok) throw new Error('API failed: ' + res.status);
         const data = await res.json();
-
-        if (!data.items || !data.items.length) throw new Error('No videos found');
-
+        if (!data.items || !data.items.length) throw new Error('No videos');
         const videos = data.items.map(item => ({
           videoId: item.id.videoId,
           title: item.snippet.title,
@@ -697,19 +656,14 @@
           pubDate: item.snippet.publishedAt,
           thumb: item.snippet.thumbnails.medium ? item.snippet.thumbnails.medium.url : `https://img.youtube.com/vi/${item.id.videoId}/mqdefault.jpg`
         }));
-
         grid.innerHTML = '';
-
         videos.forEach((video, i) => {
-          const color = THUMB_COLORS[i % THUMB_COLORS.length];
-          const ago = timeAgo(video.pubDate);
-
           const card = document.createElement('a');
           card.className = 'video-card';
           card.href = video.link;
           card.target = '_blank';
           card.innerHTML = `
-            <div class="vc-thumb" style="background:${color};">
+            <div class="vc-thumb" style="background:${THUMB_COLORS[i%THUMB_COLORS.length]};">
               <img src="${video.thumb}" alt="${video.title}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none'" />
               <div class="vc-play">${PLAY_ICON}</div>
               <div class="watch-now">Watch Now →</div>
@@ -717,14 +671,12 @@
             <div class="vc-body">
               <p class="vc-category">Richy</p>
               <h3 class="vc-title">${video.title}</h3>
-              <div class="vc-meta"><span>${ago}</span></div>
+              <div class="vc-meta"><span>${timeAgo(video.pubDate)}</span></div>
             </div>`;
           grid.appendChild(card);
         });
-
         const countEl = document.getElementById('video-count');
         if (countEl) countEl.textContent = videos.length + '+';
-
         const latest = videos[0];
         const heroTitle = document.getElementById('hero-title');
         const heroMeta = document.getElementById('hero-meta');
@@ -734,15 +686,49 @@
         if (heroMeta) heroMeta.textContent = 'Latest · ' + timeAgo(latest.pubDate);
         if (heroThumb) heroThumb.onclick = () => window.open(latest.link, '_blank');
         if (heroImg) heroImg.src = latest.thumb;
-
-        console.log('YouTube videos loaded successfully via Data API:', videos.length);
-
       } catch(e) {
-        console.log('YouTube API failed, using fallback videos:', e.message);
+        console.log('YouTube API failed, using fallback:', e.message);
+        if (document.getElementById('videos-grid')) {
+          document.getElementById('videos-grid').innerHTML = `
+            <a class="video-card" href="https://youtu.be/Fqb57wt4t-U" target="_blank">
+              <div class="vc-thumb" style="background:#1B4332;"><img src="https://img.youtube.com/vi/Fqb57wt4t-U/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
+              <div class="vc-body"><p class="vc-category">Mindset</p><h3 class="vc-title">Your Life Is What You Think It Is</h3><div class="vc-meta"><span>Latest</span></div></div>
+            </a>
+            <a class="video-card" href="https://youtu.be/5Wn0LvrZ1IU" target="_blank">
+              <div class="vc-thumb" style="background:#2D6A4F;"><img src="https://img.youtube.com/vi/5Wn0LvrZ1IU/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
+              <div class="vc-body"><p class="vc-category">Growth</p><h3 class="vc-title">Struggle Is What Makes Us Who We Are</h3><div class="vc-meta"><span>2 days ago</span></div></div>
+            </a>
+            <a class="video-card" href="https://youtu.be/1cPzIJG7oGU" target="_blank">
+              <div class="vc-thumb" style="background:#40916C;"><img src="https://img.youtube.com/vi/1cPzIJG7oGU/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
+              <div class="vc-body"><p class="vc-category">Mindset</p><h3 class="vc-title">Life Will Never Fully Align</h3><div class="vc-meta"><span>3 days ago</span></div></div>
+            </a>
+            <a class="video-card" href="https://youtu.be/Awtiw65USYc" target="_blank">
+              <div class="vc-thumb" style="background:#1B4332;"><img src="https://img.youtube.com/vi/Awtiw65USYc/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
+              <div class="vc-body"><p class="vc-category">Self-Worth</p><h3 class="vc-title">You're Not Behind in Life</h3><div class="vc-meta"><span>10 days ago</span></div></div>
+            </a>
+            <a class="video-card" href="https://youtu.be/UARSqqWWwKg" target="_blank">
+              <div class="vc-thumb" style="background:#081C15;"><img src="https://img.youtube.com/vi/UARSqqWWwKg/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
+              <div class="vc-body"><p class="vc-category">Mindset</p><h3 class="vc-title">The Problem With Nostalgia</h3><div class="vc-meta"><span>2 weeks ago</span></div></div>
+            </a>
+            <a class="video-card" href="https://youtu.be/yZGCpNRpFfA" target="_blank">
+              <div class="vc-thumb" style="background:#1a3828;"><img src="https://img.youtube.com/vi/yZGCpNRpFfA/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
+              <div class="vc-body"><p class="vc-category">Growth</p><h3 class="vc-title">Nothing Changes Until You Change How You Respond</h3><div class="vc-meta"><span>3 weeks ago</span></div></div>
+            </a>`;
+        }
       }
     }
 
     loadVideos();
+
+    function showTab(tab) {
+      document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('tab-page-active'));
+      document.querySelectorAll('.tab-btn-nav').forEach(b => b.classList.remove('tab-active'));
+      const page = document.getElementById('page-' + tab);
+      const btn = document.querySelector('.tab-btn-nav[data-tab="' + tab + '"]');
+      if (page) page.classList.add('tab-page-active');
+      if (btn) btn.classList.add('tab-active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function switchTab(tab) {
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
@@ -763,9 +749,7 @@
       const btn = event.target;
       btn.disabled = true;
       btn.textContent = 'Sending...';
-
       let data = { _type: type };
-
       if (type === 'suggest') {
         data.topic = document.getElementById('suggest-topic').value;
         data.category = document.getElementById('suggest-cat').value;
@@ -781,42 +765,23 @@
         data.feeling = document.getElementById('rant-feeling').value;
         if (!data.rant) { showError(btn, type, 'Go ahead, write it out!'); return; }
       }
-
       try {
-        const res = await fetch(FORMSPREE, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(data)
-        });
-
+        const res = await fetch(FORMSPREE, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) });
         if (res.ok) {
           const successEl = document.getElementById(type + '-success');
-          if (successEl) {
-            successEl.style.display = 'block';
-            setTimeout(() => { successEl.style.display = 'none'; }, 6000);
-          }
+          if (successEl) { successEl.style.display = 'block'; setTimeout(() => { successEl.style.display = 'none'; }, 6000); }
           document.querySelectorAll('#tab-' + type + ' input, #tab-' + type + ' textarea, #tab-' + type + ' select').forEach(el => { el.value = ''; });
           document.querySelectorAll('#tab-' + type + ' .char-count span').forEach(el => el.textContent = '0');
           const labels = { suggest: 'Send suggestion 🎬', question: 'Send question 🙋', rant: 'Let it out 💭' };
-          btn.textContent = labels[type];
-          btn.disabled = false;
-        } else {
-          showError(btn, type, 'Something went wrong. Try again!');
-        }
-      } catch(e) {
-        showError(btn, type, 'Network error. Check your connection!');
-      }
+          btn.textContent = labels[type]; btn.disabled = false;
+        } else { showError(btn, type, 'Something went wrong. Try again!'); }
+      } catch(e) { showError(btn, type, 'Network error. Check your connection!'); }
     }
 
     function showError(btn, type, msg) {
       const labels = { suggest: 'Send suggestion 🎬', question: 'Send question 🙋', rant: 'Let it out 💭' };
-      btn.textContent = msg;
-      btn.style.background = '#e05a5a';
-      btn.disabled = false;
-      setTimeout(() => {
-        btn.textContent = labels[type];
-        btn.style.background = '';
-      }, 3000);
+      btn.textContent = msg; btn.style.background = '#e05a5a'; btn.disabled = false;
+      setTimeout(() => { btn.textContent = labels[type]; btn.style.background = ''; }, 3000);
     }
 
     window.addEventListener('load', () => document.body.classList.add('loaded'));
@@ -826,20 +791,6 @@
       if (window.scrollY > 400) backBtn.classList.add('visible');
       else backBtn.classList.remove('visible');
     });
-
-    const sections = document.querySelectorAll('section[id], div[id]');
-    const navLinks = document.querySelectorAll('.nav-links a');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          navLinks.forEach(link => {
-            link.classList.remove('nav-active');
-            if (link.getAttribute('href') === '#' + entry.target.id) link.classList.add('nav-active');
-          });
-        }
-      });
-    }, { threshold: 0.35 });
-    sections.forEach(s => observer.observe(s));
 
     function toggleDark() {
       document.body.classList.toggle('dark');
@@ -876,6 +827,5 @@
       localStorage.setItem('cookieDismissed', 'true');
     }
   </script>
-
 </body>
 </html>
