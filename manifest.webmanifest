@@ -1,0 +1,16 @@
+{
+ "name": "Richy \u00b7 Daily Reset",
+ "short_name": "Daily Reset",
+ "start_url": "app.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#FAFBF7",
+ "theme_color": "#2D6A4F",
+ "icons": [
+  {
+   "src": "app-icon.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

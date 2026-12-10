@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Richy · Daily Reset</title>
+<meta name="description" content="Track habits, check in with your feelings, and get words that help. By Richy." />
+<meta name="theme-color" content="#2D6A4F" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" href="app-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Daily Reset" />
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --cream:#FAFBF7; --ink:#1B2B21; --ink-muted:#5A6F61; --card:#FFFFFF; --border:#DDE8DF; --sage:#2D6A4F; --sage-dark:#1B4332; --sage-light:#D8F3DC; --sun:#FF9A3C; --sun-dark:#C96F10; --sun-light:#FFF3E8; --danger:#B3402A; --radius:18px; }
+  body.dark { --cream:#071a0e; --ink:#e0f0e4; --ink-muted:#8fb89b; --card:#0f2018; --border:#1a3828; --sage-light:#0a1f12; --sun-light:#2a1f10; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Nunito',system-ui,sans-serif; background:var(--cream); color:var(--ink); min-height:100vh; padding-bottom:110px; -webkit-text-size-adjust:100%; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:calc(14px + env(safe-area-inset-top)) 18px 10px; max-width:720px; margin:0 auto; }
+  header a.back { color:var(--ink-muted); text-decoration:none; font-weight:700; font-size:.9rem; }
+  .brand { font-family:'Lora',serif; font-weight:600; font-size:1.25rem; }
+  .icon-btn { background:none; border:1.5px solid var(--border); width:38px; height:38px; border-radius:50%; cursor:pointer; font-size:1rem; color:var(--ink); }
+  main { max-width:720px; margin:0 auto; padding:0 18px; }
+  h1 { font-family:'Lora',serif; font-size:1.7rem; margin:.4rem 0 .2rem; }
+  .sub { color:var(--ink-muted); margin-bottom:1.1rem; }
+  .tabs { position:fixed; bottom:0; left:0; right:0; background:var(--card); border-top:1px solid var(--border); display:flex; justify-content:center; gap:6px; padding:8px 10px calc(8px + env(safe-area-inset-bottom)); z-index:20; }
+  .tab { flex:1; max-width:200px; background:none; border:none; padding:8px 6px; border-radius:14px; font:inherit; font-weight:800; font-size:.82rem; color:var(--ink-muted); cursor:pointer; }
+  .tab span { display:block; font-size:1.3rem; }
+  .tab.on { background:var(--sage); color:#fff; }
+  .view { display:none; } .view.on { display:block; animation:fade .25s ease; }
+  @keyframes fade { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.1rem 1.2rem; margin-bottom:.9rem; }
+  .row { display:flex; align-items:center; gap:12px; }
+  .grow { flex:1; min-width:0; }
+  .btn { background:var(--sun); color:#fff; border:none; border-radius:50px; padding:11px 20px; font:inherit; font-weight:800; cursor:pointer; }
+  .btn:hover { background:var(--sun-dark); }
+  .btn.ghost { background:none; color:var(--ink); border:1.5px solid var(--border); }
+  .btn.small { padding:7px 14px; font-size:.82rem; }
+  .btn.green { background:var(--sage); }
+  input[type=text], textarea, select { width:100%; font:inherit; color:var(--ink); background:var(--cream); border:1.5px solid var(--border); border-radius:12px; padding:11px 13px; }
+  textarea { min-height:140px; resize:vertical; }
+  input:focus, textarea:focus, select:focus { outline:none; border-color:var(--sage); }
+  .seg { display:flex; gap:8px; margin:10px 0; }
+  .seg button { flex:1; padding:9px; border-radius:12px; border:1.5px solid var(--border); background:var(--cream); font:inherit; font-weight:700; color:var(--ink); cursor:pointer; }
+  .seg button.on { background:var(--sage); color:#fff; border-color:var(--sage); }
+  /* habits */
+  .check { width:34px; height:34px; border-radius:50%; border:2.5px solid var(--sage); background:none; cursor:pointer; flex-shrink:0; color:#fff; font-size:1.05rem; }
+  .check.done { background:var(--sage); }
+  .hname { font-weight:800; }
+  .meta { font-size:.82rem; color:var(--ink-muted); }
+  .dots { display:flex; gap:5px; margin-top:6px; }
+  .dot { width:14px; height:14px; border-radius:50%; background:var(--border); }
+  .dot.on { background:var(--sage); }
+  .big { font-family:'Lora',serif; font-size:1.9rem; color:var(--sun-dark); line-height:1; }
+  .x { background:none; border:none; color:var(--ink-muted); cursor:pointer; font-size:1.1rem; padding:4px 8px; }
+  .pill { display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:3px 9px; border-radius:50px; background:var(--sage-light); color:var(--sage); }
+  .pill.quit { background:var(--sun-light); color:var(--sun-dark); }
+  /* emotions */
+  .wheel { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .core { border:none; border-radius:var(--radius); padding:18px 10px; font:inherit; font-weight:800; font-size:1.02rem; color:#fff; cursor:pointer; }
+  .core span { display:block; font-size:1.7rem; margin-bottom:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .chip { padding:9px 15px; border-radius:50px; border:1.5px solid var(--border); background:var(--card); font:inherit; font-weight:700; color:var(--ink); cursor:pointer; }
+  .chip.on { color:#fff; border-color:transparent; }
+  .msg { font-family:'Lora',serif; font-size:1.2rem; line-height:1.55; }
+  .rec { display:block; text-decoration:none; color:var(--ink); border:1.5px solid var(--border); border-radius:14px; padding:11px 14px; margin-top:8px; }
+  .rec b { display:block; } .rec small { color:var(--ink-muted); }
+  .rec:hover { border-color:var(--sage); }
+  .note { background:var(--sun-light); border:1.5px solid var(--sun); border-radius:var(--radius); padding:.9rem 1.1rem; margin-bottom:.9rem; font-size:.92rem; }
+  .note a { color:var(--sun-dark); font-weight:800; }
+  .entry q { display:block; font-weight:800; margin:6px 0 4px; quotes:none; }
+  .entry p { white-space:pre-wrap; color:var(--ink-muted); }
+  .empty { text-align:center; color:var(--ink-muted); padding:1.6rem .5rem; }
+  .help-fab { position:fixed; right:14px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:25; background:var(--card); border:1.5px solid var(--sage); color:var(--sage); border-radius:50px; padding:9px 15px; font:inherit; font-weight:800; font-size:.82rem; cursor:pointer; box-shadow:0 6px 18px rgba(0,0,0,.12); }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.55); display:none; align-items:flex-end; justify-content:center; z-index:50; }
+  .modal.on { display:flex; }
+  .sheet { background:var(--card); width:100%; max-width:560px; border-radius:24px 24px 0 0; padding:1.3rem 1.3rem calc(1.5rem + env(safe-area-inset-bottom)); }
+  .sheet h2 { font-family:'Lora',serif; margin-bottom:.4rem; }
+  .sheet .line { display:block; text-decoration:none; background:var(--sage); color:#fff; font-weight:800; border-radius:14px; padding:13px 16px; margin-top:10px; }
+  .sheet .line small { display:block; font-weight:600; opacity:.9; }
+  .sheet .line.alt { background:var(--sun-dark); }
+  .toast { position:fixed; left:50%; bottom:150px; transform:translateX(-50%); background:var(--sage-dark); color:#fff; padding:10px 18px; border-radius:50px; font-weight:700; font-size:.88rem; opacity:0; pointer-events:none; transition:opacity .25s; z-index:60; }
+  .toast.on { opacity:1; }
+  .tiny { font-size:.78rem; color:var(--ink-muted); text-align:center; margin:1.2rem 0; }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="index.html">← richiericardoo</a>
+  <div class="brand">🌿 Daily Reset</div>
+  <button class="icon-btn" id="dark" title="Dark mode">🌙</button>
+</header>
+<main>
+
+  <!-- HABITS -->
+  <section class="view on" id="v-habits">
+    <h1 id="greet">Today</h1>
+    <p class="sub" id="today"></p>
+    <div id="habit-list"></div>
+    <div class="card">
+      <b>Add a habit</b>
+      <div class="seg" id="htype"><button class="on" data-t="build">✅ Build it</button><button data-t="quit">🚫 Break it</button></div>
+      <input type="text" id="hname" maxlength="60" placeholder="e.g. Walk 20 min, or: Doom scrolling" />
+      <p class="meta" style="margin:8px 0 10px" id="hhint">Check it off each day you do it. Streaks grow.</p>
+      <button class="btn" id="hadd">Add habit</button>
+    </div>
+  </section>
+
+  <!-- FEEL -->
+  <section class="view" id="v-feel">
+    <h1>How are you feeling?</h1>
+    <p class="sub">Pick the closest one. No wrong answers.</p>
+    <div id="feel-step1"><div class="wheel" id="wheel"></div></div>
+    <div id="feel-step2" style="display:none">
+      <button class="btn ghost small" id="feel-back">← Back</button>
+      <p class="sub" style="margin-top:12px">Which one is closest?</p>
+      <div class="chips" id="chips"></div>
+      <div id="feel-result"></div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section class="view" id="v-history">
+    <h1>Your journal</h1>
+    <p class="sub">Saved only on this phone or computer.</p>
+    <div id="entries"></div>
+    <p class="tiny"><a href="#" id="wipe" style="color:var(--ink-muted)">Erase all my data</a></p>
+  </section>
+
+</main>
+
+<button class="help-fab" id="help-btn">💛 Need support?</button>
+
+<nav class="tabs">
+  <button class="tab on" data-v="habits"><span>✅</span>Habits</button>
+  <button class="tab" data-v="feel"><span>💭</span>Feel</button>
+  <button class="tab" data-v="history"><span>📓</span>Journal</button>
+</nav>
+
+<div class="modal" id="help">
+  <div class="sheet">
+    <h2>You're not alone 💛</h2>
+    <p style="color:var(--ink-muted)">If you're in the U.S. and feel like you might hurt yourself, or things feel like too much right now, please reach out. It's free, and real people answer.</p>
+    <a class="line" href="tel:988">Call 988<small>Suicide &amp; Crisis Lifeline · call or text, 24/7</small></a>
+    <a class="line alt" href="sms:741741&body=HOME">Text HOME to 741741<small>Crisis Text Line · 24/7</small></a>
+    <a class="line alt" href="tel:911">In immediate danger? Call 911</a>
+    <p class="meta" style="margin-top:12px">Outside the U.S.? Search "crisis line" plus your country, or visit findahelpline.com.</p>
+    <button class="btn ghost" style="width:100%;margin-top:14px" id="help-close">Close</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+  let habits = store.get('dr_habits', []);
+  let entries = store.get('dr_entries', []);
+  const dayKey = d => { const x = new Date(d); return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0'); };
+  const today = () => dayKey(new Date());
+  const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const daysBetween = (a, b) => Math.floor((new Date(dayKey(b)+'T12:00') - new Date(dayKey(a)+'T12:00')) / 86400000);
+  function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),2200); }
+  function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+
+  /* dark mode (shared with the main site) */
+  function applyDark(on){ document.body.classList.toggle('dark', on); $('#dark').textContent = on ? '☀️' : '🌙'; try{ localStorage.setItem('darkMode', on); }catch(e){} }
+  try { applyDark(localStorage.getItem('darkMode') === 'true'); } catch(e){}
+  $('#dark').onclick = () => applyDark(!document.body.classList.contains('dark'));
+
+  /* tabs */
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x===b));
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id==='v-'+b.dataset.v));
+    if (b.dataset.v==='history') renderEntries();
+    window.scrollTo(0,0);
+  });
+
+  /* help sheet */
+  const openHelp = () => $('#help').classList.add('on');
+  $('#help-btn').onclick = openHelp;
+  $('#help-close').onclick = () => $('#help').classList.remove('on');
+  $('#help').onclick = e => { if (e.target.id==='help') $('#help').classList.remove('on'); };
+
+  /* ---------- HABITS ---------- */
+  const h = new Date().getHours();
+  $('#greet').textContent = h<12 ? 'Good morning ☀️' : h<18 ? 'Good afternoon 🌿' : 'Good evening 🌙';
+  $('#today').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  let htype = 'build';
+  document.querySelectorAll('#htype button').forEach(b => b.onclick = () => {
+    htype = b.dataset.t;
+    document.querySelectorAll('#htype button').forEach(x => x.classList.toggle('on', x===b));
+    $('#hhint').textContent = htype==='build' ? 'Check it off each day you do it. Streaks grow.' : 'We count the days since you started letting it go. Slips happen. You just restart.';
+  });
+  function streak(hb){
+    let n = 0; const d = new Date();
+    if (!hb.done.includes(dayKey(d))) d.setDate(d.getDate()-1);
+    while (hb.done.includes(dayKey(d))) { n++; d.setDate(d.getDate()-1); }
+    return n;
+  }
+  function renderHabits(){
+    const box = $('#habit-list'); box.innerHTML='';
+    if (!habits.length){
+      const e = el('div','card empty'); e.textContent = 'No habits yet. Add one below. Start with just one or two.'; box.appendChild(e); return;
+    }
+    habits.forEach(hb => {
+      const card = el('div','card'); const row = el('div','row');
+      if (hb.type==='build'){
+        const done = hb.done.includes(today());
+        const c = el('button','check'+(done?' done':''), done?'✓':''); c.setAttribute('aria-label','Mark done today');
+        c.onclick = () => { if (done) hb.done = hb.done.filter(x=>x!==today()); else { hb.done.push(today()); toast(['Nice. One more day.','That counts. 🌱','Showing up matters.'][Math.floor(Math.random()*3)]); } save(); renderHabits(); };
+        const mid = el('div','grow'); mid.appendChild(el('span','pill','Build')); const nm = el('div','hname',hb.name); nm.style.marginTop='4px'; mid.appendChild(nm);
+        const s = streak(hb); mid.appendChild(el('div','meta', s ? s+' day streak 🔥' : 'Start your streak today'));
+        const dots = el('div','dots');
+        for (let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); dots.appendChild(el('div','dot'+(hb.done.includes(dayKey(d))?' on':''))); }
+        mid.appendChild(dots);
+        row.append(c, mid);
+      } else {
+        const days = Math.max(0, daysBetween(hb.since, new Date()));
+        const left = el('div'); left.style.textAlign='center'; left.style.minWidth='64px';
+        left.appendChild(el('div','big',String(days))); left.appendChild(el('div','meta', days===1?'day':'days'));
+        const mid = el('div','grow'); mid.appendChild(el('span','pill quit','Letting go')); const nm = el('div','hname','Without: '+hb.name); nm.style.marginTop='4px'; mid.appendChild(nm);
+        const msg = days===0 ? 'Day one. This is where it starts.' : days<7 ? 'Keep going. The first week is the hardest.' : days<30 ? 'You are proving it to yourself.' : 'This is who you are now.';
+        mid.appendChild(el('div','meta',msg));
+        const slip = el('button','btn ghost small','I slipped'); slip.style.marginTop='8px';
+        slip.onclick = () => { if (confirm('That is okay. Slips are part of it. Restart the counter?')) { hb.since = dayKey(new Date()); save(); renderHabits(); toast('Fresh start. You got this.'); } };
+        mid.appendChild(slip);
+        row.append(left, mid);
+      }
+      const del = el('button','x','✕'); del.setAttribute('aria-label','Delete habit');
+      del.onclick = () => { if (confirm('Delete "'+hb.name+'"?')) { habits = habits.filter(x=>x.id!==hb.id); save(); renderHabits(); } };
+      row.appendChild(del); card.appendChild(row); box.appendChild(card);
+    });
+  }
+  function save(){ store.set('dr_habits', habits); }
+  $('#hadd').onclick = () => {
+    const name = $('#hname').value.trim(); if (!name) { $('#hname').focus(); return; }
+    habits.push({ id:uid(), name, type:htype, done:[], since:dayKey(new Date()) });
+    $('#hname').value=''; save(); renderHabits(); toast('Added.');
+  };
+  $('#hname').addEventListener('keydown', e => { if (e.key==='Enter') $('#hadd').click(); });
+
+  /* ---------- FEEL ---------- */
+  const SPOTIFY = 'https://open.spotify.com/show/033Rj0fvKDYtcbKCpE9bfC';
+  const V = id => 'https://youtu.be/'+id;
+  const EMO = {
+    Joyful:   { icon:'😊', color:'#E09B1A', subs:['Excited','Proud','Grateful','Hopeful','Playful'],
+      msgs:['Take this in. You earned a good moment, so let yourself have it without waiting for the other shoe to drop.','Good days are not a trick. Soak this one up and remember how it feels for the harder days.','Joy is allowed to be simple. You do not have to explain it or justify it.','Notice what got you here. Do more of that.'],
+      qs:['What happened today that made you feel this way?','Who or what do you want to thank right now?','How can you carry this feeling into tomorrow?'],
+      recs:[{t:'Video',n:'Your Life Is What You Think It Is',u:V('Fqb57wt4t-U')}] },
+    Peaceful: { icon:'🌿', color:'#2D6A4F', subs:['Calm','Content','Relieved','Loving','Thankful'],
+      msgs:['Peace is not boring. It is what growth feels like when it settles in.','You do not have to chase anything right now. This is enough, and so are you.','Remember this feeling. It is proof you can get here, so you can get back here.','Stay in this a minute longer. Slow is allowed.'],
+      qs:['What is helping you feel at peace right now?','What can you let go of to keep this feeling?','What does enough look like for you today?'],
+      recs:[{t:'Video',n:'The Problem With Nostalgia',u:V('UARSqqWWwKg')}] },
+    Powerful: { icon:'🔥', color:'#C96F10', subs:['Confident','Motivated','Determined','Courageous','Respected'],
+      msgs:['Use this energy on purpose. Pick one thing that matters and move on it while you feel like this.','You did not get here by luck. You kept showing up, and it is working.','Confidence is built by doing it scared. You are doing it.','Do not wait for the perfect moment. This feeling is the moment.'],
+      qs:['What is one thing you can do right now while you feel this strong?','What did you do to earn this feeling?','Who do you want to become, and what is the next small step?'],
+      recs:[{t:'Podcast',n:'Struggle Is The Process',u:SPOTIFY},{t:'Video',n:'Struggle Is What Makes Us Who We Are',u:V('5Wn0LvrZ1IU')}] },
+    Sad:      { icon:'💧', color:'#3D6E99', subs:['Lonely','Hurt','Disappointed','Empty','Guilty','Hopeless'],
+      msgs:['It is okay to feel this. You do not have to fix it or be strong right now. You can just feel it and let it move through.','Missing something or someone does not mean you are weak. It means it mattered.','This is a chapter, not the whole story. Feelings this heavy do pass, even when it does not feel like it.','You are not behind and you are not broken. You are going through something hard, and you are still here. That counts.'],
+      qs:['What do you miss, or wish had gone differently?','What would you say to a friend who felt exactly this way?','What is one small thing that would make tonight a little easier?'],
+      recs:[{t:'Podcast',n:'When Love Isn\'t Enough',u:SPOTIFY},{t:'Video',n:'Struggle Is What Makes Us Who We Are',u:V('5Wn0LvrZ1IU')}] },
+    Mad:      { icon:'⚡', color:'#B3402A', subs:['Frustrated','Jealous','Resentful','Betrayed','Irritated'],
+      msgs:['Anger usually points at something you care about. Before you react, ask what it is protecting.','You are allowed to be mad. You are also allowed to take a breath before you decide what to do about it.','Not every feeling needs an action today. Let it cool, then choose your response.','You cannot control what happened, but you can control how you respond. That is where your power is.'],
+      qs:['What is this anger really about underneath?','What do you need that you are not getting?','What response would you be proud of tomorrow?'],
+      recs:[{t:'Video',n:'Nothing Changes Until You Change How You Respond',u:V('yZGCpNRpFfA')},{t:'Podcast',n:'The Gift We Keep Blaming Him For',u:SPOTIFY}] },
+    Scared:   { icon:'🌫️', color:'#6B5B95', subs:['Anxious','Overwhelmed','Insecure','Rejected','Lost'],
+      msgs:['You do not have to figure out the whole path tonight. Just the next small step.','Feeling lost means you are between where you were and where you are going. That is a real place, and people get through it.','Comparison makes everything look louder. You are not behind, you are on your own timeline.','Take one slow breath. Then do the smallest thing in front of you. That is enough for now.'],
+      qs:['What exactly are you afraid will happen?','What is one thing you can control right now?','What would you do if you trusted yourself a little more?'],
+      recs:[{t:'Video',n:'You\'re Not Behind in Life',u:V('Awtiw65USYc')},{t:'Podcast',n:'Planting The Seed',u:SPOTIFY},{t:'Video',n:'Life Will Never Fully Align',u:V('1cPzIJG7oGU')}] }
+  };
+  const HEAVY = ['Hopeless','Empty','Lonely','Hurt','Overwhelmed','Lost'];
+  let cur = { core:null, sub:null, lastMsg:-1 };
+  const wheel = $('#wheel');
+  Object.keys(EMO).forEach(k => {
+    const b = el('button','core'); b.style.background = EMO[k].color;
+    b.appendChild(el('span','',EMO[k].icon)); b.appendChild(document.createTextNode(k));
+    b.onclick = () => pickCore(k); wheel.appendChild(b);
+  });
+  function pickCore(k){
+    cur = { core:k, sub:null, lastMsg:-1 };
+    $('#feel-step1').style.display='none'; $('#feel-step2').style.display='block';
+    const chips = $('#chips'); chips.innerHTML=''; $('#feel-result').innerHTML='';
+    EMO[k].subs.forEach(s => {
+      const c = el('button','chip',s); c.onclick = () => { document.querySelectorAll('.chip').forEach(x=>{x.classList.remove('on');x.style.background='';}); c.classList.add('on'); c.style.background=EMO[k].color; cur.sub=s; showResult(); };
+      chips.appendChild(c);
+    });
+    window.scrollTo(0,0);
+  }
+  $('#feel-back').onclick = () => { $('#feel-step1').style.display='block'; $('#feel-step2').style.display='none'; };
+  function showResult(){
+    const E = EMO[cur.core], box = $('#feel-result'); box.innerHTML='';
+    if (HEAVY.includes(cur.sub) || cur.core==='Sad') {
+      const n = el('div','note'); n.append('If this feels like too much, you can talk to someone right now. Call or text ');
+      const a = el('a','','988'); a.href='tel:988'; n.appendChild(a); n.append(' any time, or ');
+      const b = el('a','','see more options'); b.href='#'; b.onclick = ev => { ev.preventDefault(); openHelp(); }; n.appendChild(b); n.append('.');
+      box.appendChild(n);
+    }
+    let i; do { i = Math.floor(Math.random()*E.msgs.length); } while (E.msgs.length>1 && i===cur.lastMsg); cur.lastMsg=i;
+    const card = el('div','card'); card.appendChild(el('span','pill','For when you feel '+cur.sub.toLowerCase()));
+    const m = el('p','msg',E.msgs[i]); m.style.margin='12px 0'; card.appendChild(m);
+    const again = el('button','btn ghost small','Another one →'); again.onclick = showResult; card.appendChild(again);
+    box.appendChild(card);
+    const rc = el('div','card'); rc.appendChild(el('b','','Something that might help'));
+    let recs = E.recs;
+    if (['Anxious','Insecure','Rejected'].includes(cur.sub)) recs = [{t:'Video',n:'You\'re Not Behind in Life',u:V('Awtiw65USYc')}].concat(E.recs.filter(r=>r.n!=='You\'re Not Behind in Life'));
+    recs.forEach(r => { const a=el('a','rec'); a.href=r.u; a.target='_blank'; a.rel='noopener'; a.appendChild(el('small','',r.t==='Podcast'?'🎧 Richy Unfiltered podcast':'🎬 Richy on YouTube')); a.appendChild(el('b','',r.n)); rc.appendChild(a); });
+    box.appendChild(rc);
+    const jc = el('div','card'); jc.appendChild(el('b','','Journal it out'));
+    const q = E.qs[Math.floor(Math.random()*E.qs.length)];
+    const qp = el('p','',q); qp.style.cssText='margin:8px 0;color:var(--ink-muted)'; jc.appendChild(qp);
+    const ta = el('textarea'); ta.placeholder='Write whatever comes out. Nobody sees this but you.'; jc.appendChild(ta);
+    const sv = el('button','btn green','Save to my journal'); sv.style.marginTop='10px';
+    sv.onclick = () => { const t = ta.value.trim(); if (!t) { ta.focus(); return; }
+      entries.unshift({ id:uid(), date:new Date().toISOString(), core:cur.core, sub:cur.sub, q, text:t }); store.set('dr_entries', entries); ta.value=''; toast('Saved to your journal 📓'); };
+    jc.appendChild(sv); box.appendChild(jc);
+    box.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  /* ---------- JOURNAL ---------- */
+  function renderEntries(){
+    const box = $('#entries'); box.innerHTML='';
+    if (!entries.length){ box.appendChild(el('div','card empty','Nothing here yet. Go to Feel, pick how you are doing, and write it out.')); return; }
+    entries.forEach(en => {
+      const c = el('div','card entry'); const top = el('div','row');
+      const l = el('div','grow'); l.appendChild(el('span','pill',(EMO[en.core]?EMO[en.core].icon+' ':'')+en.sub));
+      const d = el('div','meta',new Date(en.date).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})); d.style.marginTop='4px'; l.appendChild(d);
+      const x = el('button','x','✕'); x.onclick = () => { if (confirm('Delete this entry?')) { entries = entries.filter(e=>e.id!==en.id); store.set('dr_entries', entries); renderEntries(); } };
+      top.append(l,x); c.appendChild(top); c.appendChild(el('q','',en.q)); c.appendChild(el('p','',en.text)); box.appendChild(c);
+    });
+  }
+  $('#wipe').onclick = ev => { ev.preventDefault(); if (confirm('Erase all habits and journal entries from this device? This cannot be undone.')) { habits=[]; entries=[]; save(); store.set('dr_entries', []); renderHabits(); renderEntries(); toast('Erased.'); } };
+
+  renderHabits();
+})();
+</script>
+</body>
+</html>
