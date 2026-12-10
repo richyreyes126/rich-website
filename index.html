@@ -671,7 +671,7 @@
   <script>
     const CHANNEL_ID = 'UCZoOw7ZB8geNWdEjf77EaBw';
     const YT_API_KEY = 'AIzaSyCMw9tGOseGAAvvNshGzDafT45c8ohZ9ao';
-    const YT_API_URL = `https://www.googleapis.com/youtube/v3/search?key=${YT_API_KEY}&channelId=${CHANNEL_ID}&part=snippet,id&order=date&maxResults=6&type=video`;
+    const YT_API_URL = `https://www.googleapis.com/youtube/v3/playlistItems?key=${YT_API_KEY}&playlistId=UU${CHANNEL_ID.slice(2)}&part=snippet,contentDetails&maxResults=6`;
     const PLAY_ICON = `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
     const THUMB_COLORS = ['#1B4332','#2D6A4F','#40916C','#1B4332','#081C15','#1a3828'];
 
@@ -692,12 +692,12 @@
         if (!res.ok) throw new Error('API failed: ' + res.status);
         const data = await res.json();
         if (!data.items || !data.items.length) throw new Error('No videos');
-        const videos = data.items.map(item => ({
-          videoId: item.id.videoId,
+        const videos = data.items.filter(item => item.snippet && item.snippet.title !== 'Private video' && item.snippet.title !== 'Deleted video').map(item => ({
+          videoId: item.contentDetails.videoId,
           title: item.snippet.title,
-          link: `https://youtu.be/${item.id.videoId}`,
-          pubDate: item.snippet.publishedAt,
-          thumb: item.snippet.thumbnails.medium ? item.snippet.thumbnails.medium.url : `https://img.youtube.com/vi/${item.id.videoId}/mqdefault.jpg`
+          link: `https://youtu.be/${item.contentDetails.videoId}`,
+          pubDate: item.contentDetails.videoPublishedAt || item.snippet.publishedAt,
+          thumb: (item.snippet.thumbnails && item.snippet.thumbnails.medium) ? item.snippet.thumbnails.medium.url : `https://img.youtube.com/vi/${item.contentDetails.videoId}/mqdefault.jpg`
         }));
         grid.innerHTML = '';
         videos.forEach((video, i) => {
