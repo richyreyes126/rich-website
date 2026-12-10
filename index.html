@@ -246,6 +246,22 @@
     .cookie-dismiss { background: var(--sun); color: white; border: none; padding: 7px 16px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
 
     /* DARK MODE */
+
+    /* PODCAST */
+    .podcast-hero { background: var(--sage-dark); color: white; border-radius: var(--radius); padding: 2rem; display: flex; gap: 1.5rem; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; }
+    .podcast-art { width: 110px; height: 110px; border-radius: 22px; background: linear-gradient(135deg, #52B788, #FF9A3C); display: flex; align-items: center; justify-content: center; font-size: 3rem; flex-shrink: 0; }
+    .podcast-hero h3 { font-family: 'Lora', serif; font-size: 1.6rem; margin-bottom: 0.4rem; color: white; }
+    .podcast-hero p { color: rgba(255,255,255,0.85); font-size: 0.95rem; margin-bottom: 0.9rem; }
+    .podcast-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .podcast-links a { background: var(--sun); color: white; text-decoration: none; font-weight: 800; font-size: 0.85rem; padding: 8px 16px; border-radius: 50px; }
+    .podcast-links a:hover { background: var(--sun-dark); }
+    .podcast-list { display: grid; gap: 1rem; }
+    .podcast-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; display: flex; gap: 1rem; align-items: center; text-decoration: none; color: var(--ink); transition: transform 0.2s; }
+    a.podcast-card:hover { transform: translateY(-3px); }
+    .podcast-num { width: 42px; height: 42px; border-radius: 50%; background: var(--sage); color: white; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .podcast-card h4 { font-size: 1.05rem; color: var(--ink); margin-bottom: 2px; }
+    .podcast-card span { font-size: 0.82rem; color: var(--ink-muted); }
+
     body.dark { --cream: #071a0e; --ink: #e0f0e4; --ink-muted: #7aaa88; --ink-soft: #4a7a58; --card-bg: #0f2018; --border: #1a3828; --sun-light: #2a1f10; --sage-light: #0a1f12; }
     body.dark nav { background: rgba(7,26,14,0.95); }
     body.dark .topic-card, body.dark .community-form, body.dark .gear-card { background: #0f2018; }
@@ -256,6 +272,11 @@
     body.dark .quote-banner { background: #C96F10; }
     body.dark footer { background: #04100a; }
     body.dark .gear-disclosure { background: #0f2018; }
+    body.dark .about-section { background: #0a1f12; }
+    body.dark .avatar-circle { border-color: #0f2018; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    body.dark .about-text h2, body.dark .avatar-name, body.dark .values-list li { color: #e0f0e4; }
+    body.dark .about-text p, body.dark .avatar-title { color: #a9cdb4; }
+    body.dark .podcast-card, body.dark .podcast-hero { background: #0f2018; }
 
     /* CONFETTI */
     .confetti-piece { position: fixed; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 99999; animation: confetti-fall linear forwards; }
@@ -307,6 +328,7 @@
   <div class="tab-bar">
     <button class="tab-btn-nav tab-active" onclick="showTab('home')" data-tab="home">🏠 Home</button>
     <button class="tab-btn-nav" onclick="showTab('videos')" data-tab="videos">🎬 Videos</button>
+    <button class="tab-btn-nav" onclick="showTab('podcast')" data-tab="podcast">🎧 Podcast</button>
     <button class="tab-btn-nav" onclick="showTab('rebuild')" data-tab="rebuild">📖 Workbook</button>
     <button class="tab-btn-nav" onclick="showTab('gear')" data-tab="gear">🎙️ Gear & Books</button>
     <button class="tab-btn-nav" onclick="showTab('community')" data-tab="community">💬 Community</button>
@@ -425,6 +447,26 @@
           <div class="video-card skeleton-card"><div class="vc-thumb skeleton-thumb"></div><div class="vc-body"><div class="skeleton-line short"></div><div class="skeleton-line"></div></div></div>
         </div>
         <div class="yt-btn"><a href="https://www.youtube.com/@richiey" target="_blank" class="btn-primary">See all videos on YouTube →</a></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PODCAST TAB -->
+  <div class="tab-page" id="page-podcast">
+    <section>
+      <div class="section-inner">
+        <p class="section-tag">The podcast</p>
+        <h2 class="section-title">Richy Unfiltered</h2>
+        <p class="section-sub">Honest conversations about struggle, starting over, and growing through it.</p>
+        <div class="podcast-hero">
+          <div class="podcast-art">🎧</div>
+          <div>
+            <h3>Richy Unfiltered</h3>
+            <p>New episodes on self-development, love, loss and becoming who you want to be.</p>
+            <div class="podcast-links" id="podcast-links"></div>
+          </div>
+        </div>
+        <div class="podcast-list" id="podcast-list"></div>
       </div>
     </section>
   </div>
@@ -719,6 +761,48 @@
     }
 
     loadVideos();
+
+    // ---- PODCAST ----
+    // Add your listen links here (leave '' to hide a button)
+    const PODCAST_LINKS = { 'Spotify': '', 'Apple Podcasts': '', 'Amazon Music': '' };
+    const PODCAST_RSS = 'https://anchor.fm/s/1150a96d0/podcast/rss';
+    const PODCAST_FALLBACK = [
+      { title: 'When Love Isn\'t Enough', link: '' },
+      { title: 'The Gift We Keep Blaming Him For', link: '' },
+      { title: 'Struggle Is The Process', link: '' },
+      { title: 'Planting The Seed', link: '' }
+    ];
+    function renderPodcast(eps) {
+      const list = document.getElementById('podcast-list');
+      if (!list) return;
+      list.innerHTML = '';
+      eps.forEach((ep, i) => {
+        const el = document.createElement(ep.link ? 'a' : 'div');
+        el.className = 'podcast-card';
+        if (ep.link) { el.href = ep.link; el.target = '_blank'; }
+        const num = eps.length - i;
+        const title = String(ep.title).replace(/</g, '&lt;');
+        el.innerHTML = '<div class="podcast-num">' + num + '</div><div><h4>' + title + '</h4><span>' + (ep.date ? ep.date : 'Episode ' + num) + '</span></div>';
+        list.appendChild(el);
+      });
+    }
+    async function loadPodcast() {
+      const links = document.getElementById('podcast-links');
+      if (links) {
+        Object.keys(PODCAST_LINKS).forEach(name => {
+          if (PODCAST_LINKS[name]) { const a = document.createElement('a'); a.href = PODCAST_LINKS[name]; a.target = '_blank'; a.textContent = 'Listen on ' + name; links.appendChild(a); }
+        });
+      }
+      renderPodcast(PODCAST_FALLBACK);
+      try {
+        const res = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(PODCAST_RSS));
+        if (!res.ok) throw new Error('RSS failed');
+        const data = await res.json();
+        if (!data.items || !data.items.length) throw new Error('No episodes');
+        renderPodcast(data.items.slice(0, 12).map(it => ({ title: it.title, link: it.link, date: new Date(it.pubDate.replace(' ', 'T')).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) })));
+      } catch (e) { console.log('Podcast feed failed, using fallback:', e.message); }
+    }
+    loadPodcast();
 
     function showTab(tab) {
       document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('tab-page-active'));
