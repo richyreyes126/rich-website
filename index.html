@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Richy — Self Development & Positivity" />
   <meta name="twitter:description" content="Real talk to help you grow and become the best version of yourself." />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=Oswald:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
@@ -256,9 +256,6 @@
     body.dark .quote-banner { background: #C96F10; }
     body.dark footer { background: #04100a; }
     body.dark .gear-disclosure { background: #0f2018; }
-    body.dark .podcast-section { background: #04100a; }
-    body.dark .podcast-card { background: #0f2018; border-color: #1a3828; }
-    body.dark .platform-btn { background: #0f2018; border-color: #1a3828; color: var(--ink); }
 
     /* CONFETTI */
     .confetti-piece { position: fixed; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 99999; animation: confetti-fall linear forwards; }
@@ -270,37 +267,6 @@
     .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, #d8f3dc 25%, #b7e4c7 50%, #d8f3dc 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; margin-bottom: 10px; }
     .skeleton-line.short { width: 40%; height: 11px; }
     @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
-
-    /* PODCAST SECTION */
-    .podcast-section { background: linear-gradient(180deg, #0d2b1a 0%, #050505 100%); padding: 5rem 2rem; color: white; }
-    .podcast-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 4rem; align-items: flex-start; }
-    .podcast-left { flex: 0 0 300px; text-align: center; }
-    .podcast-cover { width: 280px; height: 280px; border-radius: 20px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5); border: 3px solid rgba(232,99,10,0.4); margin: 0 auto 1.5rem; background: #0d2b1a; display: flex; align-items: center; justify-content: center; }
-    .podcast-cover svg { width: 100%; height: 100%; }
-    .podcast-right { flex: 1; }
-    .podcast-tag { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #2DB34A; margin-bottom: 0.5rem; }
-    .podcast-title { font-family: 'Oswald', sans-serif; font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 700; color: white; margin-bottom: 0.5rem; letter-spacing: 2px; }
-    .podcast-title span { color: #2DB34A; }
-    .podcast-tagline { font-size: 0.95rem; color: #E8630A; font-weight: 700; letter-spacing: 2px; margin-bottom: 1.5rem; text-transform: uppercase; }
-    .podcast-divider { width: 100%; height: 2px; background: linear-gradient(90deg, #E8630A, #2DB34A); border-radius: 2px; margin-bottom: 1.5rem; }
-    .podcast-desc { font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 2rem; max-width: 520px; }
-    .podcast-episodes { margin-bottom: 2rem; }
-    .podcast-episodes h3 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #E8630A; margin-bottom: 1rem; }
-    .episode-card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 1rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
-    .ep-number { width: 40px; height: 40px; background: #E8630A; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 0.9rem; color: white; flex-shrink: 0; }
-    .ep-info { flex: 1; }
-    .ep-title { font-weight: 700; font-size: 0.95rem; color: white; margin-bottom: 2px; }
-    .ep-meta { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
-    .podcast-platforms h3 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: #2DB34A; margin-bottom: 1rem; }
-    .platform-grid { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .platform-btn { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: white; text-decoration: none; padding: 12px 20px; border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 0.88rem; transition: all 0.2s; }
-    .platform-btn:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
-    .platform-btn.spotify { border-color: rgba(29,185,84,0.4); }
-    .platform-btn.spotify:hover { background: rgba(29,185,84,0.15); border-color: #1DB954; }
-    .platform-btn.apple { border-color: rgba(252,94,174,0.4); }
-    .platform-btn.apple:hover { background: rgba(252,94,174,0.15); border-color: #FC5EAE; }
-    .platform-btn.amazon { border-color: rgba(255,153,0,0.4); }
-    .platform-btn.amazon:hover { background: rgba(255,153,0,0.15); border-color: #FF9900; }
 
     @media (max-width: 768px) {
       .hero { flex-direction: column; padding: 3rem 1.5rem 2.5rem; }
@@ -314,9 +280,6 @@
       .rebuild-inner { flex-direction: column; gap: 2.5rem; }
       .rebuild-left { flex: unset; width: 100%; max-width: 340px; margin: 0 auto; }
       .preview-grid { grid-template-columns: 1fr; }
-      .podcast-inner { flex-direction: column; gap: 2rem; }
-      .podcast-left { flex: unset; width: 100%; }
-      .podcast-cover { width: 220px; height: 220px; }
     }
   </style>
 </head>
@@ -344,7 +307,6 @@
   <div class="tab-bar">
     <button class="tab-btn-nav tab-active" onclick="showTab('home')" data-tab="home">🏠 Home</button>
     <button class="tab-btn-nav" onclick="showTab('videos')" data-tab="videos">🎬 Videos</button>
-    <button class="tab-btn-nav" onclick="showTab('podcast')" data-tab="podcast">🎙️ Podcast</button>
     <button class="tab-btn-nav" onclick="showTab('rebuild')" data-tab="rebuild">📖 Workbook</button>
     <button class="tab-btn-nav" onclick="showTab('gear')" data-tab="gear">🎙️ Gear & Books</button>
     <button class="tab-btn-nav" onclick="showTab('community')" data-tab="community">💬 Community</button>
@@ -363,7 +325,7 @@
               <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.6 5 12 5 12 5s-4.6 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.1 6.8.2 6.8.2s4.6 0 7-.2c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM10 14.5v-5.5l5.5 2.8L10 14.5z"/></svg>
               Watch on YouTube
             </a>
-            <a href="#" onclick="showTab('podcast'); return false;" class="btn-secondary">🎙️ New Podcast →</a>
+            <a href="#" onclick="showTab('home'); return false;" class="btn-secondary">My story →</a>
           </div>
           <div class="hero-stats">
             <div><div class="stat-num" id="video-count">Growing</div><div class="stat-label">Videos & counting 🌱</div></div>
@@ -467,110 +429,6 @@
     </section>
   </div>
 
-  <!-- PODCAST TAB -->
-  <div class="tab-page" id="page-podcast">
-    <section class="podcast-section">
-      <div class="podcast-inner">
-        <div class="podcast-left">
-          <div class="podcast-cover">
-            <svg viewBox="0 0 680 680" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="podBg" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0d2b1a"/>
-                  <stop offset="100%" stop-color="#050505"/>
-                </linearGradient>
-                <radialGradient id="podGlow" cx="50%" cy="50%" r="50%">
-                  <stop offset="0%" stop-color="#2DB34A" stop-opacity="0.15"/>
-                  <stop offset="100%" stop-color="#0d2b1a" stop-opacity="0"/>
-                </radialGradient>
-              </defs>
-              <rect width="680" height="680" fill="url(#podBg)"/>
-              <rect x="0" y="0" width="680" height="680" fill="none" stroke="#1a4a2a" stroke-width="2"/>
-              <rect x="56" y="56" width="568" height="568" fill="none" rx="8" stroke="#1e5c32" stroke-width="1"/>
-              <rect x="56" y="56" width="568" height="5" fill="#E8630A" rx="2"/>
-              <rect x="56" y="619" width="568" height="5" fill="#2DB34A" rx="2"/>
-              <rect x="56" y="56" width="5" height="568" fill="#E8630A" rx="2"/>
-              <rect x="619" y="56" width="5" height="568" fill="#2DB34A" rx="2"/>
-              <text x="340" y="192" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="118" fill="#FFFFFF" letter-spacing="4">RICHY</text>
-              <rect x="90" y="208" width="500" height="3" fill="#E8630A" rx="2"/>
-              <text x="340" y="308" text-anchor="middle" font-family="Arial Black, Arial" font-weight="900" font-size="66" fill="#2DB34A" letter-spacing="8">UNFILTERED</text>
-              <rect x="90" y="324" width="500" height="3" fill="#2DB34A" rx="2"/>
-              <text x="340" y="378" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#aaaaaa" letter-spacing="1">Real talks. Real laughs. Real growth.</text>
-              <ellipse cx="340" cy="490" rx="70" ry="70" fill="url(#podGlow)"/>
-              <rect x="318" y="418" width="44" height="62" rx="22" fill="none" stroke="#FFFFFF" stroke-width="3"/>
-              <line x1="318" y1="432" x2="362" y2="432" stroke="#E8630A" stroke-width="2" stroke-linecap="round"/>
-              <line x1="318" y1="444" x2="362" y2="444" stroke="#E8630A" stroke-width="2" stroke-linecap="round"/>
-              <line x1="318" y1="456" x2="362" y2="456" stroke="#E8630A" stroke-width="2" stroke-linecap="round"/>
-              <line x1="318" y1="468" x2="362" y2="468" stroke="#E8630A" stroke-width="2" stroke-linecap="round"/>
-              <path d="M300 462 Q300 496 340 496 Q380 496 380 462" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-              <line x1="340" y1="496" x2="340" y2="516" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-              <line x1="316" y1="516" x2="364" y2="516" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
-              <path d="M290 449 Q278 459 290 469" fill="none" stroke="#2DB34A" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M276 441 Q256 459 276 477" fill="none" stroke="#2DB34A" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M262 433 Q234 459 262 485" fill="none" stroke="#2DB34A" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
-              <path d="M390 449 Q402 459 390 469" fill="none" stroke="#E8630A" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M404 441 Q424 459 404 477" fill="none" stroke="#E8630A" stroke-width="2.5" stroke-linecap="round"/>
-              <path d="M418 433 Q446 459 418 485" fill="none" stroke="#E8630A" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 3"/>
-            </svg>
-          </div>
-          <div class="podcast-platforms">
-            <h3>🎧 Listen on</h3>
-            <div class="platform-grid" style="justify-content:center;">
-              <a href="https://open.spotify.com/show/033Rj0fvKDYtcbKCpE9bfC" target="_blank" class="platform-btn spotify">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                Spotify
-              </a>
-              <a href="https://podcasts.apple.com/us/podcast/richy-unfiltered/id6792556746" target="_blank" class="platform-btn apple">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FC5EAE"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-                Apple
-              </a>
-              <a href="https://music.amazon.com/podcasts/72628e65-b9a7-47e3-88f3-5e018251f4b9/richy-unfiltered" target="_blank" class="platform-btn amazon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF9900"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.89 17.89 0 0 1-4.463.573c-3.056 0-5.888-.643-8.498-1.928-.433-.216-.847-.448-1.24-.69-.198-.13-.254-.287-.15-.45zM7.6 10.336c0-1.677.42-3.076 1.262-4.198.843-1.12 2.046-1.68 3.61-1.68 1.515 0 2.69.54 3.523 1.62.832 1.08 1.248 2.5 1.248 4.258 0 1.758-.416 3.18-1.248 4.26-.832 1.082-2.008 1.622-3.523 1.622-1.564 0-2.767-.56-3.61-1.68-.843-1.122-1.263-2.525-1.263-4.2zm2.254 0c0 1.137.208 2.034.623 2.69.416.657.98.985 1.695.985.714 0 1.278-.328 1.694-.985.415-.656.623-1.553.623-2.69 0-1.158-.208-2.063-.623-2.714-.416-.65-.98-.975-1.694-.975-.715 0-1.28.325-1.695.975-.415.65-.623 1.556-.623 2.714z"/></svg>
-                Amazon
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="podcast-right">
-          <p class="podcast-tag">🎙️ Now live — new podcast</p>
-          <h2 class="podcast-title">RICHY <span>UNFILTERED</span></h2>
-          <p class="podcast-tagline">Real talks. Real laughs. Real growth.</p>
-          <div class="podcast-divider"></div>
-          <p class="podcast-desc">Richy Unfiltered is the podcast where nothing is off limits. I started this because I've been through it, hit rock bottom, found myself through self development, and never looked back.<br><br>This podcast is for everyone. We talk about growth, current events, real life situations, and real life knowledge, the kind of conversations that actually make you think. Whether you're just starting your journey or you've been on it for a while, this is your space. It's never too late to start working on yourself or start chasing that dream.<br><br>Every episode is real conversations, real laughs, and real lessons. From personal stories and mindset talk to interviews with people who've been through it, this is the unfiltered truth about life, growth, and everything in between.<br><br>No script. No filter. Just real life.</p>
-          <div class="podcast-episodes">
-            <h3>🎧 Latest Episodes</h3>
-            <div id="episodes-list">
-              <div class="episode-card">
-                <div class="ep-number" style="background:#1e5c32;font-size:0.7rem;">...</div>
-                <div class="ep-info">
-                  <div class="ep-title" style="color:rgba(255,255,255,0.4);">Loading episodes...</div>
-                  <div class="ep-meta">Fetching latest from RSS</div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="podcast-platforms">
-            <h3>🎧 Listen everywhere</h3>
-            <div class="platform-grid">
-              <a href="https://open.spotify.com/show/033Rj0fvKDYtcbKCpE9bfC" target="_blank" class="platform-btn spotify">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#1DB954"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-                Spotify
-              </a>
-              <a href="https://podcasts.apple.com/us/podcast/richy-unfiltered/id6792556746" target="_blank" class="platform-btn apple">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FC5EAE"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-                Apple Podcasts
-              </a>
-              <a href="https://music.amazon.com/podcasts/72628e65-b9a7-47e3-88f3-5e018251f4b9/richy-unfiltered" target="_blank" class="platform-btn amazon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="#FF9900"><path d="M.045 18.02c.072-.116.187-.124.348-.022 3.636 2.11 7.594 3.166 11.87 3.166 2.852 0 5.668-.533 8.447-1.595l.315-.14c.138-.06.234-.1.293-.13.226-.088.39-.046.525.13.12.174.09.336-.12.48-.256.19-.6.41-1.006.654-1.244.743-2.64 1.316-4.185 1.726a17.89 17.89 0 0 1-4.463.573c-3.056 0-5.888-.643-8.498-1.928-.433-.216-.847-.448-1.24-.69-.198-.13-.254-.287-.15-.45zM7.6 10.336c0-1.677.42-3.076 1.262-4.198.843-1.12 2.046-1.68 3.61-1.68 1.515 0 2.69.54 3.523 1.62.832 1.08 1.248 2.5 1.248 4.258 0 1.758-.416 3.18-1.248 4.26-.832 1.082-2.008 1.622-3.523 1.622-1.564 0-2.767-.56-3.61-1.68-.843-1.122-1.263-2.525-1.263-4.2zm2.254 0c0 1.137.208 2.034.623 2.69.416.657.98.985 1.695.985.714 0 1.278-.328 1.694-.985.415-.656.623-1.553.623-2.69 0-1.158-.208-2.063-.623-2.714-.416-.65-.98-.975-1.694-.975-.715 0-1.28.325-1.695.975-.415.65-.623 1.556-.623 2.714z"/></svg>
-                Amazon Music
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
   <!-- WORKBOOK TAB -->
   <div class="tab-page" id="page-rebuild">
     <section class="rebuild-section">
@@ -635,6 +493,7 @@
         <h2 class="section-title">Gear I use & books I recommend</h2>
         <p class="section-sub">The stuff behind the videos, and the books that shaped how I think.</p>
         <p class="gear-disclosure">🔗 <strong>Affiliate disclosure:</strong> I'm an Amazon Associate. If you buy through my links I earn a small commission at no extra cost to you — it helps support the channel! 💛</p>
+
         <h3 style="font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:1rem;">🎙️ My Gear</h3>
         <div class="gear-grid" style="margin-bottom:3rem;">
           <div class="gear-card">
@@ -656,6 +515,7 @@
             <a href="https://www.capcut.com" target="_blank" class="gear-link">Check it out →</a>
           </div>
         </div>
+
         <h3 style="font-size:1.1rem;font-weight:700;color:var(--ink);margin-bottom:1rem;">📚 Books I Recommend</h3>
         <div class="gear-grid">
           <div class="gear-card">
@@ -841,54 +701,24 @@
             <a class="video-card" href="https://youtu.be/1cPzIJG7oGU" target="_blank">
               <div class="vc-thumb" style="background:#40916C;"><img src="https://img.youtube.com/vi/1cPzIJG7oGU/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
               <div class="vc-body"><p class="vc-category">Mindset</p><h3 class="vc-title">Life Will Never Fully Align</h3><div class="vc-meta"><span>3 days ago</span></div></div>
+            </a>
+            <a class="video-card" href="https://youtu.be/Awtiw65USYc" target="_blank">
+              <div class="vc-thumb" style="background:#1B4332;"><img src="https://img.youtube.com/vi/Awtiw65USYc/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
+              <div class="vc-body"><p class="vc-category">Self-Worth</p><h3 class="vc-title">You're Not Behind in Life</h3><div class="vc-meta"><span>10 days ago</span></div></div>
+            </a>
+            <a class="video-card" href="https://youtu.be/UARSqqWWwKg" target="_blank">
+              <div class="vc-thumb" style="background:#081C15;"><img src="https://img.youtube.com/vi/UARSqqWWwKg/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
+              <div class="vc-body"><p class="vc-category">Mindset</p><h3 class="vc-title">The Problem With Nostalgia</h3><div class="vc-meta"><span>2 weeks ago</span></div></div>
+            </a>
+            <a class="video-card" href="https://youtu.be/yZGCpNRpFfA" target="_blank">
+              <div class="vc-thumb" style="background:#1a3828;"><img src="https://img.youtube.com/vi/yZGCpNRpFfA/mqdefault.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" /><div class="vc-play">${PLAY_ICON}</div><div class="watch-now">Watch Now →</div></div>
+              <div class="vc-body"><p class="vc-category">Growth</p><h3 class="vc-title">Nothing Changes Until You Change How You Respond</h3><div class="vc-meta"><span>3 weeks ago</span></div></div>
             </a>`;
         }
       }
     }
 
     loadVideos();
-
-    // PODCAST RSS AUTO-FETCH
-    const RSS_FEED = 'https://anchor.fm/s/1150a96d0/podcast/rss';
-    const RSS_PROXY = 'https://api.rss2json.com/v1/api.json?rss_url=';
-
-    async function loadPodcastEpisodes() {
-      const list = document.getElementById('episodes-list');
-      if (!list) return;
-      try {
-        const res = await fetch(RSS_PROXY + encodeURIComponent(RSS_FEED));
-        const data = await res.json();
-        if (!data.items || !data.items.length) throw new Error('No episodes');
-        list.innerHTML = '';
-        data.items.slice(0, 5).forEach((ep, i) => {
-          const date = new Date(ep.pubDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-          const card = document.createElement('div');
-          card.className = 'episode-card';
-          card.style.marginBottom = '0.75rem';
-          card.innerHTML = `
-            <div class="ep-number">${String(data.items.length - i).padStart(2,'0')}</div>
-            <div class="ep-info">
-              <div class="ep-title">${ep.title}</div>
-              <div class="ep-meta">${date}</div>
-            </div>
-            <a href="${ep.link}" target="_blank" style="background:#1DB954;color:white;padding:8px 16px;border-radius:50px;font-size:0.8rem;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;">Listen →</a>`;
-          list.appendChild(card);
-        });
-      } catch(e) {
-        list.innerHTML = `
-          <div class="episode-card">
-            <div class="ep-number">01</div>
-            <div class="ep-info">
-              <div class="ep-title">Planting The Seed</div>
-              <div class="ep-meta">Episode 1 · Now live on all platforms</div>
-            </div>
-            <a href="https://open.spotify.com/show/033Rj0fvKDYtcbKCpE9bfC/show" target="_blank" style="background:#1DB954;color:white;padding:8px 16px;border-radius:50px;font-size:0.8rem;font-weight:700;text-decoration:none;white-space:nowrap;">Listen →</a>
-          </div>`;
-      }
-    }
-    loadPodcastEpisodes();
-
-
 
     function showTab(tab) {
       document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('tab-page-active'));
