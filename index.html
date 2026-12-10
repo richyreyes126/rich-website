@@ -795,12 +795,27 @@
         });
       }
       renderPodcast(PODCAST_FALLBACK);
+      const fmt = d => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      // 1) Apple Podcasts lookup (reliable, no key needed)
+      try {
+        const res = await fetch('https://itunes.apple.com/lookup?id=6792556746&entity=podcastEpisode&limit=25');
+        if (!res.ok) throw new Error('Apple failed');
+        const data = await res.json();
+        const eps = (data.results || []).filter(r => r.wrapperType === 'podcastEpisode')
+          .sort((a, b) => new Date(b.releaseDate) - new Date(a.releaseDate))
+          .slice(0, 12)
+          .map(r => ({ title: r.trackName, link: r.trackViewUrl, date: fmt(r.releaseDate) }));
+        if (!eps.length) throw new Error('No episodes');
+        renderPodcast(eps);
+        return;
+      } catch (e) { console.log('Apple lookup failed:', e.message); }
+      // 2) RSS feed backup
       try {
         const res = await fetch('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(PODCAST_RSS));
         if (!res.ok) throw new Error('RSS failed');
         const data = await res.json();
         if (!data.items || !data.items.length) throw new Error('No episodes');
-        renderPodcast(data.items.slice(0, 12).map(it => ({ title: it.title, link: it.link, date: new Date(it.pubDate.replace(' ', 'T')).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) })));
+        renderPodcast(data.items.slice(0, 12).map(it => ({ title: it.title, link: it.link, date: fmt(it.pubDate.replace(' ', 'T')) })));
       } catch (e) { console.log('Podcast feed failed, using fallback:', e.message); }
     }
     loadPodcast();
