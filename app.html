@@ -81,6 +81,12 @@
   .sheet .line.alt { background:var(--sun-dark); }
   .toast { position:fixed; left:50%; bottom:150px; transform:translateX(-50%); background:var(--sage-dark); color:#fff; padding:10px 18px; border-radius:50px; font-weight:700; font-size:.88rem; opacity:0; pointer-events:none; transition:opacity .25s; z-index:60; }
   .toast.on { opacity:1; }
+  .pause-fab { position:fixed; left:14px; bottom:calc(84px + env(safe-area-inset-bottom)); z-index:25; background:var(--card); border:1.5px solid var(--sun-dark); color:var(--sun-dark); border-radius:50px; padding:9px 15px; font:inherit; font-weight:800; font-size:.86rem; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.12); }
+  .breath-wrap { display:flex; flex-direction:column; align-items:center; margin:1.2rem 0; }
+  .breath { width:150px; height:150px; border-radius:50%; background:var(--sage); opacity:.85; transform:scale(.6); transition:transform 4s ease-in-out; }
+  .breath.big { transform:scale(1); }
+  .breath-txt { font-family:'Lora',serif; font-size:1.3rem; margin-top:1rem; }
+  .pause-step { display:none; } .pause-step.on { display:block; }
   .tiny { font-size:.78rem; color:var(--ink-muted); text-align:center; margin:1.2rem 0; }
 </style>
 </head>
@@ -104,6 +110,7 @@
       <p class="meta" style="margin:8px 0 10px" id="hhint">Check it off each day you do it. Streaks grow.</p>
       <button class="btn" id="hadd">Add habit</button>
     </div>
+    <div class="card" id="pause-card"></div>
   </section>
 
   <!-- FEEL -->
@@ -148,6 +155,28 @@
     <a class="line alt" href="tel:911">In immediate danger? Call 911</a>
     <p class="meta" style="margin-top:12px">Outside the U.S.? Search "crisis line" plus your country, or visit findahelpline.com.</p>
     <button class="btn ghost" style="width:100%;margin-top:14px" id="help-close">Close</button>
+  </div>
+</div>
+<button class="pause-fab" id="pause-btn">⏸️ Pause</button>
+<div class="modal" id="pause">
+  <div class="sheet">
+    <div class="pause-step on" id="p1">
+      <h2>Take a breath before you scroll</h2>
+      <div class="breath-wrap"><div class="breath" id="breath"></div><div class="breath-txt" id="breath-txt">Breathe in</div><p class="meta" id="breath-left" style="margin-top:6px">30</p></div>
+      <button class="btn ghost" style="width:100%" id="p-skip">Skip</button>
+    </div>
+    <div class="pause-step" id="p2">
+      <h2>What are you avoiding right now?</h2>
+      <p class="meta">Pick the closest one.</p>
+      <div class="chips" id="p-reasons"></div>
+    </div>
+    <div class="pause-step" id="p3">
+      <p class="msg" id="p-line" style="margin:6px 0 12px"></p>
+      <div class="card"><b>One small thing instead</b><p id="p-small" style="margin-top:6px"></p></div>
+      <button class="btn" style="width:100%;margin-top:12px" id="p-do">I'll do that</button>
+      <button class="btn ghost" style="width:100%;margin-top:8px" id="p-good">I'm good, back to my day</button>
+    </div>
+    <button class="btn ghost" style="width:100%;margin-top:10px" id="pause-close">Close</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -347,6 +376,49 @@
     });
   }
   $('#wipe').onclick = ev => { ev.preventDefault(); if (confirm('Erase all habits and journal entries from this device? This cannot be undone.')) { habits=[]; entries=[]; save(); store.set('dr_entries', []); renderHabits(); renderEntries(); toast('Erased.'); } };
+
+
+  /* ---------- PAUSE ---------- */
+  const PAUSE = {
+    'Tired':{line:'Start off small. Give yourself small wins.',small:'Stand up, drink a glass of water, and stretch for one minute.'},
+    'Bored':{line:'When you build systems, you find time.',small:'Open your book and read one page.'},
+    'Stressed':{line:'Most of the consequences we think of are just in our head. They\'re just fears.',small:'Write one sentence in your journal about what is stressing you.'},
+    'Putting something off':{line:'The more you hold it off, the more you\'re not going to do it.',small:'Do just the first two minutes of the thing you are avoiding.'},
+    'Just habit':{line:'Those small moments of scrolling stack up over time.',small:'Put your phone in another room for 10 minutes.'}
+  };
+  let pauses = store.get('dr_pauses', []);
+  function renderPauseCard(){
+    const c = $('#pause-card'); c.innerHTML='';
+    const wk = Date.now() - 7*864e5, n = pauses.filter(t => t > wk).length;
+    c.appendChild(el('b','','⏸️ Scroll pauses'));
+    const p = el('p','meta', n ? ('You paused '+n+' time'+(n===1?'':'s')+' this week. That is you choosing on purpose.') : 'Tap Pause when you catch yourself about to scroll. It takes 30 seconds.'); p.style.marginTop='6px'; c.appendChild(p);
+  }
+  let pTimer = null;
+  function pStep(id){ document.querySelectorAll('.pause-step').forEach(x => x.classList.toggle('on', x.id===id)); }
+  function pStop(){ clearInterval(pTimer); pTimer=null; $('#breath').classList.remove('big'); }
+  function pClose(){ pStop(); $('#pause').classList.remove('on'); }
+  function pAskReason(){
+    pStop(); pStep('p2');
+    const box = $('#p-reasons'); box.innerHTML='';
+    Object.keys(PAUSE).forEach(k => { const c = el('button','chip',k); c.onclick = () => { $('#p-line').textContent = PAUSE[k].line; $('#p-small').textContent = PAUSE[k].small; pStep('p3'); }; box.appendChild(c); });
+  }
+  function pDone(msg){ pauses.push(Date.now()); store.set('dr_pauses', pauses); renderPauseCard(); pClose(); toast(msg); }
+  $('#pause-btn').onclick = () => {
+    $('#pause').classList.add('on'); pStep('p1'); pStop();
+    let left = 30, inhale = true; const b = $('#breath');
+    $('#breath-left').textContent = left; $('#breath-txt').textContent = 'Breathe in'; setTimeout(()=>b.classList.add('big'), 50);
+    pTimer = setInterval(() => {
+      left--; $('#breath-left').textContent = Math.max(left,0);
+      if (left % 4 === 0) { inhale = !inhale; b.classList.toggle('big', inhale); $('#breath-txt').textContent = inhale ? 'Breathe in' : 'Breathe out'; }
+      if (left <= 0) pAskReason();
+    }, 1000);
+  };
+  $('#p-skip').onclick = pAskReason;
+  $('#p-do').onclick = () => pDone('Good move. 🌱');
+  $('#p-good').onclick = () => pDone('Nice pause. 💛');
+  $('#pause-close').onclick = pClose;
+  $('#pause').onclick = e => { if (e.target.id==='pause') pClose(); };
+  renderPauseCard();
 
   renderHabits();
 })();
