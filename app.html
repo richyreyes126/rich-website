@@ -110,7 +110,9 @@
   <section class="view" id="v-feel">
     <h1>How are you feeling?</h1>
     <p class="sub">Pick the closest one. No wrong answers.</p>
-    <div id="feel-step1"><div class="wheel" id="wheel"></div></div>
+    <div id="feel-step1"><div class="wheel" id="wheel"></div>
+      <label class="card" style="display:flex;align-items:center;gap:10px;margin-top:14px;cursor:pointer"><input type="checkbox" id="faith-toggle" style="width:20px;height:20px"><span><b>🙏 Include faith messages</b><br><small>Adds a few lines that mention God. Off by default.</small></span></label>
+    </div>
     <div id="feel-step2" style="display:none">
       <button class="btn ghost small" id="feel-back">← Back</button>
       <p class="sub" style="margin-top:12px">Which one is closest?</p>
@@ -272,6 +274,17 @@
       qs:['What exactly are you afraid will happen?','What is one thing you can control right now?','What would you do if you trusted yourself a little more?'],
       recs:[{t:'Video',n:'You\'re Not Behind in Life',u:V('Awtiw65USYc')},{t:'Podcast',n:'Planting The Seed',u:SPOTIFY},{t:'Video',n:'Life Will Never Fully Align',u:V('1cPzIJG7oGU')}] }
   };
+  const FAITH = {
+    Joyful:["Life is heaven.","I feel so lovely, and I'm so grateful to God for all of it."],
+    Peaceful:["Ever since I discussed with the Lord, I feel at peace.","You feel this weight lifted off your chest, and you feel that peace after expressing it all out."],
+    Powerful:["God always wins. That's the truth.","God's giving you opportunities. How bad do you want it?"],
+    Sad:["God's going to show up in the way for you that you don't know. Not physically, but spiritually, he's there for you.","You know the Lord's not going to judge you. The Lord listens.","God will use other people to say a message that you needed to hear."],
+    Mad:["You feel this weight lifted off your chest after you cry it out and let your emotions feel out."],
+    Scared:["It's the Lord himself putting thoughts in your head that everything's going to be all right.","God always wins. That's the truth."]
+  };
+  let faithOn = false; try { faithOn = localStorage.getItem('dr_faith') === 'true'; } catch(e){}
+  const ft = $('#faith-toggle'); ft.checked = faithOn;
+  ft.onchange = () => { faithOn = ft.checked; try{ localStorage.setItem('dr_faith', faithOn); }catch(e){} };
   const HEAVY = ['Hopeless','Empty','Lonely','Hurt','Overwhelmed','Lost'];
   let cur = { core:null, sub:null, lastMsg:-1 };
   const wheel = $('#wheel');
@@ -299,9 +312,10 @@
       const b = el('a','','see more options'); b.href='#'; b.onclick = ev => { ev.preventDefault(); openHelp(); }; n.appendChild(b); n.append('.');
       box.appendChild(n);
     }
-    let i; do { i = Math.floor(Math.random()*E.msgs.length); } while (E.msgs.length>1 && i===cur.lastMsg); cur.lastMsg=i;
+    const pool = faithOn ? E.msgs.concat(FAITH[cur.core]||[]) : E.msgs;
+    let i; do { i = Math.floor(Math.random()*pool.length); } while (pool.length>1 && i===cur.lastMsg); cur.lastMsg=i;
     const card = el('div','card'); card.appendChild(el('span','pill','For when you feel '+cur.sub.toLowerCase()));
-    const m = el('p','msg',E.msgs[i]); m.style.margin='12px 0'; card.appendChild(m);
+    const m = el('p','msg',pool[i]); m.style.margin='12px 0'; card.appendChild(m);
     const again = el('button','btn ghost small','Another one →'); again.onclick = showResult; card.appendChild(again);
     box.appendChild(card);
     const rc = el('div','card'); rc.appendChild(el('b','','Something that might help'));
