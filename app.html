@@ -87,6 +87,8 @@
   .breath.big { transform:scale(1); }
   .breath-txt { font-family:'Lora',serif; font-size:1.3rem; margin-top:1rem; }
   .pause-step { display:none; } .pause-step.on { display:block; }
+  .catch-link { background:none; border:none; padding:0; margin-top:8px; font:inherit; font-size:.82rem; font-weight:800; color:var(--sun-dark); text-decoration:underline; cursor:pointer; }
+  .catch-note { border-left:4px solid var(--sun); background:var(--sun-light); border-radius:10px; padding:10px 12px; margin-top:10px; font-size:.9rem; }
   .tiny { font-size:.78rem; color:var(--ink-muted); text-align:center; margin:1.2rem 0; }
 </style>
 </head>
@@ -186,6 +188,17 @@
     <button class="btn ghost" style="width:100%;margin-top:10px" id="pause-close">Close</button>
   </div>
 </div>
+<div class="modal" id="catchup">
+  <div class="sheet">
+    <h2>I forgot to check in</h2>
+    <p class="meta" id="catch-name"></p>
+    <p style="margin-top:8px">Did you really do it? Tap the day to add it back so your streak stays alive.</p>
+    <div id="catch-days"></div>
+    <div class="catch-note">Now be truthfully honest tracking your habits. Create a consequence if you find yourself struggling with it.</div>
+    <div class="catch-note">The difference between professionals and amateurs is that professionals do it even when they don't want to, even when they're tired of repeating the habits.</div>
+    <button class="btn ghost" style="width:100%;margin-top:14px" id="catch-close">Close</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -255,6 +268,7 @@
         const dots = el('div','dots');
         for (let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); dots.appendChild(el('div','dot'+(hb.done.includes(dayKey(d))?' on':''))); }
         mid.appendChild(dots);
+        const cl = el('button','catch-link','Forgot to check in?'); cl.onclick = () => openCatch(hb); mid.appendChild(cl);
         row.append(c, mid);
       } else {
         const days = Math.max(0, daysBetween(hb.since, new Date()));
@@ -426,6 +440,25 @@
   $('#pause-close').onclick = pClose;
   $('#pause').onclick = e => { if (e.target.id==='pause') pClose(); };
   renderPauseCard();
+
+
+  /* ---------- CATCH UP (forgot to check in) ---------- */
+  function openCatch(hb){
+    $('#catch-name').textContent = hb.name;
+    const box = $('#catch-days'); box.innerHTML='';
+    [1,2].forEach(n => {
+      const d = new Date(); d.setDate(d.getDate()-n); const k = dayKey(d);
+      const label = (n===1?'Yesterday':'2 days ago')+' · '+d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+      const done = hb.done.includes(k);
+      const b = el('button','btn'+(done?' ghost':''), done ? '✓ '+label+' (already checked)' : 'Yes, I did it: '+label);
+      b.style.cssText='width:100%;margin-top:8px'; b.disabled = done;
+      b.onclick = () => { hb.done.push(k); save(); renderHabits(); openCatch(hb); toast('Added back. Stay honest. 💪'); };
+      box.appendChild(b);
+    });
+    $('#catchup').classList.add('on');
+  }
+  $('#catch-close').onclick = () => $('#catchup').classList.remove('on');
+  $('#catchup').onclick = e => { if (e.target.id==='catchup') $('#catchup').classList.remove('on'); };
 
   renderHabits();
 })();
