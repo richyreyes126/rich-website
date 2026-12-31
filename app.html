@@ -89,13 +89,14 @@
   .pause-step { display:none; } .pause-step.on { display:block; }
   .catch-link { background:none; border:none; padding:0; margin-top:8px; font:inherit; font-size:.82rem; font-weight:800; color:var(--sun-dark); text-decoration:underline; cursor:pointer; }
   .catch-note { border-left:4px solid var(--sun); background:var(--sun-light); border-radius:10px; padding:10px 12px; margin-top:10px; font-size:.9rem; }
-  input[type=time] { font:inherit; color:var(--ink); background:var(--cream); border:1.5px solid var(--border); border-radius:12px; padding:9px 10px; width:100%; }
+  input[type=time], input[type=date] { font:inherit; color:var(--ink); background:var(--cream); border:1.5px solid var(--border); border-radius:12px; padding:9px 10px; width:100%; }
   .wk { display:flex; align-items:center; gap:8px; margin:7px 0; }
   .wk .dn { width:42px; font-weight:800; }
   .wk .tg { display:flex; align-items:center; gap:6px; width:62px; font-size:.82rem; color:var(--ink-muted); }
   .wk input[type=checkbox] { width:20px; height:20px; }
   .blk { display:flex; align-items:center; gap:12px; padding:9px 0; border-top:1px solid var(--border); }
   .blk:first-of-type { border-top:none; }
+  .blk.main { border-left:4px solid var(--sun); padding-left:8px; background:rgba(255,154,60,.10); border-radius:8px; }
   .blk.done .bn { text-decoration:line-through; opacity:.55; }
   .blk .check { width:30px; height:30px; font-size:.95rem; }
   .prog { height:10px; border-radius:50px; background:var(--sage-light); overflow:hidden; margin-top:8px; }
@@ -148,18 +149,17 @@
 
   <!-- FEEL -->
   <section class="view" id="v-plan">
-    <h1>Build your system</h1>
-    <p class="sub">Tell me your work schedule and what you need to get done. I'll plan your week for you.</p>
+    <h1>My 2027</h1>
+    <p class="sub">Your goals, your habits and your schedule in one place. Take action on every goal, every day.</p>
     <div class="card" id="plan-quote" style="border-left:4px solid var(--sun)"></div>
-    <div id="plan-out"></div>
-    <details class="card" id="vis-wrap">
-      <summary style="cursor:pointer;font-weight:800">✨ My goals (my vision)</summary>
-      <p class="meta" style="margin:8px 0 12px">The life you're building. Add as many goals as you want, one for each part of your life. Send a goal's weekly step to your plan with one tap.</p>
 
-    <div class="card">
-      <p class="meta" style="margin:0 0 4px">Who I'm becoming</p>
+    <div class="card" id="vis-wrap">
+      <h2 style="margin-top:0">🎯 My priority goals for 2027</h2>
+      <p class="meta" style="margin:0 0 10px">What do I want out of this next year? Write it to yourself.</p>
+      <textarea id="vs-msg" style="min-height:120px" placeholder="Dear me, this year I want..."></textarea>
+      <p class="meta" style="margin:12px 0 4px">Who I'm becoming</p>
       <input type="text" id="vs-me" maxlength="70" placeholder="e.g. Someone who follows through" />
-    </div>
+      <p class="meta" style="margin:14px 0 8px"><b>Every goal needs action.</b> Give each one a small step, make it a daily habit or put it on your schedule, then check in every day.</p>
     <div id="vs-list"></div>
     <div class="card" id="vs-form">
       <h2 style="margin-top:0" id="vs-form-title">Add a goal</h2>
@@ -173,10 +173,20 @@
       <input type="file" id="vs-file" accept="image/*" style="width:100%" />
       <div class="row" style="margin-top:12px;gap:8px"><button class="btn green" id="vs-add">Save goal</button><button class="btn ghost small" id="vs-cancel" style="display:none">Cancel</button></div>
     </div>
-    </details>
+      <div class="card" id="vs-today">
+        <b>Today's scoreboard</b>
+        <p class="meta" id="vs-hab" style="margin:6px 0 4px"></p>
+        <div id="vs-winlist"></div>
+        <div class="row" style="margin-top:8px;gap:8px"><input type="text" id="vs-win" maxlength="70" placeholder="Log a small win (e.g. Went to the gym)" /><button class="btn small green" id="vs-win-add">Add</button></div>
+        <p class="meta" id="vs-wincount" style="margin-top:8px"></p>
+      </div>
+    </div>
+
+    <h2 style="margin:1.4rem 0 .2rem">🗓️ My schedule builder</h2>
+    <p class="sub" style="margin-bottom:.8rem">Put in your work, your other plans and what you need to get done. I'll build it all into your days, habits included.</p>
     <details class="card" id="plan-setup" open>
-      <summary style="cursor:pointer;font-weight:800">1. Your week</summary>
-      <p class="meta" style="margin:12px 0 4px">Your main goal (optional)</p>
+      <summary style="cursor:pointer;font-weight:800">1. My week</summary>
+      <p class="meta" style="margin:12px 0 4px">A main goal for this stretch (optional)</p>
       <input type="text" id="plan-goal" maxlength="80" placeholder="e.g. Hit 150 subscribers by March" />
       <div class="row" style="margin-top:12px"><div class="grow"><p class="meta">I wake up</p><input type="time" id="plan-wake"></div><div class="grow"><p class="meta">I go to bed</p><input type="time" id="plan-bed"></div></div>
       <p class="meta" style="margin:14px 0 4px">Work schedule (check the days you work)</p>
@@ -186,28 +196,32 @@
       <input type="text" id="pe-name" maxlength="40" placeholder="e.g. Night class" />
       <div class="evd" id="pe-days"></div>
       <div class="row" style="margin-top:8px"><div class="grow"><p class="meta">Starts</p><input type="time" id="pe-start" value="18:00"></div><div class="grow"><p class="meta">Ends</p><input type="time" id="pe-end" value="20:00"></div></div>
+      <p class="meta" style="margin:10px 0 4px">Or a one-time plan: pick the date (hangout, appointment, birthday...)</p>
+      <input type="date" id="pe-date">
       <button class="btn ghost small" id="pe-add" style="margin-top:10px">+ Add this plan</button>
       <p class="meta" style="margin:12px 0 4px">Time to keep free before and after work (getting ready, travel, rest)</p>
       <select id="plan-buffer"><option value="0">None</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="45">45 minutes</option><option value="60">1 hour</option></select>
     </details>
     <div class="card">
       <b>2. What needs to get done</b>
-      <p class="meta" style="margin:4px 0 8px">Add each thing you want to fit in, like gym, record a video, study, or edit.</p>
+      <p class="meta" style="margin:4px 0 8px">Add each thing you want to get done. Mark the big ones as ⭐ Main and they will be highlighted on your schedule.</p>
       <div id="plan-tasks"></div>
       <input type="text" id="pt-name" maxlength="60" placeholder="e.g. Record a video" style="margin-top:8px" />
       <div class="row" style="margin-top:8px;gap:8px">
         <div class="grow"><p class="meta">How long</p><select id="pt-min" style="padding:11px 6px;font-size:.9rem"><option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div>
         <div class="grow"><p class="meta">Times this week</p><select id="pt-times" style="padding:11px 6px;font-size:.9rem"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option></select></div>
-        <div class="grow"><p class="meta">Priority</p><select id="pt-pri" style="padding:11px 6px;font-size:.9rem"><option value="must">Must</option><option value="normal">Normal</option></select></div>
+        <div class="grow"><p class="meta">Priority</p><select id="pt-pri" style="padding:11px 6px;font-size:.9rem"><option value="must">⭐ Main</option><option value="normal">Normal</option></select></div>
       </div>
       <button class="btn green" id="pt-add" style="margin-top:12px">Add to my list</button>
     </div>
     <div class="card">
       <b>3. Plan it</b>
       <p class="meta" style="margin:4px 0 8px">Plan for</p>
-      <select id="plan-target"><option value="this">The rest of this week</option><option value="next">Next week</option></select>
-      <button class="btn" id="plan-build" style="width:100%;margin-top:12px">Build my week</button>
+      <select id="plan-target"><option value="this">The rest of this week</option><option value="next">Next week</option><option value="2">The next 2 weeks</option><option value="3">The next 3 weeks</option><option value="4">The next 4 weeks (about a month)</option></select>
+      <label class="meta" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="plan-habits" checked> Put my habits on the schedule at the best times</label>
+      <button class="btn" id="plan-build" style="width:100%;margin-top:12px">Build my schedule</button>
     </div>
+    <div id="plan-out"></div>
   </section>
 
   <section class="view" id="v-feel">
@@ -292,6 +306,18 @@
     <button class="btn ghost" id="wp-close" style="width:100%;margin-top:8px">Close</button>
   </div>
 </div>
+<div class="modal" id="emerg">
+  <div class="sheet">
+    <h2>Something came up</h2>
+    <p class="meta" style="margin-bottom:10px">How long are you tied up? Tap one and I'll re-plan the rest of your week around it. What you already did stays checked.</p>
+    <button class="btn" data-k="h1" style="width:100%;margin-bottom:8px">⏱️ About 1 hour</button>
+    <button class="btn" data-k="h3" style="width:100%;margin-bottom:8px">⏱️ A few hours (3)</button>
+    <button class="btn" data-k="rest" style="width:100%;margin-bottom:8px">🌙 The rest of today</button>
+    <button class="btn" data-k="tomorrow" style="width:100%;margin-bottom:8px">📅 All day tomorrow</button>
+    <button class="btn ghost" data-k="none" style="width:100%;margin-bottom:8px">🔄 Nothing blocked, just re-plan from now</button>
+    <button class="btn ghost small" id="emerg-close" style="width:100%">Cancel</button>
+  </div>
+</div>
 <div class="modal" id="catchup">
   <div class="sheet">
     <h2>I forgot to check in</h2>
@@ -331,7 +357,7 @@
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x===b));
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id==='v-'+b.dataset.v));
     if (b.dataset.v==='history') renderEntries();
-    if (b.dataset.v==='plan') renderPlan();
+    if (b.dataset.v==='plan'){ renderVision(); renderPlan(); }
     window.scrollTo(0,0);
   });
 
@@ -592,11 +618,49 @@
   const DAYN = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const DAYF = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
   const PLAN_QUOTES = ["Motivation is never going to get you far, but discipline will.","Movement creates clarity. Clarity doesn't come first.","You're never going to be ready.","The more you hold it off, the more you're not going to do it.","Start off small. Give yourself small wins.","Let me help myself out tomorrow.","Being aware is not enough. Taking action is what's going to take you far.","How bad do you want it?"];
-  const defPlan = () => ({ goal:'', wake:'07:00', bed:'22:30', buffer:30, work:DAYN.map((_,i)=>({on:i<5,start:'09:00',end:'17:00'})), tasks:[], events:[], target:'this', week:null });
+  const defPlan = () => ({ goal:'', wake:'07:00', bed:'22:30', buffer:30, work:DAYN.map((_,i)=>({on:i<5,start:'09:00',end:'17:00'})), tasks:[], events:[], target:'this', useHabits:true, week:null });
   let plan = Object.assign(defPlan(), store.get('dr_plan', {}));
+  plan.events = (plan.events||[]).filter(e => !e.date || e.date >= dayKey(new Date(Date.now()-7*864e5)));
   const savePlan = () => store.set('dr_plan', plan);
   const tmin = t => { const p = (t||'0:0').split(':'); return (+p[0])*60 + (+p[1]||0); };
   const fmtT = m => { const h = Math.floor(m/60)%24, mm = m%60; return ((h%12)||12)+(mm?':'+String(mm).padStart(2,'0'):':00')+(h<12?' AM':' PM'); };
+
+  const evHas = (e,k,i) => e.date ? e.date===k : (e.days||[]).includes(i);
+  const mondayKey = k => { const d=new Date(k+'T12:00'); d.setDate(d.getDate()-((d.getDay()+6)%7)); return dayKey(d); };
+  const hab = id => habits.find(h => h.id===id);
+  const bDone = b => b.habit ? !!(hab(b.habitId) && hab(b.habitId).done.includes(b.date)) : !!b.done;
+  const liveBlocks = () => plan.week ? plan.week.blocks.filter(b => !b.habit || hab(b.habitId)) : [];
+  const HAB_WHY = { morning:'Morning. Your willpower is highest before the day gets busy.', midday:'Midday. A good reset in the middle of your day.', afternoon:'Afternoon. Keeps your energy up for the rest of the day.', evening:'Evening. A good way to close out your day.', night:'Right before bed. It sets up good sleep and a calm night.' };
+  function habInfo(name){
+    const n = name.toLowerCase(), has = re => re.test(n);
+    if (has(/gym|workout|work out|exercise|\brun|lift|cardio|walk|steps|yoga|stretch|push.?up|swim|bike/)) return { dur: has(/stretch|yoga|push.?up/)?15:45, pref:['morning','afternoon','evening'] };
+    if (has(/read|book|journal|gratitude|reflect|pray|devotion|bible|wind down|no phone|screen/)) return { dur: has(/read/)?20:10, pref:['night','evening'] };
+    if (has(/meditat|breath|affirm|visuali|plan my day|water|vitamin|supplement|skin|make my bed|wake/)) return { dur: has(/meditat|plan/)?10:5, pref:['morning'] };
+    if (has(/study|learn|course|cod(e|ing)|writ(e|ing)|record|edit|create|practice|skill/)) return { dur:30, pref:['morning','midday','afternoon'] };
+    return { dur:15, pref:['morning','evening'] };
+  }
+  const winRange = (w,wake,bed) => ({ morning:[Math.ceil((wake+15)/15)*15, wake+270], midday:[660,840], afternoon:[900,1140], evening:[1080,bed-60], night:[bed-90,bed-15] })[w];
+  function placeHabits(days, wake, bed, out, todayK){
+    const GAP = 10, free = (d,st,dur) => d.busy.every(b => st+dur+GAP<=b[0] || st>=b[1]+GAP);
+    const live = days.filter(d => !d.past);
+    habits.filter(h => h.type==='build').forEach(h => {
+      const info = habInfo(h.name), dur = info.dur; let chosen = null;
+      for (const set of [live.filter(d => d.k!==todayK), live]){
+        if (!set.length) continue;
+        for (const w of info.pref){ const [a,b] = winRange(w,wake,bed); for (let st=a; st+dur<=b; st+=15){ if (set.every(d => free(d,st,dur))){ chosen = {st,w}; break; } } if (chosen) break; }
+        if (chosen) break;
+      }
+      live.forEach(d => {
+        let st = null, w = null, same = false;
+        if (chosen && free(d,chosen.st,dur)){ st = chosen.st; w = chosen.w; same = true; }
+        else { for (const ww of [...info.pref,'morning','midday','afternoon','evening','night']){ const [a,b] = winRange(ww,wake,bed); for (let q=a; q+dur<=b; q+=15){ if (free(d,q,dur)){ st=q; w=ww; break; } } if (st!==null) break; } }
+        if (st===null){ for (let q=Math.ceil((wake+15)/15)*15; q+dur<=bed; q+=15){ if (free(d,q,dur)){ st=q; w='any'; break; } } }
+        if (st===null) return;
+        d.busy.push([st,st+dur]);
+        out.push({ id:uid(), habit:true, habitId:h.id, name:h.name, date:d.k, start:st, end:st+dur, reason:(HAB_WHY[w]||'Fit into a free gap.')+(same?' Same time every day builds the habit.':'') });
+      });
+    });
+  }
   const fmtD = k => new Date(k+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});
 
   function bindSetup(){
@@ -621,18 +685,19 @@
       r.append(el('span','dn',d), tg, st, en); box.appendChild(r); sync();
     });
     const dbox = $('#pe-days'); dbox.innerHTML=''; DAYN.forEach((d,i)=>{ const l=el('label'); const c=document.createElement('input'); c.type='checkbox'; c.value=i; l.append(c,document.createTextNode(d)); dbox.appendChild(l); });
-    $('#pe-add').onclick = () => { const name=$('#pe-name').value.trim(); const days=[...dbox.querySelectorAll('input:checked')].map(x=>+x.value); if(!name){ $('#pe-name').focus(); return; } if(!days.length){ toast('Pick at least one day.'); return; } let a=tmin($('#pe-start').value), b=tmin($('#pe-end').value); if(b<=a) b=Math.min(1439,a+60); plan.events.push({id:uid(),name,days,start:a,end:b}); savePlan(); $('#pe-name').value=''; dbox.querySelectorAll('input').forEach(x=>x.checked=false); renderEvs(); toast('Added. Rebuild your week to fit it in.'); };
+    $('#pe-add').onclick = () => { const name=$('#pe-name').value.trim(); const date=$('#pe-date').value; const days=[...dbox.querySelectorAll('input:checked')].map(x=>+x.value); if(!name){ $('#pe-name').focus(); return; } if(!date && !days.length){ toast('Pick the days, or a date for a one-time plan.'); return; } let a=tmin($('#pe-start').value), b=tmin($('#pe-end').value); if(b<=a) b=Math.min(1439,a+60); plan.events.push(Object.assign({id:uid(),name,start:a,end:b}, date?{date}:{days})); savePlan(); $('#pe-name').value=''; $('#pe-date').value=''; dbox.querySelectorAll('input').forEach(x=>x.checked=false); renderEvs(); toast('Added. Rebuild your schedule to fit it in.'); };
+    $('#plan-habits').checked = plan.useHabits!==false; $('#plan-habits').onchange = e => { plan.useHabits = e.target.checked; savePlan(); };
     renderEvs();
     renderTasks();
   }
-  function renderEvs(){ const b=$('#plan-evs'); b.innerHTML=''; plan.events.forEach(e=>{ const r=el('div','tk'); const m=el('div','grow'); m.appendChild(el('div','hname',e.name)); m.appendChild(el('div','meta',e.days.map(i=>DAYN[i]).join(', ')+' · '+fmtT(e.start)+' to '+fmtT(e.end))); const x=el('button','',''); x.textContent='×'; x.setAttribute('aria-label','Remove '+e.name); x.style.cssText='background:none;border:none;font-size:1.5rem;color:var(--ink-muted);cursor:pointer'; x.onclick=()=>{ plan.events=plan.events.filter(y=>y.id!==e.id); savePlan(); renderEvs(); }; r.append(m,x); b.appendChild(r); }); }
+  function renderEvs(){ const b=$('#plan-evs'); b.innerHTML=''; plan.events.forEach(e=>{ const r=el('div','tk'); const m=el('div','grow'); m.appendChild(el('div','hname',e.name)); m.appendChild(el('div','meta',(e.date?fmtD(e.date):e.days.map(i=>DAYN[i]).join(', '))+' · '+fmtT(e.start)+' to '+fmtT(e.end))); const x=el('button','',''); x.textContent='×'; x.setAttribute('aria-label','Remove '+e.name); x.style.cssText='background:none;border:none;font-size:1.5rem;color:var(--ink-muted);cursor:pointer'; x.onclick=()=>{ plan.events=plan.events.filter(y=>y.id!==e.id); savePlan(); renderEvs(); }; r.append(m,x); b.appendChild(r); }); }
   function renderTasks(){
     const box = $('#plan-tasks'); box.innerHTML='';
     if (!plan.tasks.length){ const p = el('p','meta','Nothing added yet.'); box.appendChild(p); return; }
     plan.tasks.forEach(t => {
       const r = el('div','tk'); const m = el('div','grow');
       m.appendChild(el('div','hname',t.name));
-      m.appendChild(el('div','meta',(t.min>=60 ? (t.min/60)+' hr' : t.min+' min')+' · '+t.times+'x this week · '+(t.pri==='must'?'Must do':'Normal')));
+      m.appendChild(el('div','meta',(t.min>=60 ? (t.min/60)+' hr' : t.min+' min')+' · '+t.times+'x this week · '+(t.pri==='must'?'⭐ Main':'Normal')));
       const x = el('button','x','✕'); x.setAttribute('aria-label','Remove '+t.name); x.onclick = () => { plan.tasks = plan.tasks.filter(z=>z.id!==t.id); savePlan(); renderTasks(); };
       r.append(m,x); box.appendChild(r);
     });
@@ -644,104 +709,162 @@
   };
   $('#pt-name').addEventListener('keydown', e => { if (e.key==='Enter') $('#pt-add').click(); });
 
-  function buildWeek(){
-    const mon = new Date(); mon.setHours(12,0,0,0); mon.setDate(mon.getDate() - ((mon.getDay()+6)%7) + (plan.target==='next'?7:0));
+  function buildWeek(keep, fixedDates){
+    keep = keep || [];
     const now = new Date(), todayK = dayKey(now), nowMin = Math.ceil((now.getHours()*60+now.getMinutes()+5)/15)*15;
     const wake = tmin(plan.wake), bed = tmin(plan.bed);
-    const days = [];
-    for (let i=0;i<7;i++){
-      const d = new Date(mon); d.setDate(mon.getDate()+i); const k = dayKey(d); if (k < todayK) continue;
-      const busy = [], w = plan.work[i];
-      if (w.on){ const a = tmin(w.start); let e = tmin(w.end); if (e<=a) e = 1440; busy.push([Math.max(0,a-plan.buffer), Math.min(1440,e+plan.buffer)]); }
-      plan.events.forEach(ev => { if (ev.days.includes(i)) busy.push([ev.start, ev.end]); });
-      if (k===todayK) busy.push([0,nowMin]);
-      days.push({k,i,busy,load:0,tasks:new Set()});
+    let dates = fixedDates;
+    if (!dates){
+      const base = new Date(); base.setHours(12,0,0,0); const off = (base.getDay()+6)%7; const s0 = new Date(base); let n = 7-off;
+      if (plan.target==='next'){ s0.setDate(base.getDate()-off+7); n = 7; } else if (+plan.target>=2){ n = 7*(+plan.target); }
+      dates = [...Array(n)].map((_,j) => { const d = new Date(s0); d.setDate(s0.getDate()+j); return dayKey(d); });
     }
-    const GAP=10, CAP=240;
+    const days = dates.map(k => {
+      const i = (new Date(k+'T12:00').getDay()+6)%7, w = plan.work[i], past = k<todayK, busy = [];
+      if (past) busy.push([0,1440]);
+      else {
+        if (w.on){ const a = tmin(w.start); let e = tmin(w.end); if (e<=a) e = 1440; busy.push([Math.max(0,a-plan.buffer), Math.min(1440,e+plan.buffer)]); }
+        plan.events.forEach(ev => { if (evHas(ev,k,i)) busy.push([ev.start, ev.end]); });
+        if (k===todayK) busy.push([0,nowMin]);
+      }
+      return { k, i, busy, load:0, tasks:new Set(), past, wk:mondayKey(k) };
+    });
+    const blocks = keep.map(b => Object.assign({}, b)), unplaced = [];
+    blocks.forEach(b => { if (b.habit) return; const d = days.find(x => x.k===b.date); if (d){ if (!d.past) d.busy.push([b.start,b.end]); d.load += b.end-b.start; d.tasks.add(b.taskId); } });
+    if (plan.useHabits!==false) placeHabits(days, wake, bed, blocks, todayK);
+    const GAP = 10, CAP = 240;
     const findSlot = (day,dur) => { for (let st=wake+30; st+dur<=bed; st+=15){ if (day.busy.every(b => st+dur+GAP<=b[0] || st>=b[1]+GAP)) return st; } return null; };
-    const occ = []; plan.tasks.forEach(t => { for (let n=0;n<t.times;n++) occ.push(t); });
-    occ.sort((a,b) => ((b.pri==='must')-(a.pri==='must')) || (b.min-a.min));
-    const blocks = [], unplaced = [];
-    occ.forEach(t => {
-      const c = days.filter(d => d.load+t.min<=CAP).map(d => ({d, s:findSlot(d,t.min)})).filter(x => x.s!==null);
-      if (!c.length){ unplaced.push(t.name); return; }
-      c.sort((a,b) => (a.d.tasks.has(t.id)-b.d.tasks.has(t.id)) || (a.d.load-b.d.load) || (a.d.i-b.d.i));
-      const {d,s:st} = c[0]; d.busy.push([st,st+t.min]); d.load += t.min; d.tasks.add(t.id);
-      blocks.push({ id:uid(), taskId:t.id, name:t.name, date:d.k, start:st, end:st+t.min, done:false });
+    const chunks = {}; days.forEach(d => (chunks[d.wk] = chunks[d.wk] || []).push(d));
+    Object.values(chunks).forEach(ch => {
+      const live = ch.filter(d => !d.past); if (!live.length) return;
+      const occ = [];
+      plan.tasks.forEach(t => {
+        let n = ch.length<7 ? Math.ceil(t.times*ch.length/7) : t.times;
+        n -= keep.filter(b => !b.habit && b.taskId===t.id && ch.some(d => d.k===b.date)).length;
+        for (let q=0;q<n;q++) occ.push(t);
+      });
+      occ.sort((a,b) => ((b.pri==='must')-(a.pri==='must')) || (b.min-a.min));
+      occ.forEach(t => {
+        const c = live.filter(d => d.load+t.min<=CAP).map(d => ({d, s:findSlot(d,t.min)})).filter(x => x.s!==null);
+        if (!c.length){ unplaced.push(t.name); return; }
+        c.sort((a,b) => (a.d.tasks.has(t.id)-b.d.tasks.has(t.id)) || (a.d.load-b.d.load) || (a.d.i-b.d.i));
+        const {d,s:st} = c[0]; d.busy.push([st,st+t.min]); d.load += t.min; d.tasks.add(t.id);
+        blocks.push({ id:uid(), taskId:t.id, name:t.name, date:d.k, start:st, end:st+t.min, done:false, main:t.pri==='must' });
+      });
     });
     blocks.sort((a,b) => a.date.localeCompare(b.date) || a.start-b.start);
-    plan.week = { built:Date.now(), blocks, unplaced, noDays: !days.length, dates: days.map(d=>d.k) };
+    plan.week = { built:Date.now(), blocks, unplaced, noDays: !days.some(d => !d.past), dates };
     savePlan();
   }
   $('#plan-build').onclick = () => {
-    if (!plan.tasks.length){ toast('Add at least one thing to get done first.'); $('#pt-name').focus(); return; }
-    if (plan.week && plan.week.blocks.some(b=>b.done) && !confirm('Rebuilding resets what you checked off. Continue?')) return;
-    buildWeek(); $('#plan-setup').open = false; renderPlan(); window.scrollTo(0,0);
-    if (plan.week.noDays) toast('No days left this week. Try "Next week".');
+    if (!plan.tasks.length && !(plan.useHabits!==false && habits.some(h=>h.type==='build'))){ toast('Add something to get done, or add a habit, first.'); $('#pt-name').focus(); return; }
+    if (plan.week && plan.week.blocks.some(b=>!b.habit && b.done) && !confirm('Rebuilding resets what you checked off. Continue?')) return;
+    buildWeek(); $('#plan-setup').open = false; renderPlan(); $('#plan-out').scrollIntoView({behavior:'smooth'});
+    if (plan.week.noDays) toast('No days left in that range. Try "Next week".');
   };
 
   const icsT = (k,m) => k.replace(/-/g,'')+'T'+String(Math.floor(m/60)).padStart(2,'0')+String(m%60).padStart(2,'0')+'00';
   const icsEsc = t => t.replace(/[\\,;]/g,'\\$&').replace(/\n/g,'\\n');
   function downloadICS(){
-    const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+    const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z', t0 = today();
     const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Daily Reset//EN','CALSCALE:GREGORIAN'];
-    plan.week.blocks.filter(b=>!b.done).forEach(b => {
-      L.push('BEGIN:VEVENT','UID:'+b.id+'@dailyreset','DTSTAMP:'+stamp,'DTSTART:'+icsT(b.date,b.start),'DTEND:'+icsT(b.date,b.end),'SUMMARY:'+icsEsc(b.name),'DESCRIPTION:'+icsEsc('From your Daily Reset system. Do it even when you do not feel like it.'),'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:'+icsEsc('Starting soon: '+b.name),'END:VALARM','END:VEVENT');
-    });
-    (plan.week.dates||[]).forEach(k => { const di=(new Date(k+'T12:00').getDay()+6)%7; plan.events.filter(e=>e.days.includes(di)).forEach(e => L.push('BEGIN:VEVENT','UID:'+e.id+k+'@dailyreset','DTSTAMP:'+stamp,'DTSTART:'+icsT(k,e.start),'DTEND:'+icsT(k,e.end),'SUMMARY:'+icsEsc(e.name),'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(e.name),'END:VALARM','END:VEVENT')); });
+    const ev = (uidv,k,a,b,name,note) => L.push('BEGIN:VEVENT','UID:'+uidv+'@dailyreset','DTSTAMP:'+stamp,'DTSTART:'+icsT(k,a),'DTEND:'+icsT(k,b),'SUMMARY:'+icsEsc(name),'DESCRIPTION:'+icsEsc(note),'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(name+' starts in 10 minutes.'),'END:VALARM','END:VEVENT');
+    liveBlocks().filter(b => !bDone(b) && b.date>=t0).forEach(b => ev(b.id,b.date,b.start,b.end,(b.habit?'Habit: ':'')+b.name,'From your Daily Reset system. Do it even when you do not feel like it.'));
+    (plan.week.dates||[]).filter(k => k>=t0).forEach(k => { const di=(new Date(k+'T12:00').getDay()+6)%7; plan.events.filter(e => !e.temp && evHas(e,k,di)).forEach(e => ev(e.id+k,k,e.start,e.end,e.name,'From your Daily Reset schedule.')); });
     L.push('END:VCALENDAR');
     const blob = new Blob([L.join('\r\n')], {type:'text/calendar'});
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-week.ics'; document.body.appendChild(a); a.click(); a.remove();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-schedule.ics'; document.body.appendChild(a); a.click(); a.remove();
     setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
   }
-
   const xbtn = fn => { const x=el('button','',''); x.textContent='×'; x.setAttribute('aria-label','Delete'); x.style.cssText='background:none;border:none;font-size:1.6rem;line-height:1;color:var(--ink-muted);cursor:pointer;padding:4px 8px'; x.onclick=fn; return x; };
+
+  function emergency(kind){
+    if (!plan.week || !plan.week.dates){ toast('Build your schedule first.'); $('#emerg').classList.remove('on'); return; }
+    const now = new Date(), a = Math.min(1425, Math.ceil((now.getHours()*60+now.getMinutes())/15)*15), tm = new Date(); tm.setDate(tm.getDate()+1);
+    const mk = (date,st,en) => plan.events.push({ id:uid(), name:'Emergency', date, start:st, end:en, temp:true });
+    if (kind==='h1') mk(today(),a,Math.min(1439,a+60)); else if (kind==='h3') mk(today(),a,Math.min(1439,a+180)); else if (kind==='rest') mk(today(),a,1439); else if (kind==='tomorrow') mk(dayKey(tm),0,1439);
+    const old = plan.week, t0 = today();
+    const keep = old.blocks.filter(b => (!b.habit && b.done) || (b.habit && b.date<t0));
+    buildWeek(keep, old.dates); renderEvs(); renderPlan(); $('#emerg').classList.remove('on');
+    toast('Done. Your week is re-planned. You got this.');
+  }
+  $('#emerg').querySelectorAll('[data-k]').forEach(b => b.onclick = () => emergency(b.dataset.k));
+  $('#emerg-close').onclick = () => $('#emerg').classList.remove('on');
+  $('#emerg').onclick = e => { if (e.target.id==='emerg') $('#emerg').classList.remove('on'); };
+
   function renderPlan(){
     const q = $('#plan-quote'); q.innerHTML=''; const qt = el('p','msg',PLAN_QUOTES[Math.floor(Math.random()*PLAN_QUOTES.length)]); qt.style.margin='0'; q.appendChild(qt);
     const out = $('#plan-out'); out.innerHTML='';
     const wk = plan.week; if (!wk) return;
-    if (wk.noDays){ out.appendChild(el('div','card empty','There are no days left this week. Pick "Next week" below and build again.')); return; }
-    const todayK = today();
-    const total = wk.blocks.length, done = wk.blocks.filter(b=>b.done).length;
-    const head = el('div','card'); 
-    if (plan.goal) { const g = el('div','meta','Your goal'); head.appendChild(g); const gt = el('div','hname',plan.goal); head.appendChild(gt); }
-    const pr = el('div','', ''); pr.style.marginTop = plan.goal ? '10px' : '0'; pr.appendChild(el('b','', done+' of '+total+' done')); 
+    if (wk.noDays){ out.appendChild(el('div','card empty','There are no days left in that range. Pick "Next week" above and build again.')); return; }
+    const todayK = today(), blocks = liveBlocks();
+    const tasks = blocks.filter(b=>!b.habit), habs = blocks.filter(b=>b.habit);
+    const total = tasks.length, done = tasks.filter(bDone).length;
+    out.appendChild(el('h2','','My schedule')).style.margin='1.4rem 0 .6rem';
+    const head = el('div','card');
+    if (plan.goal){ head.appendChild(el('div','meta','Main goal')); head.appendChild(el('div','hname',plan.goal)); }
+    const pr = el('div'); pr.style.marginTop = plan.goal ? '10px' : '0'; pr.appendChild(el('b','','Tasks: '+done+' of '+total+' done'));
     const bar = el('div','prog'); const fill = document.createElement('i'); fill.style.width = (total ? Math.round(done/total*100) : 0)+'%'; bar.appendChild(fill); pr.appendChild(bar); head.appendChild(pr);
+    const due = habs.filter(b=>b.date<=todayK);
+    if (habs.length){ const hl = el('p','meta','Habits so far: '+due.filter(bDone).length+' of '+due.length+' done'); hl.style.marginTop='8px'; head.appendChild(hl); }
+    const mains = [...new Set(tasks.filter(b=>b.main).map(b=>b.name))];
+    if (mains.length){ const ml = el('p','hname','⭐ Main things: '+mains.join(', ')); ml.style.cssText='margin-top:10px;font-size:.95rem'; head.appendChild(ml); }
     const nowMin = new Date().getHours()*60+new Date().getMinutes();
-    const next = wk.blocks.find(b => !b.done && (b.date>todayK || (b.date===todayK && b.end>nowMin)));
+    const next = blocks.find(b => !bDone(b) && (b.date>todayK || (b.date===todayK && b.end>nowMin)));
     if (next){ const n = el('p','meta','Next up: '+next.name+' · '+(next.date===todayK?'Today':fmtD(next.date))+' at '+fmtT(next.start)); n.style.marginTop='10px'; head.appendChild(n); }
     out.appendChild(head);
-    if (wk.unplaced && wk.unplaced.length){ const w = el('div','card','Could not fit: '+wk.unplaced.join(', ')+'. Try fewer times, shorter blocks, or a later bedtime.'); w.style.borderColor='var(--sun)'; out.appendChild(w); }
-    const dates = wk.dates || [...new Set(wk.blocks.map(b=>b.date))];
-    if (!wk.blocks.length) out.appendChild(el('div','card empty','Nothing could be placed. Check your work times and wake and bed times.'));
+    if (wk.unplaced && wk.unplaced.length){ const w = el('div','card','Could not fit: '+[...new Set(wk.unplaced)].join(', ')+'. Try fewer times, shorter blocks, or a later bedtime.'); w.style.borderColor='var(--sun)'; out.appendChild(w); }
+    const dates = wk.dates || [...new Set(blocks.map(b=>b.date))];
+    const multi = dates.length>7; let lastW = '';
     dates.forEach(k => {
+      if (multi && k<todayK && !blocks.some(b=>b.date===k)) return;
+      const mk = mondayKey(k);
+      if (multi && mk!==lastW){ lastW = mk; const wh = el('p','hname','Week of '+new Date(mk+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})); wh.style.cssText='margin:1rem 0 .5rem;color:var(--sage)'; out.appendChild(wh); }
       const c = el('div','card'); const di = (new Date(k+'T12:00').getDay()+6)%7; const w = plan.work[di];
       c.appendChild(el('b','',(k===todayK?'Today · ':'')+fmtD(k)));
       const m = el('div','meta', w.on ? 'Work '+fmtT(tmin(w.start))+' to '+fmtT(tmin(w.end)) : 'Day off'); m.style.marginBottom='4px'; c.appendChild(m);
-      const items = [...wk.blocks.filter(b=>b.date===k).map(b=>({b,start:b.start})), ...plan.events.filter(e=>e.days.includes(di)).map(e=>({e,start:e.start}))].sort((a,b)=>a.start-b.start);
+      const items = [...blocks.filter(b=>b.date===k).map(b=>({b,start:b.start})), ...plan.events.filter(e=>evHas(e,k,di)).map(e=>({e,start:e.start}))].sort((a,b)=>a.start-b.start);
+      if (!items.length) c.appendChild(el('div','meta','Nothing planned. Rest up.'));
       items.forEach(it => {
-        if (it.e){ const r = el('div','blk'); const pin = el('div','',''); pin.textContent='📌'; pin.style.cssText='width:34px;text-align:center;font-size:1.2rem'; const mid = el('div','grow'); mid.appendChild(el('div','bn hname',it.e.name)); mid.appendChild(el('div','meta',fmtT(it.e.start)+' to '+fmtT(it.e.end)+' · my plan')); r.append(pin,mid,xbtn(()=>{ if(confirm('Remove "'+it.e.name+'" from every week? Rebuild after to re-plan around it.')){ plan.events=plan.events.filter(y=>y.id!==it.e.id); savePlan(); renderEvs(); renderPlan(); toast('Removed.'); } })); c.appendChild(r); return; }
-        const b = it.b; const r = el('div','blk'+(b.done?' done':'')); const ck = el('button','check'+(b.done?' done':''), b.done?'✓':''); ck.setAttribute('aria-label','Mark done: '+b.name);
-        ck.onclick = () => { b.done = !b.done; savePlan(); if (b.done) toast(['Done. That is discipline.','One more block.','You showed up. 💪'][Math.floor(Math.random()*3)]); renderPlan(); };
-        const mid = el('div','grow'); mid.appendChild(el('div','bn hname',b.name)); mid.appendChild(el('div','meta',fmtT(b.start)+' to '+fmtT(b.end)));
-        r.append(ck,mid,xbtn(()=>{ wk.blocks=wk.blocks.filter(y=>y.id!==b.id); savePlan(); renderPlan(); toast('Deleted.'); })); c.appendChild(r);
+        if (it.e){ const r = el('div','blk'); const pin = el('div','',''); pin.textContent = it.e.temp?'🚨':'📌'; pin.style.cssText='width:34px;text-align:center;font-size:1.2rem'; const mid = el('div','grow'); mid.appendChild(el('div','bn hname',it.e.name)); mid.appendChild(el('div','meta',fmtT(it.e.start)+' to '+fmtT(it.e.end)+(it.e.temp?'':' · my plan'))); r.append(pin,mid,xbtn(()=>{ if(confirm('Remove "'+it.e.name+'"'+(it.e.date?'?':' from every week?')+' Rebuild after to re-plan around it.')){ plan.events=plan.events.filter(y=>y.id!==it.e.id); savePlan(); renderEvs(); renderPlan(); toast('Removed.'); } })); c.appendChild(r); return; }
+        const b = it.b, isD = bDone(b);
+        const r = el('div','blk'+(isD?' done':'')+(b.main?' main':'')); const ck = el('button','check'+(isD?' done':''), isD?'✓':''); ck.setAttribute('aria-label','Mark done: '+b.name);
+        ck.onclick = () => {
+          if (b.habit){ const h = hab(b.habitId); if (b.date>todayK){ toast('That day has not happened yet.'); return; } if (isD) h.done = h.done.filter(x=>x!==b.date); else { h.done.push(b.date); toast(['Nice. One more day.','That counts. 🌱','Showing up matters.'][Math.floor(Math.random()*3)]); } save(); renderHabits(); renderScore(); }
+          else { b.done = !b.done; savePlan(); if (b.done) toast(['Done. That is discipline.','One more block.','You showed up. 💪'][Math.floor(Math.random()*3)]); }
+          renderPlan();
+        };
+        const mid = el('div','grow'); const nm = el('div','bn hname',b.name);
+        if (b.main){ const pl = el('span','pill','⭐ Main'); pl.style.marginLeft='8px'; nm.appendChild(pl); }
+        if (b.habit){ const pl = el('span','pill','Habit'); pl.style.marginLeft='8px'; nm.appendChild(pl); }
+        mid.appendChild(nm); mid.appendChild(el('div','meta',fmtT(b.start)+' to '+fmtT(b.end)));
+        if (b.habit && b.reason) mid.appendChild(el('div','meta','Best time: '+b.reason));
+        r.append(ck,mid);
+        if (!b.habit) r.appendChild(xbtn(()=>{ wk.blocks=wk.blocks.filter(y=>y.id!==b.id); savePlan(); renderPlan(); toast('Deleted.'); }));
+        c.appendChild(r);
       });
       out.appendChild(c);
     });
-    const pic = el('div','card'); pic.appendChild(el('b','','Save my week as a picture'));
-    const pp = el('p','meta','Makes one image of your whole week. Screenshot it, save it, or use it as your wallpaper.'); pp.style.margin='4px 0 10px'; pic.appendChild(pp);
-    const chips = el('div','row'); chips.style.cssText='gap:8px;margin-bottom:10px';
-    [['dark','Dark'],['light','Light'],['sun','Sunset']].forEach(([id,label]) => { const b = el('button','btn small '+((plan.imgTheme||'dark')===id?'green':'ghost'),label); b.onclick = () => { plan.imgTheme=id; savePlan(); renderPlan(); }; chips.appendChild(b); });
-    pic.appendChild(chips);
-    const lab = el('label','meta'); lab.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:10px'; const cb = document.createElement('input'); cb.type='checkbox'; cb.checked = !!plan.imgClock; cb.onchange = () => { plan.imgClock = cb.checked; savePlan(); }; lab.append(cb, document.createTextNode('Wallpaper mode (leave room for the lock screen clock)')); pic.appendChild(lab);
+
+    const em = el('div','card'); em.style.borderColor='var(--danger)'; em.appendChild(el('b','','🚨 Something came up?'));
+    const ep = el('p','meta','An emergency, a change of plans, a bad day. Re-plan the rest of your week in one tap.'); ep.style.margin='4px 0 10px'; em.appendChild(ep);
+    const eb = el('button','btn','Re-plan my week'); eb.style.width='100%'; eb.onclick = () => $('#emerg').classList.add('on'); em.appendChild(eb); out.appendChild(em);
+
+    const act = el('div','card'); act.appendChild(el('b','','Get reminded'));
+    const ap = el('p','meta','This adds your blocks, habits and plans to your phone calendar, with an alert 10 minutes before each one.'); ap.style.margin='4px 0 10px'; act.appendChild(ap);
+    const cal = el('button','btn green','📅 Add my schedule to my calendar'); cal.style.width='100%'; cal.onclick = () => { downloadICS(); toast('Open the file to add it to your calendar.'); }; act.appendChild(cal);
+    const ed = el('button','btn ghost','✏️ Change my setup'); ed.style.cssText='width:100%;margin-top:8px'; ed.onclick = () => { $('#plan-setup').open = true; $('#plan-setup').scrollIntoView({behavior:'smooth'}); }; act.appendChild(ed);
+    const clr = el('button','btn ghost','🗑️ Clear this whole schedule'); clr.style.cssText='width:100%;margin-top:8px'; clr.onclick = () => { if (confirm('Clear the whole schedule? Your tasks, habits and setup stay saved so you can build it again.')){ plan.week=null; savePlan(); renderPlan(); toast('Cleared.'); } }; act.appendChild(clr);
+    out.appendChild(act);
+
+    const pic = el('div','card'); pic.appendChild(el('b','','🖼️ Save it as a picture or wallpaper'));
+    const pp = el('p','meta','One image with everything for the day, or the whole week: your schedule, habits and the best times to do them. Screenshot it, save it, or put it on your lock screen.'); pp.style.margin='4px 0 10px'; pic.appendChild(pp);
+    const chip = (list,key,def) => { const row = el('div','row'); row.style.cssText='gap:8px;margin-bottom:10px;flex-wrap:wrap'; list.forEach(([id,label]) => { const b = el('button','btn small '+((plan[key]||def)===id?'green':'ghost'),label); b.onclick = () => { plan[key]=id; savePlan(); renderPlan(); }; row.appendChild(b); }); return row; };
+    pic.appendChild(chip([['today','Today'],['week','My week']],'imgMode','today'));
+    pic.appendChild(chip([['dark','Dark'],['light','Light'],['sun','Sunset']],'imgTheme','dark'));
+    const lab = el('label','meta'); lab.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:10px'; const cb = document.createElement('input'); cb.type='checkbox'; cb.checked = !!plan.imgClock; cb.onchange = () => { plan.imgClock = cb.checked; savePlan(); }; lab.append(cb, document.createTextNode('Lock screen mode (leave room for the clock)')); pic.appendChild(lab);
     const pb = el('button','btn','🖼️ Make my picture'); pb.style.width='100%'; pb.onclick = makeWeekImage; pic.appendChild(pb);
     out.appendChild(pic);
-    const act = el('div','card'); act.appendChild(el('b','','Get reminded'));
-    const ap = el('p','meta','This adds every block to your phone calendar, with an alert 10 minutes before each one.'); ap.style.margin='4px 0 10px'; act.appendChild(ap);
-    const cal = el('button','btn green','📅 Add my week to my calendar'); cal.style.width='100%'; cal.onclick = () => { downloadICS(); toast('Open the file to add it to your calendar.'); }; act.appendChild(cal);
-    const ed = el('button','btn ghost','✏️ Change my setup'); ed.style.cssText='width:100%;margin-top:8px'; ed.onclick = () => { $('#plan-setup').open = true; $('#plan-setup').scrollIntoView({behavior:'smooth'}); }; act.appendChild(ed);
-    const clr = el('button','btn ghost','🗑️ Clear this whole week'); clr.style.cssText='width:100%;margin-top:8px'; clr.onclick = () => { if (confirm('Clear this whole week? Your tasks and setup stay saved so you can build it again.')){ plan.week=null; savePlan(); renderPlan(); window.scrollTo(0,0); toast('Cleared.'); } }; act.appendChild(clr);
-    out.appendChild(act);
   }
   bindSetup(); renderPlan();
 
@@ -771,48 +894,78 @@
       row.appendChild(box); c.appendChild(row);
       const bar=el('div','vbar'); wk.forEach(d=>bar.appendChild(Object.assign(el('i'),{className:g.days.includes(d)?'on':''}))); c.appendChild(bar);
       const n=wk.filter(d=>g.days.includes(d)).length; c.appendChild(el('p','meta','Showed up '+n+' of 7 days this week'));
-      if(g.step) c.appendChild(el('p','meta','This week: '+g.step));
+      if(g.step) c.appendChild(el('p','meta','Action step: '+g.step));
       const act=el('div','row'); act.style.cssText='gap:8px;flex-wrap:wrap;margin-top:10px';
       const done=g.days.includes(t);
       const b=el('button','btn small '+(done?'ghost':'green'),done?'✅ Showed up today':'I showed up today'); b.onclick=()=>{ g.days=done?g.days.filter(d=>d!==t):[...g.days,t]; saveVis(); renderVision(); if(!done) toast('That counts. Keep going.'); }; act.appendChild(b);
-      if(g.step){ const a=el('button','btn small ghost','➕ Add to my plan'); a.onclick=()=>{ plan.tasks.push({id:uid(),name:g.step,min:45,times:2,pri:'normal'}); savePlan(); renderTasks(); toast('Added. Open Plan and tap Build my week.'); }; act.appendChild(a); }
+      if(g.step){
+        const a=el('button','btn small ghost','➕ To my schedule'); a.onclick=()=>{ plan.tasks.push({id:uid(),name:g.step,min:45,times:2,pri:'must'}); savePlan(); renderTasks(); toast('Added as a ⭐ Main thing. Tap Build my schedule.'); }; act.appendChild(a);
+      }
+      const hb=el('button','btn small ghost','🔁 Make it a habit'); hb.onclick=()=>{ const nm=g.step||g.title; if(habits.some(h=>h.name.toLowerCase()===nm.toLowerCase())){ toast('That habit is already in your list.'); return; } habits.push({id:uid(),name:nm,type:'build',done:[],since:dayKey(new Date())}); save(); renderHabits(); renderScore(); toast('Added to Habits. Rebuild your schedule to put it on your days.'); }; act.appendChild(hb);
       const e=el('button','btn small ghost','Edit'); e.onclick=()=>{ vEdit=g.id; vImg=null; $('#vs-title').value=g.title; $('#vs-why').value=g.why||''; $('#vs-step').value=g.step||''; $('#vs-form-title').textContent='Edit goal'; $('#vs-add').textContent='Save changes'; $('#vs-cancel').style.display=''; $('#vs-form').scrollIntoView({behavior:'smooth'}); }; act.appendChild(e);
       const x=el('button','btn small ghost','Delete'); x.onclick=()=>{ if(confirm('Delete this goal?')){ vis.goals=vis.goals.filter(y=>y.id!==g.id); saveVis(); renderVision(); } }; act.appendChild(x);
       c.appendChild(act); out.appendChild(c);
     });
     if(!vis.goals.length){ const c=el('div','card'); c.appendChild(el('p','meta','No goals yet. Add your first one below. Think health, money, career, relationships, who you want to become.')); out.appendChild(c); }
+    renderScore();
   }
+  $('#vs-msg').value = vis.msg || ''; $('#vs-msg').oninput = () => { vis.msg = $('#vs-msg').value; saveVis(); };
+  let wins = store.get('dr_wins', {});
+  function renderScore(){
+    const bh = habits.filter(h=>h.type==='build'), t = today(), dn = bh.filter(h=>h.done.includes(t)).length;
+    $('#vs-hab').textContent = bh.length ? 'Habits today: '+dn+' of '+bh.length+' done' : 'No habits yet. Add some in the Habits tab so every goal has a daily action behind it.';
+    const list = $('#vs-winlist'); list.innerHTML=''; const arr = wins[t]||[];
+    arr.forEach(w => { const r = el('div','tk'); r.append(el('div','grow','🏆 '+w.t), xbtn(()=>{ wins[t]=(wins[t]||[]).filter(y=>y.id!==w.id); store.set('dr_wins',wins); renderScore(); })); list.appendChild(r); });
+    const n = weekDays().reduce((a,d)=>a+(wins[d]||[]).length,0);
+    $('#vs-wincount').textContent = n ? n+' small win'+(n===1?'':'s')+' this week. Small wins add up.' : 'Log even the tiny wins. They add up.';
+  }
+  const addWin = () => { const v=$('#vs-win').value.trim(); if(!v) return; const t=today(); (wins[t]=wins[t]||[]).push({id:uid(),t:v}); store.set('dr_wins',wins); $('#vs-win').value=''; renderScore(); toast('Win logged. 🏆'); };
+  $('#vs-win-add').onclick = addWin; $('#vs-win').addEventListener('keydown', e => { if (e.key==='Enter') addWin(); });
   const loadImg = src => new Promise(r=>{ const i=new Image(); i.onload=()=>r(i); i.onerror=()=>r(null); i.src=src; });
   function wrap(ctx,text,w,max){ const words=text.split(' '),lines=[]; let l=''; for(const wd of words){ const t=l?l+' '+wd:wd; if(ctx.measureText(t).width>w&&l){ lines.push(l); l=wd; } else l=t; } if(l) lines.push(l); if(lines.length>max){ lines.length=max; lines[max-1]=lines[max-1].replace(/\s*\S*$/,'')+'…'; } return lines; }
   function rr(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
   async function makeWeekImage(){
-    const wk = plan.week; if (!wk || !wk.blocks.length && !(wk.dates||[]).length){ toast('Build your week first.'); return; }
+    const wk = plan.week, blocks = liveBlocks(); if (!wk || !wk.dates || !wk.dates.length){ toast('Build your schedule first.'); return; }
     try { await document.fonts.load('800 60px Nunito'); await document.fonts.load('600 60px Lora'); } catch(e){}
-    const th = plan.imgTheme||'dark';
-    const TH={ dark:{a:'#1B4332',b:'#0E2219',ink:'#FFFFFF',mut:'rgba(255,255,255,.7)',card:'rgba(255,255,255,.10)',acc:'#FF9A3C'}, light:{a:'#FAFBF7',b:'#D8F3DC',ink:'#1B2B21',mut:'#4C6354',card:'rgba(255,255,255,.8)',acc:'#C96F10'}, sun:{a:'#FF9A3C',b:'#7A2E1D',ink:'#FFFFFF',mut:'rgba(255,255,255,.85)',card:'rgba(0,0,0,.2)',acc:'#FFE3C2'} }[th];
-    const W=1170, top = plan.imgClock ? 760 : 130, dates = wk.dates || [...new Set(wk.blocks.map(b=>b.date))];
+    const mode = plan.imgMode||'today', th = plan.imgTheme||'dark', big = mode==='today', t0 = today();
+    const TH={ dark:{a:'#1B4332',b:'#0E2219',ink:'#FFFFFF',mut:'rgba(255,255,255,.7)',card:'rgba(255,255,255,.10)',acc:'#FF9A3C',hab:'#7BD88F'}, light:{a:'#FAFBF7',b:'#D8F3DC',ink:'#1B2B21',mut:'#4C6354',card:'rgba(255,255,255,.8)',acc:'#C96F10',hab:'#2D6A4F'}, sun:{a:'#FF9A3C',b:'#7A2E1D',ink:'#FFFFFF',mut:'rgba(255,255,255,.85)',card:'rgba(0,0,0,.2)',acc:'#FFE3C2',hab:'#C8F7D0'} }[th];
+    let dates = wk.dates.filter(k => k>=t0); if (!dates.length) dates = wk.dates.slice(-1);
+    dates = big ? dates.slice(0,1) : dates.slice(0,7);
+    const W=1170, top = plan.imgClock ? 760 : 130, NW = W-60-40-400;
+    const mx = document.createElement('canvas').getContext('2d');
     const days = dates.map(k => { const di=(new Date(k+'T12:00').getDay()+6)%7, w=plan.work[di];
-      const items=[...wk.blocks.filter(b=>b.date===k).map(b=>({n:b.name,s:b.start,e:b.end,done:b.done,ev:false})), ...plan.events.filter(e=>e.days.includes(di)).map(e=>({n:e.name,s:e.start,e:e.end,ev:true}))].sort((a,b)=>a.s-b.s);
-      return {k, work: w.on?'Work '+fmtT(tmin(w.start))+' to '+fmtT(tmin(w.end)):'Day off', items}; });
-    const HH=78, WH=52, RH=64, GP=26;
-    let y = top+250; const lay = days.map(d => { const h = HH+WH+d.items.length*RH+22; const o={d,y,h}; y+=h+GP; return o; });
+      const items=[...blocks.filter(b=>b.date===k).map(b=>({n:b.name,s:b.start,e:b.end,done:bDone(b),hab:!!b.habit,main:!!b.main,why:b.reason})), ...plan.events.filter(e=>!e.temp&&evHas(e,k,di)).map(e=>({n:e.name,s:e.start,e:e.end,ev:true}))].sort((a,b)=>a.s-b.s);
+      mx.font='600 27px Nunito, sans-serif';
+      items.forEach(it => { it.lines = (big && it.hab && it.why) ? wrap(mx,'Best time: '+it.why,NW,2) : []; it.h = big ? 96 + it.lines.length*34 : 64; });
+      const mains=[...new Set(items.filter(i=>i.main).map(i=>i.n))];
+      return {k, work: w.on?'Work '+fmtT(tmin(w.start))+' to '+fmtT(tmin(w.end)):'Day off', items, mains}; });
+    const HH = big?100:78, WH = big?64:52, GP = 26;
+    let y = top+(big?250:250); const lay = days.map(d => { const ML = d.mains.length&&big?64:0; const h = HH+WH+ML+d.items.reduce((a,i)=>a+i.h,0)+(d.items.length?0:70)+26; const o={d,y,h,ML}; y+=h+GP; return o; });
     const H = Math.max(2532, y+170);
     const c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
     const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,TH.a); g.addColorStop(1,TH.b); x.fillStyle=g; x.fillRect(0,0,W,H);
-    x.textAlign='center'; x.fillStyle=TH.acc; x.font='800 46px Nunito, sans-serif'; x.fillText('MY WEEK',W/2,top+40);
+    x.textAlign='center'; x.fillStyle=TH.acc; x.font='800 46px Nunito, sans-serif'; x.fillText(big?'MY DAY':'MY WEEK',W/2,top+40);
     x.fillStyle=TH.ink; x.font='600 74px Lora, Georgia, serif'; const first=dates[0], last=dates[dates.length-1];
     const sh = k => new Date(k+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
-    x.fillText(first?sh(first)+' to '+sh(last):'This week',W/2,top+130);
-    if (plan.goal){ x.fillStyle=TH.mut; x.font='700 36px Nunito, sans-serif'; wrap(x,plan.goal,W-200,1).forEach(l=>x.fillText(l,W/2,top+185)); }
+    x.fillText(big ? new Date(first+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}) : sh(first)+' to '+sh(last),W/2,top+130);
+    if (plan.goal){ x.fillStyle=TH.mut; x.font='700 36px Nunito, sans-serif'; wrap(x,plan.goal,W-200,1).forEach(l=>x.fillText(l,W/2,top+190)); }
     x.textAlign='left';
-    lay.forEach(({d,y,h}) => {
+    lay.forEach(({d,y,h,ML}) => {
       x.fillStyle=TH.card; rr(x,60,y,W-120,h,32); x.fill();
-      x.fillStyle=TH.ink; x.font='800 44px Nunito, sans-serif'; x.fillText(new Date(d.k+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}),100,y+56);
-      x.fillStyle=TH.mut; x.font='600 32px Nunito, sans-serif'; x.fillText(d.work,100,y+HH+24);
-      d.items.forEach((it,i) => { const ry=y+HH+WH+i*RH+34;
-        x.fillStyle = it.ev?TH.mut:TH.acc; x.beginPath(); x.arc(112,ry-12,9,0,7); x.fill();
-        x.fillStyle=TH.ink; x.font='800 36px Nunito, sans-serif'; x.globalAlpha = it.done?0.55:1; x.fillText((it.done?'✓ ':'')+fmtT(it.s),140,ry);
-        x.font='600 36px Nunito, sans-serif'; const nm=wrap(x,it.n,W-120-100-330,1)[0]; x.fillText(nm,400,ry); x.globalAlpha=1; });
+      let ty = y+HH-24;
+      if (!big){ x.fillStyle=TH.ink; x.font='800 44px Nunito, sans-serif'; x.fillText(new Date(d.k+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'}),100,y+56); ty = y+HH+24; }
+      else { x.fillStyle=TH.ink; x.font='800 48px Nunito, sans-serif'; x.fillText('Schedule',100,y+62); ty = y+HH+16; }
+      x.fillStyle=TH.mut; x.font='600 32px Nunito, sans-serif'; x.fillText(d.work,100,big?y+HH-4+16:y+HH+24);
+      let cy = y+HH+WH;
+      if (ML){ x.fillStyle=TH.acc; x.font='800 34px Nunito, sans-serif'; x.fillText('★ Main: '+wrap(x,d.mains.join(', '),W-320,1)[0],100,cy+6); cy+=ML; }
+      if (!d.items.length){ x.fillStyle=TH.mut; x.font='600 36px Nunito, sans-serif'; x.fillText('Nothing planned. Rest up.',100,cy+30); }
+      d.items.forEach(it => { const ry=cy+(big?46:34);
+        x.fillStyle = it.ev?TH.mut:(it.hab?TH.hab:TH.acc); x.beginPath(); x.arc(112,ry-(big?14:12),9,0,7); x.fill();
+        x.globalAlpha = it.done?0.55:1; x.fillStyle=TH.ink; x.font='800 '+(big?40:36)+'px Nunito, sans-serif'; x.fillText((it.done?'✓ ':'')+fmtT(it.s),140,ry);
+        let nx=400; if (it.main){ x.fillStyle=TH.acc; x.fillText('★',nx,ry); nx+=48; }
+        x.fillStyle=TH.ink; x.font='600 '+(big?40:36)+'px Nunito, sans-serif'; x.fillText(wrap(x,it.n,NW-(nx-400),1)[0],nx,ry);
+        if (it.lines.length){ x.fillStyle=TH.mut; x.font='600 27px Nunito, sans-serif'; it.lines.forEach((l,i)=>x.fillText(l,400,ry+40+i*34)); }
+        x.globalAlpha=1; cy+=it.h; });
     });
     x.textAlign='center'; x.fillStyle=TH.mut; x.font='600 32px Nunito, sans-serif'; x.fillText('Daily Reset',W/2,H-90);
     c.toBlob(b=>{ wpBlob=b; $('#wp-img').src=URL.createObjectURL(b); $('#wpm').classList.add('on'); },'image/png');
