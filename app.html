@@ -695,6 +695,7 @@
     setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
   }
 
+  const xbtn = fn => { const x=el('button','',''); x.textContent='×'; x.setAttribute('aria-label','Delete'); x.style.cssText='background:none;border:none;font-size:1.6rem;line-height:1;color:var(--ink-muted);cursor:pointer;padding:4px 8px'; x.onclick=fn; return x; };
   function renderPlan(){
     const q = $('#plan-quote'); q.innerHTML=''; const qt = el('p','msg',PLAN_QUOTES[Math.floor(Math.random()*PLAN_QUOTES.length)]); qt.style.margin='0'; q.appendChild(qt);
     const out = $('#plan-out'); out.innerHTML='';
@@ -719,11 +720,11 @@
       const m = el('div','meta', w.on ? 'Work '+fmtT(tmin(w.start))+' to '+fmtT(tmin(w.end)) : 'Day off'); m.style.marginBottom='4px'; c.appendChild(m);
       const items = [...wk.blocks.filter(b=>b.date===k).map(b=>({b,start:b.start})), ...plan.events.filter(e=>e.days.includes(di)).map(e=>({e,start:e.start}))].sort((a,b)=>a.start-b.start);
       items.forEach(it => {
-        if (it.e){ const r = el('div','blk'); const pin = el('div','',''); pin.textContent='📌'; pin.style.cssText='width:34px;text-align:center;font-size:1.2rem'; const mid = el('div','grow'); mid.appendChild(el('div','bn hname',it.e.name)); mid.appendChild(el('div','meta',fmtT(it.e.start)+' to '+fmtT(it.e.end)+' · my plan')); r.append(pin,mid); c.appendChild(r); return; }
+        if (it.e){ const r = el('div','blk'); const pin = el('div','',''); pin.textContent='📌'; pin.style.cssText='width:34px;text-align:center;font-size:1.2rem'; const mid = el('div','grow'); mid.appendChild(el('div','bn hname',it.e.name)); mid.appendChild(el('div','meta',fmtT(it.e.start)+' to '+fmtT(it.e.end)+' · my plan')); r.append(pin,mid,xbtn(()=>{ if(confirm('Remove "'+it.e.name+'" from every week? Rebuild after to re-plan around it.')){ plan.events=plan.events.filter(y=>y.id!==it.e.id); savePlan(); renderEvs(); renderPlan(); toast('Removed.'); } })); c.appendChild(r); return; }
         const b = it.b; const r = el('div','blk'+(b.done?' done':'')); const ck = el('button','check'+(b.done?' done':''), b.done?'✓':''); ck.setAttribute('aria-label','Mark done: '+b.name);
         ck.onclick = () => { b.done = !b.done; savePlan(); if (b.done) toast(['Done. That is discipline.','One more block.','You showed up. 💪'][Math.floor(Math.random()*3)]); renderPlan(); };
         const mid = el('div','grow'); mid.appendChild(el('div','bn hname',b.name)); mid.appendChild(el('div','meta',fmtT(b.start)+' to '+fmtT(b.end)));
-        r.append(ck,mid); c.appendChild(r);
+        r.append(ck,mid,xbtn(()=>{ wk.blocks=wk.blocks.filter(y=>y.id!==b.id); savePlan(); renderPlan(); toast('Deleted.'); })); c.appendChild(r);
       });
       out.appendChild(c);
     });
@@ -739,6 +740,7 @@
     const ap = el('p','meta','This adds every block to your phone calendar, with an alert 10 minutes before each one.'); ap.style.margin='4px 0 10px'; act.appendChild(ap);
     const cal = el('button','btn green','📅 Add my week to my calendar'); cal.style.width='100%'; cal.onclick = () => { downloadICS(); toast('Open the file to add it to your calendar.'); }; act.appendChild(cal);
     const ed = el('button','btn ghost','✏️ Change my setup'); ed.style.cssText='width:100%;margin-top:8px'; ed.onclick = () => { $('#plan-setup').open = true; $('#plan-setup').scrollIntoView({behavior:'smooth'}); }; act.appendChild(ed);
+    const clr = el('button','btn ghost','🗑️ Clear this whole week'); clr.style.cssText='width:100%;margin-top:8px'; clr.onclick = () => { if (confirm('Clear this whole week? Your tasks and setup stay saved so you can build it again.')){ plan.week=null; savePlan(); renderPlan(); window.scrollTo(0,0); toast('Cleared.'); } }; act.appendChild(clr);
     out.appendChild(act);
   }
   bindSetup(); renderPlan();
