@@ -126,7 +126,14 @@
 <main>
 
   <!-- HABITS -->
-  <section class="view on" id="v-habits">
+  <!-- TODAY -->
+  <section class="view on" id="v-today">
+    <h1 id="td-greet">Today</h1>
+    <p class="sub" id="td-date"></p>
+    <div id="td-body"></div>
+  </section>
+
+  <section class="view" id="v-habits">
     <h1 id="greet">Today</h1>
     <p class="sub" id="today"></p>
     <div id="habit-list"></div>
@@ -134,6 +141,7 @@
       <b>Add a habit</b>
       <div class="seg" id="htype"><button class="on" data-t="build">✅ Build it</button><button data-t="quit">🚫 Break it</button></div>
       <input type="text" id="hname" maxlength="60" placeholder="e.g. Walk 20 min, or: Doom scrolling" />
+      <input type="text" id="hmin" maxlength="50" placeholder="Bad-day version (optional), e.g. 1 pushup" style="margin-top:8px" />
       <p class="meta" style="margin:8px 0 10px" id="hhint">Check it off each day you do it. Streaks grow.</p>
       <button class="btn" id="hadd">Add habit</button>
     </div>
@@ -258,7 +266,8 @@
 <button class="help-fab" id="help-btn">💛 Need support?</button>
 
 <nav class="tabs">
-  <button class="tab on" data-v="habits"><span>✅</span>Habits</button>
+  <button class="tab on" data-v="today"><span>☀️</span>Today</button>
+  <button class="tab" data-v="habits"><span>✅</span>Habits</button>
   <button class="tab" data-v="plan"><span>🗓️</span>Plan</button>
   <button class="tab" data-v="feel"><span>💭</span>Feel</button>
   <button class="tab" data-v="history"><span>📓</span>Journal</button>
@@ -318,6 +327,23 @@
     <button class="btn ghost small" id="emerg-close" style="width:100%">Cancel</button>
   </div>
 </div>
+<div class="modal" id="wkm">
+  <div class="sheet" style="max-height:92vh;overflow:auto">
+    <h2 style="margin-top:0">Weekly check-in</h2>
+    <p class="meta" id="wk-stats" style="margin-bottom:6px"></p>
+    <p class="meta" style="margin:12px 0 4px">What went well this week?</p>
+    <textarea id="wk-well" style="min-height:70px"></textarea>
+    <p class="meta" style="margin:12px 0 6px">What got in the way? (tap any)</p>
+    <div class="row" id="wk-why" style="flex-wrap:wrap;gap:6px"></div>
+    <p class="meta" id="wk-tip" style="margin:8px 0 0;color:var(--sage)"></p>
+    <textarea id="wk-blocked" style="min-height:60px;margin-top:8px" placeholder="Anything else? (optional)"></textarea>
+    <p class="meta" style="margin:12px 0 4px">My main thing for next week</p>
+    <input type="text" id="wk-next" maxlength="60" placeholder="e.g. Record and post 2 videos" />
+    <label class="meta" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="wk-build" checked> Build next week's schedule for me</label>
+    <button class="btn green" id="wk-save" style="width:100%;margin-top:12px">Save check-in</button>
+    <button class="btn ghost small" id="wk-close" style="width:100%;margin-top:8px">Cancel</button>
+  </div>
+</div>
 <div class="modal" id="catchup">
   <div class="sheet">
     <h2>I forgot to check in</h2>
@@ -357,6 +383,8 @@
     document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x===b));
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id==='v-'+b.dataset.v));
     if (b.dataset.v==='history') renderEntries();
+    if (b.dataset.v==='today') renderToday();
+    if (b.dataset.v==='habits') renderHabits();
     if (b.dataset.v==='plan'){ renderVision(); renderPlan(); }
     window.scrollTo(0,0);
   });
@@ -396,6 +424,7 @@
         c.onclick = () => { if (done) hb.done = hb.done.filter(x=>x!==today()); else { hb.done.push(today()); toast(['Nice. One more day.','That counts. 🌱','Showing up matters.'][Math.floor(Math.random()*3)]); } save(); renderHabits(); };
         const mid = el('div','grow'); mid.appendChild(el('span','pill','Build')); const nm = el('div','hname',hb.name); nm.style.marginTop='4px'; mid.appendChild(nm);
         const s = streak(hb); mid.appendChild(el('div','meta', s ? s+' day streak 🔥' : 'Start your streak today'));
+        const mn = el('button','catch-link', hb.min ? 'Bad-day version: '+hb.min+' (change)' : '+ Add a bad-day version'); mn.onclick = () => { const v = prompt('What is the tiniest version you can do on a rough day? (e.g. 1 pushup, 1 page)', hb.min||''); if (v!==null){ hb.min = v.trim(); save(); renderHabits(); } }; mid.appendChild(mn);
         const dots = el('div','dots');
         for (let i=6;i>=0;i--){ const d=new Date(); d.setDate(d.getDate()-i); dots.appendChild(el('div','dot'+(hb.done.includes(dayKey(d))?' on':''))); }
         mid.appendChild(dots);
@@ -421,8 +450,8 @@
   function save(){ store.set('dr_habits', habits); }
   $('#hadd').onclick = () => {
     const name = $('#hname').value.trim(); if (!name) { $('#hname').focus(); return; }
-    habits.push({ id:uid(), name, type:htype, done:[], since:dayKey(new Date()) });
-    $('#hname').value=''; save(); renderHabits(); toast('Added.');
+    habits.push({ id:uid(), name, type:htype, done:[], since:dayKey(new Date()), min:$('#hmin').value.trim() });
+    $('#hname').value=''; $('#hmin').value=''; save(); renderHabits(); toast('Added.');
   };
   $('#hname').addEventListener('keydown', e => { if (e.key==='Enter') $('#hadd').click(); });
 
@@ -792,6 +821,25 @@
   $('#emerg-close').onclick = () => $('#emerg').classList.remove('on');
   $('#emerg').onclick = e => { if (e.target.id==='emerg') $('#emerg').classList.remove('on'); };
 
+
+  function slotFor(b,k){
+    const i = (new Date(k+'T12:00').getDay()+6)%7, w = plan.work[i], dur = b.end-b.start, busy = [];
+    if (w.on){ const a = tmin(w.start); let e = tmin(w.end); if (e<=a) e = 1440; busy.push([Math.max(0,a-plan.buffer), Math.min(1440,e+plan.buffer)]); }
+    plan.events.forEach(ev => { if (evHas(ev,k,i)) busy.push([ev.start,ev.end]); });
+    liveBlocks().forEach(x => { if (x.id!==b.id && x.date===k) busy.push([x.start,x.end]); });
+    if (k===today()){ const n = new Date(); busy.push([0, Math.ceil((n.getHours()*60+n.getMinutes()+5)/15)*15]); }
+    for (let st=tmin(plan.wake)+30; st+dur<=tmin(plan.bed); st+=15){ if (busy.every(x => st+dur+10<=x[0] || st>=x[1]+10)) return st; }
+    return null;
+  }
+  function moveMissed(b){
+    for (const k of (plan.week.dates||[]).filter(k => k>=today())){ const st = slotFor(b,k); if (st!==null){ const dur = b.end-b.start; b.date=k; b.start=st; b.end=st+dur; plan.week.blocks.sort((x,y)=>x.date.localeCompare(y.date)||x.start-y.start); savePlan(); return k; } }
+    return null;
+  }
+  function missActions(b, after){
+    const m = el('button','btn small green','Move to next open slot'); m.onclick = () => { const k = moveMissed(b); toast(k ? 'Moved to '+(k===today()?'today':fmtD(k))+'.' : 'No room left in this plan. Build the next stretch.'); after(); };
+    const x = el('button','btn small ghost','Skip it'); x.onclick = () => { plan.week.blocks = plan.week.blocks.filter(y => y.id!==b.id); savePlan(); after(); };
+    return [m,x];
+  }
   function renderPlan(){
     const q = $('#plan-quote'); q.innerHTML=''; const qt = el('p','msg',PLAN_QUOTES[Math.floor(Math.random()*PLAN_QUOTES.length)]); qt.style.margin='0'; q.appendChild(qt);
     const out = $('#plan-out'); out.innerHTML='';
@@ -831,7 +879,7 @@
         const r = el('div','blk'+(isD?' done':'')+(b.main?' main':'')); const ck = el('button','check'+(isD?' done':''), isD?'✓':''); ck.setAttribute('aria-label','Mark done: '+b.name);
         ck.onclick = () => {
           if (b.habit){ const h = hab(b.habitId); if (b.date>todayK){ toast('That day has not happened yet.'); return; } if (isD) h.done = h.done.filter(x=>x!==b.date); else { h.done.push(b.date); toast(['Nice. One more day.','That counts. 🌱','Showing up matters.'][Math.floor(Math.random()*3)]); } save(); renderHabits(); renderScore(); }
-          else { b.done = !b.done; savePlan(); if (b.done) toast(['Done. That is discipline.','One more block.','You showed up. 💪'][Math.floor(Math.random()*3)]); }
+          else { b.done = !b.done; b.doneAt = b.done ? today() : ''; savePlan(); if (b.done) toast(['Done. That is discipline.','One more block.','You showed up. 💪'][Math.floor(Math.random()*3)]); }
           renderPlan();
         };
         const mid = el('div','grow'); const nm = el('div','bn hname',b.name);
@@ -842,6 +890,7 @@
         r.append(ck,mid);
         if (!b.habit) r.appendChild(xbtn(()=>{ wk.blocks=wk.blocks.filter(y=>y.id!==b.id); savePlan(); renderPlan(); toast('Deleted.'); }));
         c.appendChild(r);
+        if (!b.habit && !isD && b.date<todayK){ const mr = el('div','row'); mr.style.cssText='gap:8px;margin:0 0 8px 42px;flex-wrap:wrap'; missActions(b, renderPlan).forEach(x=>mr.appendChild(x)); c.appendChild(mr); }
       });
       out.appendChild(c);
     });
@@ -895,6 +944,10 @@
       const bar=el('div','vbar'); wk.forEach(d=>bar.appendChild(Object.assign(el('i'),{className:g.days.includes(d)?'on':''}))); c.appendChild(bar);
       const n=wk.filter(d=>g.days.includes(d)).length; c.appendChild(el('p','meta','Showed up '+n+' of 7 days this week'));
       if(g.step) c.appendChild(el('p','meta','Action step: '+g.step));
+      g.ms = g.ms || []; const msBox = el('div'); msBox.style.marginTop='8px';
+      if (g.ms.length) msBox.appendChild(el('p','meta','Milestones: '+g.ms.filter(m=>m.done).length+' of '+g.ms.length+' done'));
+      g.ms.forEach(m => { const r=el('div','tk'); const ck=el('button','check'+(m.done?' done':''),m.done?'✓':''); ck.style.cssText='width:26px;height:26px;font-size:.8rem'; ck.setAttribute('aria-label','Milestone done'); ck.onclick=()=>{ m.done=!m.done; saveVis(); renderVision(); if(m.done) toast('Milestone hit. 🎉'); }; const tx=el('div','grow',m.t); if(m.done) tx.style.textDecoration='line-through'; r.append(ck,tx,xbtn(()=>{ g.ms=g.ms.filter(y=>y.id!==m.id); saveVis(); renderVision(); })); msBox.appendChild(r); });
+      const mr=el('div','row'); mr.style.cssText='gap:8px;margin-top:6px'; const mi=document.createElement('input'); mi.type='text'; mi.maxLength=60; mi.placeholder='Add a milestone (e.g. Reach 1K subscribers)'; const mb=el('button','btn small ghost','Add'); const addM=()=>{ const v=mi.value.trim(); if(!v) return; g.ms.push({id:uid(),t:v,done:false}); saveVis(); renderVision(); }; mb.onclick=addM; mi.addEventListener('keydown',e=>{ if(e.key==='Enter') addM(); }); mr.append(mi,mb); msBox.appendChild(mr); c.appendChild(msBox);
       const act=el('div','row'); act.style.cssText='gap:8px;flex-wrap:wrap;margin-top:10px';
       const done=g.days.includes(t);
       const b=el('button','btn small '+(done?'ghost':'green'),done?'✅ Showed up today':'I showed up today'); b.onclick=()=>{ g.days=done?g.days.filter(d=>d!==t):[...g.days,t]; saveVis(); renderVision(); if(!done) toast('That counts. Keep going.'); }; act.appendChild(b);
@@ -978,6 +1031,98 @@
     const a=document.createElement('a'); a.href=URL.createObjectURL(wpBlob); a.download='my-week.png'; document.body.appendChild(a); a.click(); a.remove();
   };
   renderVision();
+
+
+  /* ---------- TODAY + WEEKLY CHECK-IN ---------- */
+  const rough = () => store.get('dr_rough','')===today();
+  let checkins = store.get('dr_checkins', []);
+  function lastActive(){
+    const t = today(); let m = '';
+    habits.forEach(h => h.done.forEach(d => { if (d>m && d<=t) m=d; }));
+    vis.goals.forEach(g => g.days.forEach(d => { if (d>m && d<=t) m=d; }));
+    Object.keys(wins).forEach(d => { if ((wins[d]||[]).length && d>m && d<=t) m=d; });
+    if (plan.week) plan.week.blocks.forEach(b => { if (b.doneAt && b.doneAt>m) m=b.doneAt; });
+    return m;
+  }
+  function tdRow(o){
+    const r = el('div','blk'+(o.done?' done':'')+(o.main?' main':'')); const ck = el('button','check'+(o.done?' done':''), o.done?'✓':''); ck.setAttribute('aria-label','Mark done: '+o.label); ck.onclick = o.onCheck;
+    const mid = el('div','grow'); const nm = el('div','bn hname',o.label); if (o.main){ const pl = el('span','pill','⭐ Main'); pl.style.marginLeft='8px'; nm.appendChild(pl); }
+    mid.appendChild(nm); if (o.sub) mid.appendChild(el('div','meta',o.sub)); r.append(ck,mid); return r;
+  }
+  function renderToday(){
+    const t = today(), h = new Date().getHours(), R = rough(), body = $('#td-body'); body.innerHTML='';
+    $('#td-greet').textContent = h<12 ? 'Good morning' : h<18 ? 'Good afternoon' : 'Good evening';
+    $('#td-date').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+    const blocks = liveBlocks(), todays = blocks.filter(b => !b.habit && b.date===t);
+    if (vis.me){ const c = el('div','card'); c.style.borderLeft='4px solid var(--sun)'; c.appendChild(el('p','meta','Who I am becoming')); const m = el('p','msg',vis.me); m.style.margin='2px 0 0'; c.appendChild(m); body.appendChild(c); }
+    const la = lastActive();
+    if (la){ const gap = Math.round((new Date(t+'T12:00')-new Date(la+'T12:00'))/864e5);
+      if (gap>=2){ const c = el('div','card'); c.style.borderColor='var(--sun)'; c.appendChild(el('b','', gap>=4 ? 'Welcome back. It has been '+gap+' days.' : 'You missed a day or two.'));
+        const p = el('p','meta', gap>=4 ? "Don't restart everything. Pick one thing and do the minimum today. That is how you get back on track." : "That happens. Don't let two days turn into two weeks. Do the minimum version today."); p.style.margin='4px 0 10px'; c.appendChild(p);
+        const row = el('div','row'); row.style.cssText='gap:8px;flex-wrap:wrap';
+        if (!R){ const b = el('button','btn small green','Use rough day mode'); b.onclick = () => { store.set('dr_rough',t); renderToday(); }; row.appendChild(b); }
+        if (plan.week){ const b2 = el('button','btn small ghost','🔄 Re-plan my week'); b2.onclick = () => $('#emerg').classList.add('on'); row.appendChild(b2); }
+        c.appendChild(row); body.appendChild(c); } }
+    const rc = el('div','card');
+    if (R){ rc.appendChild(el('b','','🌧️ Rough day mode is on')); const p = el('p','meta','Just the main thing and the tiniest version of each habit. Do those and your streak survives.'); p.style.margin='4px 0 10px'; rc.appendChild(p); const b = el('button','btn small ghost','Back to normal'); b.onclick = () => { store.set('dr_rough',''); renderToday(); }; rc.appendChild(b); }
+    else { const row = el('div','row'); row.style.cssText='gap:10px;justify-content:space-between'; row.appendChild(el('span','meta','Rough day? Low energy?')); const b = el('button','btn small ghost','Minimum mode'); b.onclick = () => { store.set('dr_rough',t); renderToday(); }; row.appendChild(b); rc.appendChild(row); }
+    body.appendChild(rc);
+    const tg = () => renderToday();
+    const taskRow = (b,main) => tdRow({ done:bDone(b), label:b.name, main, sub:fmtT(b.start)+' to '+fmtT(b.end), onCheck:()=>{ b.done=!b.done; b.doneAt=b.done?t:''; savePlan(); if(b.done) toast(['Done. That is discipline.','One more block.','You showed up. 💪'][Math.floor(Math.random()*3)]); tg(); } });
+    const mains = todays.filter(b=>b.main), others = todays.filter(b=>!b.main);
+    if (mains.length){ const c = el('div','card'); c.appendChild(el('b','','⭐ Main things today')); mains.forEach(b => c.appendChild(taskRow(b,true))); body.appendChild(c); }
+    const bh = habits.filter(x => x.type==='build');
+    if (bh.length){ const c = el('div','card'); c.appendChild(el('b','','✅ Habits today ('+bh.filter(x=>x.done.includes(t)).length+' of '+bh.length+')'));
+      const tm = x => { const b = blocks.find(y => y.habit && y.habitId===x.id && y.date===t); return b ? b.start : 9999; };
+      [...bh].sort((a,b) => tm(a)-tm(b)).forEach(x => { const done = x.done.includes(t), b = blocks.find(y => y.habit && y.habitId===x.id && y.date===t);
+        const sub = R ? 'Minimum: '+(x.min || 'just 2 minutes. Start, and you can stop.') : (b ? fmtT(b.start)+' to '+fmtT(b.end) : (x.min ? 'Bad-day version: '+x.min : ''));
+        c.appendChild(tdRow({ done, label:x.name, sub, onCheck:()=>{ if (done) x.done = x.done.filter(d=>d!==t); else { x.done.push(t); if (R){ x.mini = x.mini||[]; x.mini.push(t); } toast(R ? 'Minimum counts. Streak safe. 💪' : 'Nice. One more day.'); } save(); renderHabits(); renderScore(); tg(); } })); });
+      body.appendChild(c); }
+    if (!R && others.length){ const c = el('div','card'); c.appendChild(el('b','','🗓️ Also today')); others.forEach(b => c.appendChild(taskRow(b,false))); body.appendChild(c); }
+    if (R && others.length){ const c = el('div','card'); c.appendChild(el('p','meta',others.length+' other block'+(others.length>1?'s':'')+' today can wait. Rough day mode keeps it small.')); body.appendChild(c); }
+    if (!todays.length && !bh.length){ const c = el('div','card'); c.appendChild(el('p','meta','Nothing set up yet. Add your habits and build your schedule, and your day shows up here every morning.')); const b = el('button','btn small green','Open my plan'); b.style.marginTop='8px'; b.onclick = () => document.querySelector('.tab[data-v=plan]').click(); c.appendChild(b); body.appendChild(c); }
+    const miss = plan.week ? blocks.filter(b => !b.habit && !b.done && b.date<t && b.date>=dayKey(new Date(Date.now()-7*864e5))) : [];
+    if (miss.length){ const c = el('div','card'); c.style.borderColor='var(--sun)'; c.appendChild(el('b','','Missed ('+miss.length+')')); const p = el('p','meta','No guilt. Move it to the next open slot or skip it.'); p.style.margin='4px 0 6px'; c.appendChild(p);
+      miss.forEach(b => { const w = el('div'); w.style.cssText='padding:8px 0;border-top:1px solid var(--border)'; w.appendChild(el('div','hname',b.name)); w.appendChild(el('div','meta',fmtD(b.date)+' · '+fmtT(b.start))); const row = el('div','row'); row.style.cssText='gap:8px;margin-top:6px;flex-wrap:wrap'; missActions(b,tg).forEach(x=>row.appendChild(x)); w.appendChild(row); c.appendChild(w); }); body.appendChild(c); }
+    const wc = el('div','card'); const wn = (wins[t]||[]).length; wc.appendChild(el('b','','🏆 Small wins today'+(wn?' ('+wn+')':'')));
+    (wins[t]||[]).forEach(w => { const d = el('div','meta','🏆 '+w.t); d.style.marginTop='4px'; wc.appendChild(d); });
+    const wr = el('div','row'); wr.style.cssText='gap:8px;margin-top:8px'; const wi = document.createElement('input'); wi.type='text'; wi.maxLength=70; wi.placeholder='Log a small win'; const wb = el('button','btn small green','Add'); const add = () => { const v = wi.value.trim(); if(!v) return; (wins[t]=wins[t]||[]).push({id:uid(),t:v}); store.set('dr_wins',wins); toast('Win logged. 🏆'); renderScore(); tg(); }; wb.onclick = add; wi.addEventListener('keydown',e=>{ if(e.key==='Enter') add(); }); wr.append(wi,wb); wc.appendChild(wr); body.appendChild(wc);
+    const last = checkins[checkins.length-1], since = last ? Math.round((new Date(t+'T12:00')-new Date(last.date+'T12:00'))/864e5) : null, dow = new Date().getDay();
+    const due = last ? since>=6 : (plan.week && (dow===0||dow===6||dow===1));
+    const cc = el('div','card'); if (due) cc.style.borderColor='var(--sage)';
+    cc.appendChild(el('b','', due ? '📝 Time for your weekly check-in' : '📝 Weekly check-in'));
+    const cp = el('p','meta', due ? 'Look back, learn what got in the way, and set up next week. This is what keeps a good week from fading.' : (last ? 'Last one: '+fmtD(last.date)+'. Do one each week.' : 'Do one each week. Best on Sunday.')); cp.style.margin='4px 0 10px'; cc.appendChild(cp);
+    const cb = el('button','btn '+(due?'green':'ghost'),'Start check-in'); cb.onclick = openCheckin; cc.appendChild(cb); body.appendChild(cc);
+  }
+
+  const WHY = [['Tired','Try moving your hardest block to when your energy is highest, and cut one block next week.'],['Work ran long','Keep more free time around work (Setup, 45 or 60 minutes) so work stops eating your plans.'],['Lost motivation','Motivation fades, that is normal. Use minimum mode on those days so the streak survives.'],['Something came up','Normal. Tap "Re-plan my week" the moment it happens so you never drop the whole week.'],['Forgot','Add your schedule to your phone calendar so it reminds you 10 minutes before.'],['Too much on my list','Cut it down. A shorter list you finish beats a long one you quit.']];
+  let wkSel = new Set();
+  function weekStats(){
+    const days = [...Array(7)].map((_,i) => { const d = new Date(); d.setDate(d.getDate()-i); return dayKey(d); });
+    const tb = plan.week ? plan.week.blocks.filter(b => !b.habit && days.includes(b.date) && b.date<=today()) : [];
+    const bh = habits.filter(x => x.type==='build'), hd = bh.reduce((a,x) => a+days.filter(d=>x.done.includes(d)).length, 0);
+    const wn = days.reduce((a,d) => a+(wins[d]||[]).length, 0), gs = vis.goals.reduce((a,g) => a+days.filter(d=>g.days.includes(d)).length, 0);
+    return { tDone: tb.filter(b=>b.done).length, tTot: tb.length, hDone: hd, hTot: bh.length*7, wn, gs };
+  }
+  function openCheckin(){
+    const st = weekStats(); wkSel = new Set();
+    $('#wk-stats').textContent = 'Last 7 days: '+(st.tTot ? st.tDone+' of '+st.tTot+' tasks done · ' : '')+(st.hTot ? st.hDone+' of '+st.hTot+' habit check-ins · ' : '')+st.wn+' small win'+(st.wn===1?'':'s')+' · showed up for goals '+st.gs+' time'+(st.gs===1?'':'s')+'.';
+    ['wk-well','wk-blocked','wk-next'].forEach(id => $('#'+id).value=''); $('#wk-tip').textContent='';
+    const box = $('#wk-why'); box.innerHTML='';
+    WHY.forEach(([n,tip]) => { const b = el('button','btn small ghost',n); b.onclick = () => { if (wkSel.has(n)) wkSel.delete(n); else wkSel.add(n); b.className = 'btn small '+(wkSel.has(n)?'green':'ghost'); $('#wk-tip').textContent = WHY.filter(w=>wkSel.has(w[0])).map(w=>w[1]).join(' '); }; box.appendChild(b); });
+    $('#wkm').classList.add('on');
+  }
+  $('#wk-close').onclick = () => $('#wkm').classList.remove('on');
+  $('#wkm').onclick = e => { if (e.target.id==='wkm') $('#wkm').classList.remove('on'); };
+  $('#wk-save').onclick = () => {
+    const next = $('#wk-next').value.trim();
+    checkins.push({ date:today(), well:$('#wk-well').value.trim(), blocked:$('#wk-blocked').value.trim(), reasons:[...wkSel], next, stats:weekStats() }); store.set('dr_checkins', checkins);
+    if (next){ plan.tasks.push({ id:uid(), name:next, min:60, times:2, pri:'must' }); savePlan(); renderTasks(); }
+    $('#wkm').classList.remove('on');
+    if ($('#wk-build').checked && (plan.tasks.length || habits.some(x=>x.type==='build'))){ plan.target='next'; $('#plan-target').value='next'; savePlan(); buildWeek(); renderPlan(); toast('Check-in saved. Next week is planned.'); } else toast('Check-in saved.');
+    renderToday();
+  };
+  renderToday();
 
   renderHabits();
 })();
